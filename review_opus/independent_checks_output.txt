@@ -1,0 +1,104 @@
+
+=== 1. Kinematics ===
+[CONFIRMED] Eq.(1.14) Jacobian d zeta/d k_z = (1-zeta^2) M_h/(2E1*E2*) (finite differences, 20 random points)
+      max rel. dev = 4.39e-10
+[CONFIRMED] Eq.(1.17) 6D Jacobian E1E2Mh/(Eh E1*E2*) (numerical boost, 10 random points)
+      max rel. dev = 1.09e-09
+[CONFIRMED] Eq.(1.16) flux-factor threshold expansions (SymPy series)
+[CONFIRMED] Eq.(1.6)/(1.5) Pitonyak-to-C_q,C_g prefactor conversion
+
+=== 2. Adjoint covariant derivative sign convention ===
+[DISCREPANCY] Line 50 adjoint covariant derivative sign
+      adjoint generators valid: True; coefficient of g A^c in (D^adj)^(ab) = - f^(acb) when fundamental D = d + i g A T. Manuscript writes + g f^(acb) A^c together with D = d + i g A T (inconsistent sign; harmless for the results, but a convention error).
+
+=== 3. Emission-time (Delta t*) obstruction, Sec. 3.1 ===
+[CONFIRMED] Eqs.(3.4a,b) c1, c2 closed forms reproduced by an independent momentum-space derivation
+      max |diff| over 5 xi values = 4.1e-15
+[CONFIRMED] Sec. 3.1 table (xi_ET, c1, c2) recomputed
+      max |diff| = 4.8e-05 (manuscript used m_pi=0.1396 GeV although the table lists 0.140)
+[FINDING] Relativistic dispersion materially reduces the light-pion obstruction (NR model overstates it)
+      PbPb pipi   xi=0.1131  NR: c1=0.9976 c2=0.9596 (1-c2=4.0%) | relativistic: c1=0.9978 c2=0.9884 (1-c2=1.2%)
+      DD          xi=0.0528  NR: c1=0.9995 c2=0.9811 (1-c2=1.9%) | relativistic: c1=0.9995 c2=0.9932 (1-c2=0.7%)
+      pp          xi=0.1682  NR: c1=0.9948 c2=0.9401 (1-c2=6.0%) | relativistic: c1=0.9951 c2=0.9696 (1-c2=3.0%)
+      KK          xi=0.3997  NR: c1=0.9741 c2=0.8630 (1-c2=13.7%) | relativistic: c1=0.9772 c2=0.9229 (1-c2=7.7%)
+      pipi R=1    xi=1.4135  NR: c1=0.8386 c2=0.6276 (1-c2=37.2%) | relativistic: c1=0.8948 c2=0.8300 (1-c2=17.0%)
+      pipi R=0.7  xi=2.0193  NR: c1=0.7701 c2=0.5425 (1-c2=45.8%) | relativistic: c1=0.8634 c2=0.8070 (1-c2=19.3%)
+[FINDING] Headline '37-46% violation' is the f0^2 COEFFICIENT deficit; observable impact for physical pi-pi is percent-level
+      I=0 |a0|=0.311 fm, R=1.0: C_KP(0)-C_exact(0) = -0.0386 (i.e. -5.54% of C(0); FSI signal C-1 = -0.303)
+      I=0 |a0|=0.311 fm, R=0.7: C_KP(0)-C_exact(0) = -0.0701 (i.e. -11.74% of C(0); FSI signal C-1 = -0.403)
+      I=2 |a0|=0.062 fm, R=1.0: C_KP(0)-C_exact(0) = +0.0120 (i.e. +1.12% of C(0); FSI signal C-1 = +0.072)
+      I=2 |a0|=0.062 fm, R=0.7: C_KP(0)-C_exact(0) = +0.0249 (i.e. +2.25% of C(0); FSI signal C-1 = +0.104)
+[FINDING] eta_eff is only an order-of-magnitude proxy; it does not reproduce the exact Delta t* model coefficients
+      xi=0.1: exact (c1,c2)=(0.9981,0.9642); coherence model at eta_eff=xi/sqrt8 gives (0.9994,0.9562)
+      xi=0.4: exact (c1,c2)=(0.9740,0.8629); coherence model at eta_eff=xi/sqrt8 gives (0.9901,0.8379)
+      xi=1.4135: exact (c1,c2)=(0.8387,0.6277); coherence model at eta_eff=xi/sqrt8 gives (0.8945,0.5464)
+      small-xi slopes: exact c2 = 1 - 0.359 xi, mapping gives 1 - (4/pi)(xi/sqrt8) = 1 - 0.450 xi; exact c1 = 1 - 0.1875 xi^2, mapping gives 1 - 0.0625 xi^2
+[FINDING] Thm 1B 'or |f| << R_s' branch: error on C-1 is a fixed fraction of the signal (not O(eps^m))
+      xi=0.4: lim_(f/R->0) (C_exact-1)/(C_KP-1) = c1 = 0.9740  -> 2.6% error on C-1
+      xi=1.4135: lim_(f/R->0) (C_exact-1)/(C_KP-1) = c1 = 0.8387  -> 16.1% error on C-1
+      xi=2.0193: lim_(f/R->0) (C_exact-1)/(C_KP-1) = c1 = 0.7701  -> 23.0% error on C-1
+
+=== 4. Coherence obstruction, Eqs.(3.6a,b),(3.7) ===
+[CONFIRMED] Eqs.(3.6a),(3.6b),(3.7) individually (conditional-Gaussian route, not Schwinger)
+      eta=0.2236: I2/I0*Rs^2 = 0.7578 (ms 0.7578); ratio = 1.2499; eta=0.5: I2/I0*Rs^2 = 0.5462 (ms 0.5462); ratio = 1.0725; max dev 2.2e-16
+[CONFIRMED] Eq.(3.5) kernel is PSD exactly for eta <= 1
+      eta=0.9: min eig/max eig = -3.45e-16; eta=1.0: min eig/max eig = -3.65e-16; eta=1.1: min eig/max eig = -4.76e-02
+
+=== 5. Probability current K^a = Im[Psi* d_a Psi] (line 505) ===
+[DISCREPANCY] Line 505: K^a should read k^a(1+Re f/r) + (k.r) r^a Re f / r^3 (manuscript has '-')
+      k=0.001: Im[Psi* d_x Psi] = -6.017188e-04;  +Re f (k.r) x/r^3 = -6.017187e-04;  ratio = 1.00000
+      k=0.0001: Im[Psi* d_x Psi] = -6.017197e-05;  +Re f (k.r) x/r^3 = -6.017197e-05;  ratio = 1.00000
+      divergence check: div[k(1+c/r)] = -c k.r/r^3, div[c (k.r) r/r^3] = +c k.r/r^3 -> only the '+' sign is conserved
+
+=== 6. Wigner-3j multipole formula (2.35)-(2.37) ===
+[CONFIRMED] Eq.(2.35) multipole/Wigner-3j formula vs brute-force 3D quadrature
+      max rel. dev = 1.7e-14 (L<=2, l<=3, arbitrary R_L, phases, S_l)
+[CONFIRMED] Eq.(2.37) free limit 6/5 j1^2 - 2 j0 j2 = O(x^4)
+      ratio to x^4: [0.00508 0.00507 0.00505]
+
+=== 7. Short-range unitary scheme shift (Sec 3.3a) ===
+[CONFIRMED] Sec 3.3(a) table of Delta C_KP(pi)
+      R=5.0,rs=0.5,f0=10.0: dC=+0.0016 (+0.03%); R=1.0,rs=0.3,f0=2.0: dC=+0.0584 (+1.11%); R=1.0,rs=0.5,f0=2.0: dC=+0.3190 (+6.07%); R=1.0,rs=0.5,f0=10.0: dC=+3.9086 (+6.28%); R=0.7,rs=0.5,f0=2.0: dC=+1.5079 (+18.15%)
+[CONFIRMED] Exact unitarity int(|U Psi|^2-|Psi|^2)=0
+      -7.2e-14
+
+=== 8. Wigner-slice negativity & Prop. 4.3 ===
+[CONFIRMED] S_12^(s+p)(0) = -2/pi^{3/2} = -0.3592 (direct 3D grid)
+      S(0) = -0.35917
+[FINDING] Coherent 0s+0.65*1s example: <r^2>_S confirmed, but '∫W = 1.361' is actually ∫psi d^3r
+      <r^2>_S = -6.308; ∫psi = 1.3610; ∫W(r,0)d^3r = (∫psi)^2 = 1.8523; <psi|psi> = 1.4225
+[CONFIRMED] Prop 4.3 ||f_null||_L1 = 0.6167
+      0.6167
+
+=== 9. Condition number of discretised K (Prop. 4.3(3)) ===
+[FINDING] The quoted cond(K)=9.31e18 is a floating-point/grid artifact (exceeds 1/eps_machine)
+      n=20: double-precision cond = 5.49e+18; 60-digit cond = 1.02e+18
+      n=40: double-precision cond = 9.31e+18; 60-digit cond = 2.99e+19
+      n=80: double-precision cond = 1.03e+19; 60-digit cond = 2.06e+21
+
+=== 10. Light-cone-gauge Dirac trace Eq.(4.5) (d=4) ===
+[CONFIRMED] Eq.(4.5) T = 8 k+ k^2 (1+y^2)/(1-y) at d=4 (explicit gamma matrices; authors only checked the algebraic rewrite)
+      max rel. dev = 4.5e-15
+
+=== 11. Fast-spectator triangle Eq.(2.19)-(2.20) ===
+[FINDING] Triangle remainder is O(eps ln(1/eps)) in 3D for distinguishable pairs (rescaled integral log-divergent, cut off by 1/R_s or M v)
+      k*R_s=1e-02: [dM(k)-dM(0)]/k = +0.3339 -2.0042i
+      k*R_s=1e-03: [dM(k)-dM(0)]/k = +0.3401 -2.9371i
+      k*R_s=1e-04: [dM(k)-dM(0)]/k = +0.3407 -3.8702i
+      increments per decade of 1/k: +0.0062-0.9328i, +0.0006-0.9332i (constant nonzero increments => coefficient ~ ln(1/(k R_s)); analytic large-q tail predicts Im slope -2/(v eta^2)/(4 pi^2) ln10 = -0.9332)
+[CONFIRMED] Symmetrized (h1=h2 / 4pi-avg) fast-spectator triangle cancels ln(1/eps) identically, leaving pure O(eps) without log
+      k*R_s=1e-02: 0.5*[dM(+k)+dM(-k)-2dM(0)]/k = -0.1368 -0.2199i
+      k*R_s=1e-03: 0.5*[dM(+k)+dM(-k)-2dM(0)]/k = -0.1366 -0.2205i
+      k*R_s=1e-04: 0.5*[dM(+k)+dM(-k)-2dM(0)]/k = -0.1366 -0.2206i
+      last decade change = 0.0001 (-> 0)
+
+=== 12. Sec. 2.4 Relativistic Off-Shell Residue & Eq.(4.17)/(5.13) Sum Rules ===
+[FINDING] Sec. 2.4 4D-BS -> 3D-NREFT reduction carries off-shell O(q^2/M_min^2) ~ O(1/(M_min R_s)^2) corrections even at k*=0
+      4 M1 M2 R_+(q) = q**2*(-1/(2*M2**2) + 1/(4*M1*M2) - 1/(4*M1**2)) + 1;  4 M1 M2 R_-(q) = q**2*(-1/(4*M2**2) + 1/(4*M1*M2) - 1/(2*M1**2)) + 1;  difference = -q**2/(4*M2**2) + q**2/(4*M1**2) (vanishes at q=0, scales as q^2/M_min^2 ~ 1/(M_min R_s)^2; O(1) only when R_s <= 1/M_pi = 1.41 fm for pions)
+[CONFIRMED] Eq.(4.17) preserves exact dihadron momentum sum rule (verifies Phat_{g->gg} = 2 C_A [...] normalization)
+      LHS - RHS = 0
+
+=== SUMMARY ===
+CONFIRMED: 17
+DISCREPANCY: 2
+FINDING: 8

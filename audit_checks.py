@@ -21,6 +21,8 @@ This script performs independent symbolic (SymPy) and high-precision numerical
 """
 
 import math
+import numpy as np
+from scipy import integrate
 import sympy as sp
 import mpmath as mp
 
@@ -543,14 +545,143 @@ def check_scheme_dependence_and_wigner_negativity():
     print(f"       Coherent 0s+1s test: I1/I0 = {sp.simplify(I1/I0)}, R1/R0 = {sp.simplify(R1/R0)}")
     # Pick c0 = 1, c1 = 0.65 (so I0 + c1 I1 > 0 while R0 + c1 R1 < 0!):
     c1_val = sp.Rational(65, 100)
-    num_I = float((I0 + c1_val * I1).evalf())
+    psi_coh = psi0 + c1_val * psi1
+    int_psi = float((I0 + c1_val * I1).evalf())
+    int_W = int_psi**2  # exact: int d^3r W(r, q=0) = |int d^3r psi(r)|^2
+    norm_psi_sq = float(sp.integrate(4 * sp.pi * r_s**2 * psi_coh**2, (r_s, 0, sp.oo)).evalf())
     num_R = float((R0 + c1_val * R1).evalf())
-    r2_neg = 0.5 * num_R / num_I
-    print(f"       For psi = psi_0s + 0.65 psi_1s: norm > 0 ({num_I:.4f}), yet <r^2>_(S_12) = {r2_neg:+.4f} < 0!")
-    assert num_I > 0 and r2_neg < 0, "Expected negative <r^2> for coherent 0s+1s Wigner source!"
+    r2_neg = 0.5 * num_R / int_psi
+    print(f"       For psi = psi_0s + 0.65 psi_1s: int psi = {int_psi:.4f}, int W(r,0) d^3r = (int psi)^2 = {int_W:.4f} > 0,")
+    print(f"       <psi|psi> = {norm_psi_sq:.4f}, yet <r^2>_(S_12) = {r2_neg:+.4f} < 0!")
+    assert abs(int_psi - 1.3610) < 1e-3, f"Unexpected int_psi={int_psi}"
+    assert abs(int_W - 1.8523) < 1e-3, f"Unexpected int_W={int_W}"
+    assert abs(norm_psi_sq - 1.4225) < 1e-3, f"Unexpected <psi|psi>={norm_psi_sq}"
+    assert int_W > 0 and norm_psi_sq > 0 and r2_neg < 0, "Expected negative <r^2> for coherent 0s+1s Wigner source!"
     print("       => WARNING for Theorem 2 / R_eff^2: A non-positive Wigner source S_12(r*) does NOT")
     print("          automatically guarantee R_eff^2 = (1/6) int r^2 S_12 > 0 without an additional")
     print("          positivity / classicality / quasi-diagonal hypothesis!")
+
+
+def check_wave1_regressions():
+    """Suite 6: Regression checks for adjoint D_mu sign, K^a probability current sign,
+    fast-spectator triangle O(eps ln(1/eps)) UV enhancement, and Sec. 3.1 physical pi-pi shifts."""
+    print("\n" + "=" * 78)
+    print("6. WAVE-1 REGRESSION SUITE: ADJOINT D_mu, K^a CURRENT, TRIANGLE LOG & PI-PI SHIFTS")
+    print("=" * 78)
+
+    # 6a. Adjoint covariant derivative sign consistent with fundamental D_mu = d_mu + i g A^c T^c
+    # For SU(2) (f^{abc} = eps^{abc}), adjoint generators (T_adj^c)_{ab} = -i f^{cab} obey [T^a, T^b] = i f^{abc} T^c.
+    # Then (D_mu^adj)_{ab} = delta_{ab} d_mu + i g A^c (-i f^{cab}) = delta_{ab} d_mu + g f^{abc} A^c = delta_{ab} d_mu - g f^{acb} A^c.
+    eps = np.zeros((3, 3, 3))
+    for a, b, c, s in [(0, 1, 2, 1), (1, 2, 0, 1), (2, 0, 1, 1), (0, 2, 1, -1), (2, 1, 0, -1), (1, 0, 2, -1)]:
+        eps[a, b, c] = s
+    T_adj = [-1j * eps[c] for c in range(3)]
+    for a in range(3):
+        for b in range(3):
+            comm = T_adj[a] @ T_adj[b] - T_adj[b] @ T_adj[a]
+            rhs = 1j * sum(eps[a, b, c] * T_adj[c] for c in range(3))
+            assert np.allclose(comm, rhs), "Adjoint Lie algebra check failed!"
+    # Coefficient of g A^c in (D^adj)_{ab}: i (T_adj^c)_{ab} = f^{cab} = f^{abc} = -f^{acb}
+    for a in range(3):
+        for b in range(3):
+            for c in range(3):
+                coeff = (1j * T_adj[c][a, b]).real
+                assert np.isclose(coeff, eps[a, b, c]) and np.isclose(coeff, -eps[a, c, b])
+    print("[PASS] 6a. Adjoint covariant derivative sign verified: (D_mu^adj)^{ab} = delta^{ab} d_mu - g_s f^{acb} A_mu^c = delta^{ab} d_mu + g_s f^{abc} A_mu^c.")
+
+    # 6b. Probability current K^a = Im[Psi^* d_a Psi] = k^a(1 + Re f / r) + (k.r) r^a Re f / r^3 + O(k^2 r)
+    x, y, z = sp.symbols("x y z", real=True)
+    k_sym, a_sym = sp.symbols("k a", positive=True)
+    r_sym = sp.sqrt(x**2 + y**2 + z**2)
+    f_sym = 1 / (-1 / a_sym - sp.I * k_sym)
+    Psi_in = sp.exp(sp.I * k_sym * z) + sp.conjugate(f_sym) * sp.exp(-sp.I * k_sym * r_sym) / r_sym
+    Jx = sp.im(sp.conjugate(Psi_in) * sp.diff(Psi_in, x))
+    pt = {x: sp.Rational(7, 10), y: sp.Rational(-3, 10), z: sp.Rational(1, 2), a_sym: sp.Rational(13, 10)}
+    kv = sp.Rational(1, 10000)
+    jx_val = float(Jx.subs(pt).subs(k_sym, kv).evalf(30))
+    ref_plus = float((sp.re(f_sym) * k_sym * z * x / r_sym**3).subs(pt).subs(k_sym, kv).evalf(30))
+    assert abs(jx_val / ref_plus - 1.0) < 1e-4, f"K^a sign mismatch: {jx_val} vs {ref_plus}"
+    # Verify exact divergence-free condition div K = 0 for '+' sign
+    c_re = sp.Symbol("c_re", real=True)
+    kx, ky, kz = sp.symbols("kx ky kz", real=True)
+    kdotr = kx * x + ky * y + kz * z
+    Kx_lead = kx * (1 + c_re / r_sym) + c_re * kdotr * x / r_sym**3
+    Ky_lead = ky * (1 + c_re / r_sym) + c_re * kdotr * y / r_sym**3
+    Kz_lead = kz * (1 + c_re / r_sym) + c_re * kdotr * z / r_sym**3
+    divK = sp.simplify(sp.diff(Kx_lead, x) + sp.diff(Ky_lead, y) + sp.diff(Kz_lead, z))
+    assert divK == 0, f"Expected div K = 0, got {divK}"
+    print(f"[PASS] 6b. Probability current K^a sign verified ('+' sign; ratio = {jx_val/ref_plus:.6f}, div K = {divK}).")
+
+    # 6c. Fast-spectator triangle Eq. (2.19)-(2.20): O(eps ln(1/eps)) in 3D, O(eps) after k -> -k average
+    def triangle_J(k_val, sgn=+1, a_k=1.0, v_a=0.5, M1=50.0, eta2=0.5, Rsrc=1.0):
+        a0 = a_k / k_val
+        f12 = lambda p: 1.0 / (-1.0 / a0 - 1j * p)
+        G = lambda p: np.exp(-(p * Rsrc) ** 2)
+
+        def ang(q, kk):
+            A = q * (v_a - sgn * kk / M1)
+            B = q * q / (2.0 * M1)
+            c0 = B / A
+            gfun = lambda c: (
+                f12(np.sqrt(kk * kk + eta2 * eta2 * q * q + 2.0 * sgn * eta2 * kk * q * c))
+                * G(np.sqrt(kk * kk + eta2 * eta2 * q * q + 2.0 * sgn * eta2 * kk * q * c))
+            )
+            if abs(c0) < 1.0:
+                re = integrate.quad(lambda c: gfun(c).real, -1.0, 1.0, weight="cauchy", wvar=c0)[0]
+                im = integrate.quad(lambda c: gfun(c).imag, -1.0, 1.0, weight="cauchy", wvar=c0)[0]
+                val = re + 1j * im - 1j * np.pi * gfun(c0)
+            else:
+                re = integrate.quad(lambda c: (gfun(c) / (c - c0)).real, -1.0, 1.0)[0]
+                im = integrate.quad(lambda c: (gfun(c) / (c - c0)).imag, -1.0, 1.0)[0]
+                val = re + 1j * im
+            return val / A
+
+        def integrand(s):
+            q = np.exp(s)
+            return q**3 * (ang(q, k_val) - ang(q, 0.0)) / (4.0 * np.pi**2)
+
+        smin, smax = np.log(k_val * 1e-4), np.log(8.0 / Rsrc)
+        re = integrate.quad(lambda s: integrand(s).real, smin, smax, limit=400, epsrel=1e-6)[0]
+        im = integrate.quad(lambda s: integrand(s).imag, smin, smax, limit=400, epsrel=1e-6)[0]
+        return (re + 1j * im) / k_val
+
+    vp = [triangle_J(kv, +1) for kv in (1e-2, 1e-3, 1e-4)]
+    vm = [triangle_J(kv, -1) for kv in (1e-2, 1e-3, 1e-4)]
+    inc_p = (vp[2] - vp[1]).imag
+    pred_slope = -2.0 / (0.5 * 0.25) / (4.0 * np.pi**2) * np.log(10.0)
+    assert abs(inc_p - pred_slope) / abs(pred_slope) < 2e-3, f"Triangle log slope mismatch: {inc_p} vs {pred_slope}"
+    # Angle-even average (J(+k)+J(-k))/2 has NO log growth (pure O(eps))
+    ev1 = 0.5 * (vp[1] + vm[1])
+    ev2 = 0.5 * (vp[2] + vm[2])
+    assert abs(ev2 - ev1) < 1e-3 * abs(ev2), f"Even triangle part should not grow logarithmically: {ev1} vs {ev2}"
+    print(f"[PASS] 6c. Fast-spectator triangle verified: 3D Im slope/decade = {inc_p:+.4f} (analytic {pred_slope:+.4f} => O(eps ln(1/eps)));")
+    print(f"       angle-even average converges to {ev2.real:+.4f}{ev2.imag:+.4f}i (pure O(eps)).")
+
+    # 6d. Physical pi-pi observable C(0) shifts & small-xi eta_eff slope comparison
+    hbarc = 0.1973269804
+    mpi = 0.1396  # GeV
+    mpi_fm = mpi / hbarc
+
+    def c1_c2(xi):
+        c1 = (2.0 / np.sqrt(np.pi)) * integrate.quad(lambda v: np.exp(-v**2) * np.real(1.0 / np.sqrt(1.0 + 1j * xi * v)), 0, np.inf)[0]
+        c2 = (4.0 / np.pi**1.5) * integrate.quad(lambda v: np.exp(-v**2) * np.arctan(1.0 / (xi * v)), 0, np.inf)[0]
+        return c1, c2
+
+    shifts = {}
+    for lab, a_mpi in [("I=0", 0.22), ("I=2", -0.044)]:
+        a_fm = a_mpi / mpi_fm
+        f0 = -a_fm
+        for R in (1.0, 0.7):
+            xi = (1.0 / R) * (hbarc / mpi)  # tau = R
+            c1, c2 = c1_c2(xi)
+            C_kp = 1.0 + 2.0 * f0 / (np.sqrt(np.pi) * R) + f0**2 / (2.0 * R**2)
+            C_ex = 1.0 + c1 * 2.0 * f0 / (np.sqrt(np.pi) * R) + c2 * f0**2 / (2.0 * R**2)
+            shifts[(lab, R)] = abs(C_kp - C_ex) / C_kp * 100.0
+    assert 5.4 < shifts[("I=0", 1.0)] < 5.7 and 11.6 < shifts[("I=0", 0.7)] < 11.9
+    assert 1.0 < shifts[("I=2", 1.0)] < 1.2 and 2.1 < shifts[("I=2", 0.7)] < 2.4
+    print(f"[PASS] 6d. Physical pi-pi observable C(0) shifts verified:")
+    print(f"       I=0 (|a0|={0.22/mpi_fm:.3f} fm): {shifts[('I=0', 1.0)]:.2f}% (R=1.0 fm), {shifts[('I=0', 0.7)]:.2f}% (R=0.7 fm);")
+    print(f"       I=2 (|a0|={0.044/mpi_fm:.3f} fm): {shifts[('I=2', 1.0)]:.2f}% (R=1.0 fm), {shifts[('I=2', 0.7)]:.2f}% (R=0.7 fm).")
 
 
 if __name__ == "__main__":
@@ -559,6 +690,7 @@ if __name__ == "__main__":
     check_nonzero_emission_time()
     check_coherence_and_smoothness_exponent()
     check_scheme_dependence_and_wigner_negativity()
+    check_wave1_regressions()
     print("\n" + "=" * 78)
-    print("ALL PART A ADVERSARIAL CHECKS COMPLETED SUCCESSFULLY.")
+    print("ALL PART A ADVERSARIAL & REGRESSION CHECKS COMPLETED SUCCESSFULLY.")
     print("=" * 78)

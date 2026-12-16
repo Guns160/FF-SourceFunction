@@ -22,6 +22,7 @@ Verifies:
 """
 
 import math
+import mpmath as mp
 import numpy as np
 import scipy.integrate as integrate
 import scipy.special as special
@@ -71,8 +72,49 @@ def suite_1_dglap_renormalization():
     T_over_8kk2 = sp.simplify((4 * (d - 2) * (1 - y) + 16 * y / (1 - y)) / 8)
     expected_Pqq_d = (1 + y**2) / (1 - y) - eps * (1 - y)
     check(
-        "1b. d-dim q->qg splitting numerator = (1+y^2)/(1-y) - eps*(1-y)",
+        "1b(i). d-dim q->qg splitting numerator = (1+y^2)/(1-y) - eps*(1-y)",
         sp.simplify(T_over_8kk2 - expected_Pqq_d) == 0,
+    )
+
+    # 1b(ii). Non-tautological 4x4 explicit Dirac gamma-matrix trace verification of Eq. (4.5) at d=4
+    I2 = np.eye(2)
+    sx = np.array([[0, 1], [1, 0]], dtype=complex)
+    sy = np.array([[0, -1j], [1j, 0]], dtype=complex)
+    sz = np.diag([1.0, -1.0]).astype(complex)
+    g0 = np.block([[I2, 0 * I2], [0 * I2, -I2]]).astype(complex)
+    G_mat = [g0] + [np.block([[0 * I2, s], [-s, 0 * I2]]).astype(complex) for s in (sx, sy, sz)]
+    eta_m = np.diag([1.0, -1.0, -1.0, -1.0])
+    slash = lambda p: sum(eta_m[m, m] * p[m] * G_mat[m] for m in range(4))
+    mdot = lambda a, b: float(a @ eta_m @ b)
+    lc_vec = lambda plus, minus, t: np.array([(plus + minus) / np.sqrt(2.0), t[0], t[1], (plus - minus) / np.sqrt(2.0)])
+    n_vec = lc_vec(0.0, 1.0, (0.0, 0.0))
+    rng = np.random.default_rng(42)
+    max_trace_err = 0.0
+    for _ in range(8):
+        kp = float(rng.uniform(0.8, 5.0))
+        yv = float(rng.uniform(0.05, 0.95))
+        lT = rng.normal(0.0, 1.2, 2)
+        l_vec = lc_vec(yv * kp, float(lT @ lT) / (2.0 * yv * kp), lT)
+        pg_vec = lc_vec((1.0 - yv) * kp, float(lT @ lT) / (2.0 * (1.0 - yv) * kp), -lT)
+        k_vec = l_vec + pg_vec
+        k2 = mdot(k_vec, k_vec)
+        npg = mdot(n_vec, pg_vec)
+        T_explicit = 0.0j
+        sl_n, sl_k, sl_l = slash(n_vec), slash(k_vec), slash(l_vec)
+        for mu in range(4):
+            for nu in range(4):
+                d_mn = -eta_m[mu, nu] + (
+                    eta_m[mu, mu] * pg_vec[mu] * eta_m[nu, nu] * n_vec[nu]
+                    + eta_m[mu, mu] * n_vec[mu] * eta_m[nu, nu] * pg_vec[nu]
+                ) / npg
+                if d_mn != 0.0:
+                    T_explicit += d_mn * np.trace(sl_n @ sl_k @ G_mat[mu] @ sl_l @ G_mat[nu] @ sl_k)
+        T_pred = 8.0 * kp * k2 * (1.0 + yv**2) / (1.0 - yv)
+        max_trace_err = max(max_trace_err, abs(T_explicit - T_pred) / abs(T_pred))
+    check(
+        "1b(ii). Explicit 4x4 gamma-matrix Dirac trace Eq. (4.5) at d=4: T = 8 k^+ k^2 (1+y^2)/(1-y)",
+        max_trace_err < 1e-12,
+        f"max rel err = {max_trace_err:.2e} across 8 random kinematics",
     )
 
     # 1c. Exact LO momentum conservation sum rules: sum_j int_0^1 dy y P_{ji}^{(0)}(y) = 0
@@ -196,28 +238,39 @@ def suite_2_kp_operator_and_rg_closure():
 
     # (iii) Numerical SVD ill-conditioning of K on low-k* femtoscopic domain k* in [0, 0.2 GeV]
     # Use s-wave scattering wave function with a_0 = 5 fm, R_max = 10 fm
+    # Note: double-precision SVD saturates above 1/eps_mach (~4.5e15), so compute true 60-digit mpmath SVD!
     hbarc = 0.1973269804  # GeV*fm
     a0_fm = 5.0
-    k_grid = np.linspace(0.005, 0.20, 40) / hbarc  # fm^{-1}
-    r_grid = np.linspace(0.2, 10.0, 40)  # fm
-    dr = r_grid[1] - r_grid[0]
-    K_mat = np.zeros((len(k_grid), len(r_grid)))
-    for ik, kv in enumerate(k_grid):
-        f0 = 1.0 / (-1.0 / a0_fm - 1j * kv)
-        # Angle-averaged |Psi_{asym}|^2
-        psi2 = (
-            1.0
-            + abs(f0) ** 2 / r_grid**2
-            + np.real(f0) * np.sin(2 * kv * r_grid) / (kv * r_grid**2)
-            - np.imag(f0) * (1.0 - np.cos(2 * kv * r_grid)) / (kv * r_grid**2)
-        )
-        K_mat[ik, :] = 4 * np.pi * r_grid**2 * dr * psi2
-    svals = np.linalg.svd(K_mat, compute_uv=False)
-    cond_num = svals[0] / svals[-1]
+
+    def build_K_mat(n_grid):
+        k_grid = np.linspace(0.005, 0.20, n_grid) / hbarc  # fm^{-1}
+        r_grid = np.linspace(0.2, 10.0, n_grid)  # fm
+        dr = r_grid[1] - r_grid[0]
+        K_m = np.zeros((len(k_grid), len(r_grid)))
+        for ik, kv in enumerate(k_grid):
+            f0 = 1.0 / (-1.0 / a0_fm - 1j * kv)
+            psi2 = (
+                1.0
+                + abs(f0) ** 2 / r_grid**2
+                + np.real(f0) * np.sin(2 * kv * r_grid) / (kv * r_grid**2)
+                - np.imag(f0) * (1.0 - np.cos(2 * kv * r_grid)) / (kv * r_grid**2)
+            )
+            K_m[ik, :] = 4 * np.pi * r_grid**2 * dr * psi2
+        return K_m
+
+    K_mat_40 = build_K_mat(40)
+    svals_40 = np.linalg.svd(K_mat_40, compute_uv=False)
+    cond_dp_40 = svals_40[0] / svals_40[-1]
+    mp.mp.dps = 60
+    sv_mp_40 = sorted([float(s) for s in mp.svd_r(mp.matrix(K_mat_40.tolist()), compute_uv=False)])
+    cond_mp_40 = sv_mp_40[-1] / max(sv_mp_40[0], 1e-300)
+    K_mat_80 = build_K_mat(80)
+    sv_mp_80 = sorted([float(s) for s in mp.svd_r(mp.matrix(K_mat_80.tolist()), compute_uv=False)])
+    cond_mp_80 = sv_mp_80[-1] / max(sv_mp_80[0], 1e-300)
     check(
-        "2a(iii). Finite-k* Fredholm K matrix is exponentially ill-conditioned (cond > 1e12)",
-        cond_num > 1e12,
-        f"sigma_max/sigma_min = {cond_num:.2e}",
+        "2a(iii). Finite-k* Fredholm K matrix is exponentially ill-conditioned (60-digit mpmath SVD)",
+        cond_mp_40 > 1e19 and cond_mp_80 > 1e21 and cond_mp_80 > cond_mp_40,
+        f"dp n=40 saturated={cond_dp_40:.2e}; 60-digit mpmath: n=40 -> {cond_mp_40:.2e}, n=80 -> {cond_mp_80:.2e}",
     )
 
     # 2b. Verify nonlinear RG equation for S_{12}^{h1h2/i}(r*; z, mu) = F_i / D_{0,i}
