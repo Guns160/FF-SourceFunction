@@ -1,6 +1,14 @@
 # FF-SourceFunction
 
-[Read the revised manuscript](FINAL_PROOF_MANUSCRIPT.md) · [Original manuscript](archive-20a19a9/FINAL_PROOF_MANUSCRIPT.md) · [Earlier project description](archive-20a19a9/README.md)
+**[Start here · 四步短证明（中文）](minimal/README.md)** · [振幅匹配的条件证明](minimal/matching.md) · [逐项消融与反例](minimal/examples.md) · [最小代码](minimal/ablate.py)
+
+在仓库根目录运行下例，手算为什么基线为零的通道仍能贡献 4。省略 `L2` 可跑全部四层；只需 Python 3.10+ 标准库。短证明与算例独立于历史脚本。
+
+```bash
+python3 -I minimal/ablate.py L2
+```
+
+[Full revised manuscript](FINAL_PROOF_MANUSCRIPT.md) · [Original manuscript](archive-20a19a9/FINAL_PROOF_MANUSCRIPT.md) · [Earlier project description](archive-20a19a9/README.md)
 
 **Status: conditional matching framework, not a first-principles QCD factorization proof.** The revised question is what can be deduced from a matched two-body amplitude, what controls a diagonal source approximation, and which additional input is needed to evolve the kernel.
 
