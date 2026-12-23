@@ -20,7 +20,7 @@ $$
 
 先不吸收权重。原稿定义 $\mathcal M_{X,\alpha}^{(i)}={}_{\mathrm{out}}\langle P_1,P_2;X|\bar{\mathcal O}^{(i)}_\alpha(0)|0\rangle$。在保平移、保正的正则化中，若两侧插入互为相应的伴随，平移左侧插入并积分 $\xi^-$，得到 $\delta(k^+-P_h^+-P_X^+)$。这一步没有移走任何 Wilson 线。单侧振幅可带端点颜色指标，规范不变性应检查收缩后的对象。
 
-原稿式 (2.4) 的 $\mathcal P^{(i)}_{\beta\alpha}$ 要按式 (1.5) 的完整双线性理解。对夸克，若左侧列为 $v$，则右侧行为 $v^\dagger\gamma^0$，迹为 $v^\dagger\gamma^0\gamma^+v=\sqrt2\|\Lambda_+v\|^2$，其中 $\Lambda_+=\gamma^-\gamma^+/2$。若直接用右侧行，则收缩矩阵是 $\gamma^+\gamma^0$；反夸克按列、行顺序相应还原。胶子取物理横向偏振。不是把 $\gamma^+$ 当正矩阵。对零范数方向取商。以下假设末态求和确为正测度且正则化后各范数有限；不把它推广到任意 $\overline{\mathrm{MS}}$ 减除结果。
+原稿式 (2.4) 的 $\mathcal P^{(i)}_{\beta\alpha}$ 要按式 (1.5) 的完整双线性理解。对夸克，若左侧列为 $v$，则右侧行为 $v^\dagger\gamma^0$，迹为 $v^\dagger\gamma^0\gamma^+v=\sqrt2\|\Lambda_+v\|^2$，其中 $\Lambda_+=\gamma^-\gamma^+/2$。若直接用右侧行 $r^T=v^\dagger\gamma^0$，双线性为 $r^T(\gamma^+\gamma^0)r^{\ast}=\sum_{\alpha,\beta}r_\alpha(\gamma^+\gamma^0)_{\alpha\beta}r_\beta^{\ast}$（写成 $\sum_{\alpha,\beta}r_\beta^{\ast}\mathcal P^{(q)}_{\beta\alpha}r_\alpha$ 时为 $(\gamma^+\gamma^0)^T$，标准实 Dirac/Weyl 表示下即 $\gamma^+\gamma^0$）；反夸克按列、行顺序相应还原。胶子取物理横向偏振。不是把 $\gamma^+$ 当正矩阵。对零范数方向取商。以下假设末态求和确为正测度且正则化后各范数有限；不把它推广到任意 $\overline{\mathrm{MS}}$ 减除结果。
 
 **共同空间可以显式构造。** 在质心系，每个有 $n\ge1$ 个在壳旁观者的扇区，取 $x_j=p_j^{\ast+}/P_X^{\ast+}$，$P_X^{\ast+}=(1-z)M_h/(\sqrt2 z)$ 为切口规定的值。则
 
@@ -199,7 +199,7 @@ $$
 
 ### 文献对照
 
-- [Pitonyak 等，式 (1)–(5)、(14)–(16)、(S17)](https://www.alphaxiv.org/abs/2305.11995?utm_source=alphaxiv-mcp&utm_medium=mcp)：光锥割关联函数及数密度约定。本文沿原稿交换光锥正、负方向。
-- [Collins，§§IX、XII 和附录 A](https://www.alphaxiv.org/abs/1904.10923?utm_source=alphaxiv-mcp&utm_medium=mcp)：波包、谱滤波及弱极限与强极限之别。不是对这里的无限规范链插入的证明。
-- [Anchishkin、Heinz、Renk，式 (9)–(10)、(19)–(24)、(29)–(34)](https://www.alphaxiv.org/abs/nucl-th/9710051?utm_source=alphaxiv-mcp&utm_medium=mcp)：非相对论模型中的晚时投影与早粒子自由传播；文中采用独立发射。第三节改用指定的双时注入。
-- [Liu 等，式 (4)–(20)](https://www.alphaxiv.org/abs/2609.19161?utm_source=alphaxiv-mcp&utm_medium=mcp) 与 [Smith、Blum，式 (6)–(12)](https://www.alphaxiv.org/abs/2602.02810?utm_source=alphaxiv-mcp&utm_medium=mcp)：环境分离、等时、在壳和对角近似是不同步骤。第二节的判据与下列反例是本文推导，并非这些文献给出的 QCD 定理。
+- [Pitonyak 等，式 (1)–(5)、(14)–(16)、(S17)](https://arxiv.org/abs/2305.11995)：光锥割关联函数及数密度约定。本文沿原稿交换光锥正、负方向。
+- [Collins，§§IX、XII 和附录 A](https://arxiv.org/abs/1904.10923)：波包、谱滤波及弱极限与强极限之别。不是对这里的无限规范链插入的证明。
+- [Anchishkin、Heinz、Renk，式 (9)–(10)、(19)–(24)、(29)–(34)](https://arxiv.org/abs/nucl-th/9710051)：非相对论模型中的晚时投影与早粒子自由传播；文中采用独立发射。第三节改用指定的双时注入。
+- [Liu 等，式 (4)–(20)](https://arxiv.org/abs/2609.19161) 与 [Smith、Blum，式 (6)–(12)](https://arxiv.org/abs/2602.02810)：环境分离、等时、在壳和对角近似是不同步骤。第二节的判据与下列反例是本文推导，并非这些文献给出的 QCD 定理。

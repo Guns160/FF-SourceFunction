@@ -2,8 +2,8 @@
 
 ## 对照入口
 
-- [修订稿](FF-source.0FjMTC/FINAL_PROOF_MANUSCRIPT.md) 和 [主张变更表](FF-source.0FjMTC/README.md)
-- [原稿](FF-source.0FjMTC/archive-20a19a9/FINAL_PROOF_MANUSCRIPT.md)，基准提交 `20a19a99cbb1b39e3b35bba8062383a2e668391a`。归档的七份 Markdown 与该提交逐一按字节比对。原始脚本和既有审查意见不是新版证明的依据。
+- [修订稿](FINAL_PROOF_MANUSCRIPT.md) 和 [主张变更表](README.md)
+- [原稿](archive-20a19a9/FINAL_PROOF_MANUSCRIPT.md)，基准提交 `20a19a99cbb1b39e3b35bba8062383a2e668391a`。归档的七份 Markdown 与该提交逐一按字节比对。原始脚本和既有审查意见不是新版证明的依据。
 
 ## 修订的边界
 

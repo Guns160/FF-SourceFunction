@@ -21,6 +21,12 @@ python3 -I minimal/ablate.py L2
 | Theorem 2: observable source | Baseline-dependent ratio; neither uniqueness nor mixed-event normalization follows | §6, (13) |
 | All-orders operator RG closure and a universal numerical prediction | Conditional cancellation and moment derivative given a common evolution law | §7, (14)–(16) |
 
+## Verification & review log
+
+- **Revision & independent review record:** [REVISION_LOG.md](REVISION_LOG.md)
+- **Lean 4 & Wolfram checks (revised manuscript):** [ThresholdAudit.lean](ThresholdAudit.lean) · [ThresholdChecks.wl](ThresholdChecks.wl) · [JointLimit.wl](JointLimit.wl)
+- **Minimal guide verification:** [minimal/test_ablate.py](minimal/test_ablate.py) (`python3 -I -B minimal/test_ablate.py`) · [minimal/matching.wl](minimal/matching.wl)
+
 ## Reading the archive
 
 The seven Markdown files under [archive-20a19a9](archive-20a19a9/) are unchanged historical sources from commit `20a19a99cbb1b39e3b35bba8062383a2e668391a`. They include the old supporting calculations and reviews, **not** additional premises, current proofs or approvals of this revision. Their links reflect the original layout; some were machine-local. The original Python suites and `review_opus/` remain at the repository root for provenance. Their historical pass counts do not certify the new theorems. No old script needs to be run to follow the revised derivations.
