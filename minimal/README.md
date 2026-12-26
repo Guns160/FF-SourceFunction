@@ -173,7 +173,7 @@ $$
 =\sum_i H_i\otimes\widetilde{D}_1^{h_1 h_2/i}+\text{硬过程余项}.
 $$
 
-$z_h$ 是观测到的强子对动量分数。卷积在 $u\in[z_h,1]$ 上按 $du/u$ 积分，硬系数取 $H_i(z_h/u,Q/\mu,\alpha_s(\mu))$，碎裂函数取动量分数 $u$。分量核与组合核的无权和波加权配对须绝对收敛，波对所有通道和 $u$ 相同，卷积与空间配对可交换。
+$z_h\in(0,1)$ 是观测到的强子对动量分数（以下暂时省略共同的 $\mu$ 依赖）。卷积在 $u\in[z_h,1]$ 上按 $du/u$ 积分，硬系数取 $H_i(z_h/u,Q/\mu,\alpha_s(\mu))$，碎裂函数取动量分数 $u$。要求上述分解以及各分量核在 $(\mathbf{r}^{\ast},\mathbf{r}'^{\ast})$ 上无权和 $|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}^{\ast})\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}'^{\ast})|$ 加权的绝对可积性对 $u\in[z_h,1]$ 成立（对密度核可为 $u$-a.e.；对含分布的 $H_i$ 须落在修订稿 §1 的纵向测试函数类中），组合核 $\sum_i H_i\otimes\mathcal{F}_i$ 在 $z_h$ 处亦满足这两项绝对可积性；所有硬卷积（含对 $\widetilde{D}_1^{h_1 h_2/i}$、$\langle\Psi_{\mathbf{k}^{\ast}}^{(-)}|\mathcal{F}_i|\Psi_{\mathbf{k}^{\ast}}^{(-)}\rangle$、匹配余项、$\widetilde{D}_{1,(0)}^{h_1 h_2/i}$、$F_i$ 与 $\mathcal{F}_i$ 的卷积）存在且满足线性；固定 $\mathbf{k}^{\ast}$ 时波 $\Psi_{\mathbf{k}^{\ast}}^{(-)}$ 对所有活跃通道 $i$ 和所有 $u\in[z_h,1]$ 相同；且求和后的卷积与配对 $\langle 1|\cdot|1\rangle$、$\langle\Psi_{\mathbf{k}^{\ast}}^{(-)}|\cdot|\Psi_{\mathbf{k}^{\ast}}^{(-)}\rangle$ 以及相对坐标差投影 $\int d^3\mathbf{s}^{\ast}$ 可交换。
 
 $$
 \begin{aligned}
@@ -184,11 +184,11 @@ S_{12}(\mathbf{r}^{\ast};z_h,Q)=\frac{N(\mathbf{r}^{\ast};z_h,Q)}{D(z_h,Q)}.
 \end{aligned}
 $$
 
-由于 $\int d^3\mathbf{r}^{\ast}\,N(\mathbf{r}^{\ast};z_h,Q)=D(z_h,Q)$，合并后的源积分为 1。
+由上述 $\mathbf{s}^{\ast}$ 投影可交换性与组合核的 $L^1$ 条件（Fubini 定理），$S_{12}(\mathbf{r}^{\ast};z_h,Q)=\int d^3\mathbf{s}^{\ast}\,\hat{\rho}_{12}(\mathbf{r}^{\ast}+\mathbf{s}^{\ast}/2,\mathbf{r}^{\ast}-\mathbf{s}^{\ast}/2;z_h,Q)$ 几乎处处存在、可积且满足 $\int d^3\mathbf{r}^{\ast}\,S_{12}(\mathbf{r}^{\ast};z_h,Q)=1$（等价地 $\int d^3\mathbf{r}^{\ast}\,N(\mathbf{r}^{\ast};z_h,Q)=D(z_h,Q)$）。当 $H_i$ 为实分布或实带号测度（保持共轭：$H_i\otimes\overline{\mathcal{F}_i}=\overline{H_i\otimes\mathcal{F}_i}$）且各 $\mathcal{F}_i$ 厄米时，Fubini 给出 $D\in\mathbb{R}$ 且 $S_{12}$ 几乎处处为实数，但不一定非负。
 
-**分通道用 $\mathcal{S}_{12}^{h_1 h_2/i}$，合并后用 $S_{12}$。** 若每个通道都可归一化，分子中的 $F_i$ 可写成 $\widetilde{D}_{1,(0)}^{h_1 h_2/i}\mathcal{S}_{12}^{h_1 h_2/i}$；若有零基线通道，直接使用 $F_i$。
+**分通道用 $\mathcal{S}_{12}^{h_1 h_2/i}$，合并后用 $S_{12}$。** 若每个通道基线非零（在 L1 的保正表示下即 $>0$），分子中的 $F_i$ 可写成 $\widetilde{D}_{1,(0)}^{h_1 h_2/i}\mathcal{S}_{12}^{h_1 h_2/i}$；若有零基线通道，直接使用 $F_i$。
 
-令 $C(\mathbf{k}^{\ast};z_h,Q)=\dfrac{1}{D(z_h,Q)}\dfrac{d^4\sigma}{dz_h\,d^3\mathbf{k}^{\ast}}$。代入 L1 的未归一化表示，得到双点配对加两项余项，尚未使用 KP。若组合核也满足 L0，利用原稿 §4.3 的 KP 算符 $\mathcal{K}[S_{12}]=\int d^3\mathbf{r}^{\ast}\,S_{12}(\mathbf{r}^{\ast})|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}^{\ast})|^2$，有
+令 $C(\mathbf{k}^{\ast};z_h,Q)=\dfrac{1}{D(z_h,Q)}\dfrac{d^4\sigma}{dz_h\,d^3\mathbf{k}^{\ast}}$。代入 L1 的未归一化表示，得到双点配对加两项余项，尚未使用 KP。若组合核 $\hat{\rho}_{12}$ 还满足中点波模平方 $|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r})|^2\,|\hat{\rho}_{12}(\mathbf{r}+\mathbf{s}/2,\mathbf{r}-\mathbf{s}/2)|$ 的绝对可积性（配合上述 $\mathbf{s}^{\ast}$ 投影可交换性即可对 $\hat{\rho}_{12}$ 应用 L0），利用原稿 §4.3 的 KP 算符 $\mathcal{K}[S_{12}]=\int d^3\mathbf{r}^{\ast}\,S_{12}(\mathbf{r}^{\ast})|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}^{\ast})|^2$，有
 
 $$
 \begin{aligned}
@@ -198,6 +198,8 @@ C(\mathbf{k}^{\ast};z_h,Q)-\mathcal{K}[S_{12}]
 &+\underbrace{\langle\Psi_{\mathbf{k}^{\ast}}^{(-)}|\hat{\rho}_{12}|\Psi_{\mathbf{k}^{\ast}}^{(-)}\rangle-\mathcal{K}[S_{12}]}_{\text{合并后的对角误差}}.
 \end{aligned}
 $$
+
+若要将上式转化为一致误差界，还需控制 $1/|D(z_h,Q)|$；当 $H_i$ 含加号分布 $[g(v)]_+$ 时，控制 $H_i\otimes(\text{匹配余项})$ 不仅需要匹配余项在 $z_h$ 处的点态上界（边界项），还需控制端点差 $u\cdot(\text{匹配余项})(u)-z_h\cdot(\text{匹配余项})(z_h)$ 在 $u\to z_h^+$ 时的行为（见修订稿 §6）。
 
 **手算。** 两个等权通道的等时生产振幅分别取 $(1,-1)$ 和 $(1,0)$。常数探针给出的基线分别为 0 和 1；两端波取 $(1,-1)$，双点配对分别为 4 和 1。无余项时 $C=5$，误删第一通道就只剩 1。若总基线为零，截面仍有定义，比值则无定义。$D(z_h,Q)$ 也不自动等于混合事件分母。
 
