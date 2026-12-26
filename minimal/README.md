@@ -39,7 +39,7 @@ $$
 \mathbf{r}^{\ast}+\frac{\mathbf{s}^{\ast}}{2},\mathbf{r}^{\ast}-\frac{\mathbf{s}^{\ast}}{2};z,\mu\right).
 $$
 
-由双积分归一化得 $\int d^3\mathbf{r}^{\ast}\,\mathcal{S}_{12}^{h_1 h_2/i}=1$。[L0](#l0) 控制用中点处的波函数模平方代替两点乘积所产生的差。若这个差和归一化匹配余项的绝对值之和小于**碎裂密度与基线之比**的允许误差，就足以采用 Koonin–Pratt（KP）近似：
+在中点–相对坐标差换元（雅可比绝对值为 1）下，若 $\hat{\rho}_{12}^{h_1 h_2/i}\in L^1(\mathbb{R}^6)$，则由 Fubini 定理与双积分归一化得 $\int d^3\mathbf{r}^{\ast}\,\mathcal{S}_{12}^{h_1 h_2/i}=1$（且当核厄米时 $\mathcal{S}_{12}^{h_1 h_2/i}$ 几乎处处为实数，但不一定非负）。[L0](#l0) 控制用中点处的波函数模平方代替两点乘积所产生的差。若这个差和归一化匹配余项的绝对值之和小于**碎裂密度与基线之比** $\widetilde{D}_1^{h_1 h_2/i}/\widetilde{D}_{1,(0)}^{h_1 h_2/i}$ 的允许绝对误差，就足以采用 Koonin–Pratt（KP）近似：
 
 $$
 \widetilde{D}_1^{h_1 h_2/i}(z,\mathbf{k}^{\ast};\mu)
@@ -85,7 +85,7 @@ C_{\mathrm{exact}}-C_{\mathrm{KP}}
 \end{aligned}
 $$
 
-只要核本身及其分别乘上方括号中两项后的积分都绝对收敛，**把绝对值移入积分就得到上界**。不需要正定性、厄米性或单位归一化；未归一化核也适用。厄米性保证源函数为实数，半正定性却不保证它处处非负。这里控制的是全部对角误差，不只是原稿的相干修正。
+只要核本身及其分别乘上方括号中两项后的积分都绝对收敛（据此由 Fubini 定理可将 $C_{\mathrm{KP}}$ 写成与 $C_{\mathrm{exact}}$ 同域的双积分），**把绝对值移入积分就得到上界**。不需要正定性、厄米性或单位归一化；未归一化核也适用。厄米性保证源函数几乎处处为实数，半正定性却不保证它处处非负。这里控制的是全部对角误差，不只是原稿的相干修正。
 
 **怎样得到二阶界？** 将方括号中的 $\mathbf{s}$ 换成 $t\mathbf{s}$，$0\le t\le1$。根据[原稿式 (2.27)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L496-L503)，波乘积在 $t=0$ 的一阶导数是 $-\mathrm{i}\sum_a s^a K^a(\mathbf{r},\mathbf{k}^{\ast})$，其中 $K^a=\operatorname{Im}(\Psi_{\mathbf{k}^{\ast}}^{(-)\ast}\partial_a\Psi_{\mathbf{k}^{\ast}}^{(-)})$ 在中点求值。对应的核矩为
 
@@ -94,7 +94,7 @@ S_a^{(1)}(\mathbf{r})=-\mathrm{i}\int d^3\mathbf{s}\,s^a\,
 \hat{\rho}_{12}^{h_1 h_2/i}(\mathbf{r}^{\ast},\mathbf{r}'^{\ast}).
 $$
 
-假设波在有关线段上二次连续可微，以下上确界和绝对二阶矩有限。两次乘积求导给因子 $1/2$，泰勒积分余项再给 $1/2$，故
+再设 $\hat{\rho}_{12}^{h_1 h_2/i}\in L^1(\mathbb{R}^6)$，波在有关线段 $\{\mathbf{r}\pm t\mathbf{s}/2 : 0\le t\le 1\}$ 上（对核几乎处处）二次连续可微，且以下在相应线段并集上取的上确界与绝对二阶矩有限。此时前段的三项绝对可积条件自动满足；由 $|\mathbf{s}|\le(1+|\mathbf{s}|^2)/2$ 与 $|K^a|\le\|\Psi_{\mathbf{k}^{\ast}}^{(-)}\|_\infty\|\nabla\Psi_{\mathbf{k}^{\ast}}^{(-)}\|_\infty$ 可知绝对一阶矩有限，从而 $S_a^{(1)}$ 几乎处处存在、可积且可由 Fubini 定理单独拆出。对 $f(t)=\Psi_{\mathbf{k}^{\ast}}^{(-)\ast}(\mathbf{r}+t\mathbf{s}/2)\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}-t\mathbf{s}/2)$ 两次求导得 $|f''(t)|\le\frac12(\|\Psi_{\mathbf{k}^{\ast}}^{(-)}\|_\infty\|\nabla^2\Psi_{\mathbf{k}^{\ast}}^{(-)}\|_\infty+\|\nabla\Psi_{\mathbf{k}^{\ast}}^{(-)}\|_\infty^2)|\mathbf{s}|^2$，泰勒积分余项 $\int_0^1(1-t)f''(t)\,dt$ 再给因子 $1/2$，故
 
 $$
 \begin{aligned}
@@ -104,13 +104,13 @@ $$
 \end{aligned}
 $$
 
-二阶导数取 Hessian 的算符范数。只需**积分后的一阶项为零**便得到修订稿式 (10)；关于 $\mathbf{s}$ 的偶性充分但不必要。先取绝对值则不能利用这一抵消。见[连续反例 A](examples.md#a)。奇异的 $1/r^{\ast}$ 波另见[反例 B](examples.md#b)。
+梯度取欧氏范数，二阶导数取复 Hessian 矩阵的算符（谱）范数。只需**积分后的一阶项为零**（即 $\int d^3\mathbf{r}\sum_a K^a S_a^{(1)}=0$，而不要求核关于 $\mathbf{s}$ 偶或 $S_a^{(1)}$ 处处为零）便得到修订稿式 (10)；关于 $\mathbf{s}$ 的偶性充分但不必要，而仅凭厄米性只能保证 $S_a^{(1)}$ 几乎处处为实数，不能保证其为零。先取绝对值则不能利用这一抵消。见[连续反例 A](examples.md#a)。奇异的 $1/r^{\ast}$ 波另见[反例 B](examples.md#b)。
 
 ## L1
 
-**怎样推出振幅匹配？** 固定 $i,z,\mu,\Lambda_M$。在保正、保平移的正则化中，原稿式 (2.4) 的 $\mathcal{P}^{(i)}_{\beta\alpha}$ 表示完整的 Dirac 伴随或物理横向偏振收缩。以旁观者的光锥 $+$ 动量分数和横动量为共同标签，把变化的权重开平方乘进振幅，就得到 $\widetilde{D}_1^{h_1 h_2/i}=\|\mathcal{M}_{X,\alpha}^{(i)}\|^2$。范数包含正权收缩及同一正的、$\sigma$ 有限的旁观者测度 $\sum_X$，不再重复计权。见[相空间换元](matching.md#1)；任意减除方案未必保正。
+**怎样推出振幅匹配？** 固定 $i,z,\mu,\Lambda_M$（此处 $\mu$ 为因子化标度）。在保正、保平移的正则化中，原稿式 (2.4) 的 $\mathcal{P}^{(i)}_{\beta\alpha}$ 表示完整的厄米半正定 Dirac 伴随或物理横向偏振收缩。以旁观者的光锥 $+$ 动量分数和横动量为共同标签，把正的、仅依赖外部对运动学的剩余权重开平方乘进振幅，就得到 $\widetilde{D}_1^{h_1 h_2/i}=\|\mathcal{M}_{X,\alpha}^{(i)}\|^2$。范数包含正权收缩及同一正的、$\sigma$ 有限的旁观者测度 $\sum_X$（并对零范数方向取商），不再重复计权。见[相空间换元](matching.md#1)；任意减除方案未必保正。
 
-先看一个能证明的情形。给定双时生产顶点，先产生的粒子自由传播到另一粒产生的时刻，随后只做两体散射。将探测平面波沿两体演化反推到较晚时刻 $t=\max(t_1^{\ast},t_2^{\ast})$，得到 $e^{\mathrm iM_h t}\langle\Psi_{\mathbf k^{\ast}}^{(-)}|$。合并早粒子自由传播相位后，把静质量相位与自由传播算符吸收到生产端。剩余相位仅为 $e^{\mathrm i(M_h-M_1-M_2)t}$。把它换成 1，并在同一标签下取阈值生产输入，就得到原稿式 (2.26) 的 $\Gamma_{X,\alpha}^{\mathrm{ET}}$，因此
+先看一个能证明的情形。给定 $t_1^{\ast},t_2^{\ast}\ge0$ 的双时生产顶点（允许负时刻时改为对全实轴积分并取 $|t|$），先产生的粒子自由传播到另一粒产生的时刻，随后只做两体散射。将探测平面波沿两体演化反推到较晚时刻 $t=\max(t_1^{\ast},t_2^{\ast})$，得到 $e^{\mathrm iM_h t}\langle\Psi_{\mathbf k^{\ast}}^{(-)}|$。合并早粒子自由传播相位后，把静质量相位 $e^{\mathrm i(M_1 t_1^{\ast}+M_2 t_2^{\ast})}$ 与去阈值自由传播算符 $\mathcal{U}_{\mathrm{free}}(\Delta t^{\ast})$（动量表象中为 $e^{-\mathrm i(\omega_{\mathrm{first}}(\mathbf q)-M_{\mathrm{first}})|\Delta t^{\ast}|}$）吸收到生产端。剩余时间相位为 $e^{\mathrm iut}$（$u=M_h-M_1-M_2$，此处的 $u$ 不是 L2 的卷积变量），外态协变归一化还留有阈值比因子（夸克/反夸克为 $1$，胶子为 $\sqrt{(M_1+M_2)/M_h}$）。将 $e^{\mathrm iut}$ 换成 $1$ 并在同一标签下取阈值生产输入，就得到原稿式 (2.26) 的 $\Gamma_{X,\alpha}^{\mathrm{ET}}$，因此
 
 $$
 \mathcal{M}_{X,\alpha}^{(i)}(P_1^{\ast},P_2^{\ast})
@@ -118,7 +118,7 @@ $$
 \Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf{r}^{\ast})}_{\text{保留振幅}}+\text{振幅余项}.
 $$
 
-**余项有多大？** 每次注入的相位误差不超过 $k^{\ast2}|t|/(2\mu_{12})$，再加生产输入和权重的变化。若波一致有界、传播后的生产输入有有限一阶绝对时间矩且随总能量在相应范数中 Lipschitz 连续，就得到二阶绝对振幅界。见[瞬时模型证明](matching.md#3)。若旁观者仍在作用，[有限时间判据](matching.md#2)要求另外控制场方程中的驱动项并核对阈值源。仅有低相对动量不够：[对照 G](examples.md#g)中每个旁观者的展开都成立，求和后的振幅余项却不趋零。
+**余项有多大？** 记约化质量 $\mu_{12}=M_1 M_2/(M_1+M_2)$（勿与因子化标度 $\mu$ 混淆），混合范数 $Y=L^2_X(L^1(d^3\mathbf{r}^{\ast}))$，$f(0;u)$ 与 $j(t;u)$ 分别为初始注入与剥去 $e^{\mathrm iut}$ 后的驱动/注入项（记号与细节见 [matching.md §2–§3](matching.md#2)）。由 $0\le u=\sum_{a=1}^2 k^{\ast2}/(E_a^{\ast}+M_a)\le k^{\ast2}/(2\mu_{12})$ 得相位差 $|e^{\mathrm iut}-1|\le\min(2,u|t|)\le k^{\ast2}|t|/(2\mu_{12})$，再乘 $\|\Psi_{\mathbf k^{\ast}}^{(-)}\|_\infty\|j(t;0)\|_Y$ 积分，并加上初值、驱动项及外态权重随 $u$ 的变化。在低动量窗口内，若 $\|\Psi_{\mathbf k^{\ast}}^{(-)}\|_\infty$ 一致有界、参考轮廓 $\Gamma_{X,\alpha}^{\mathrm{ET}}$ 与阈值向量 $f(0;0)+\int_0^\infty dt\,j(t;0)$ 一致（或差为 $\mathcal{O}(k^{\ast2})$）、传播后的驱动项在 $Y$ 中有有限一阶绝对时间矩 $\int_0^\infty t\,\|j(t;0)\|_Y\,dt<\infty$，且初值（若有）与驱动项（含外权）分别在 $Y$ 与 $L^1_t Y$ 中随 $u$ 为 Lipschitz 连续，就得到振幅余项的 $\mathcal{O}(k^{\ast2})$ 绝对界（不直接等于密度平方误差的阶数，见下文干涉项）。见[瞬时模型证明](matching.md#3)。若旁观者仍在作用，[有限时间判据](matching.md#2)要求另外控制场方程中的驱动项并核对阈值源。仅有低相对动量不够：[对照 G](examples.md#g)中每个旁观者的展开都成立，求和后的振幅余项却不趋零。
 
 **振幅如何给出双点核？** 下文只用上式、独立的振幅余项界和同一个不依赖外部 $\mathbf k^{\ast}$ 的等时生产振幅。要求联合可测且
 
@@ -127,7 +127,7 @@ $$
 \bigl(1+|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}^{\ast})|\bigr)\right]^2<\infty.
 $$
 
-这里积分内的范数只对固定 $X$ 的分量取正权范数。未归一化核由等时生产振幅与其共轭相乘、收缩并对旁观者求和得到。由 Fubini 定理交换积分，得
+这里积分内的范数只对固定 $X$ 的分量取由厄米半正定矩阵 $\mathcal{P}^{(i)}_{\beta\alpha}$ 诱导的正权范数（对其使用柯西–施瓦茨不等式得 $|\sum_{\alpha,\beta}\mathcal{P}^{(i)}_{\beta\alpha}\Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf{r}^{\ast})[\Gamma_{X,\beta}^{\mathrm{ET}}(\mathbf{r}'^{\ast})]^{\ast}|\le\|\Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf{r}^{\ast})\|\,\|\Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf{r}'^{\ast})\|$）。由于 $\sum_X$ 为正的 $\sigma$ 有限测度且空间 Lebesgue 测度 $\sigma$ 有限，先对非负控制函数 $\|\Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf{r}^{\ast})\|\bigl(1+|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}^{\ast})|\bigr)\|\Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf{r}'^{\ast})\|\bigl(1+|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}'^{\ast})|\bigr)$ 应用 Tonelli 定理，其三重积分恰等于上式有限值；由此许可 Fubini 定理交换积分，并得（核 $\mathcal{F}_i$ 几乎处处有定义且厄米）
 
 $$
 \begin{aligned}
@@ -153,14 +153,14 @@ F_i(\mathbf{r}^{\ast};z,\mu)&=\int d^3\mathbf{s}^{\ast}\,\mathcal{F}_i\!\left(\m
 \end{aligned}
 $$
 
-只有在 $\widetilde{D}_{1,(0)}^{h_1 h_2/i}>0$ 时才写
+由上述控制函数中在 $1+|\Psi_{\mathbf{k}^{\ast}}^{(-)}|$ 里取 $1$ 的部分（及中点–相对坐标差换元的单位雅可比）得 $\mathcal{F}_i\in L^1(\mathbb{R}^6)$、$F_i\in L^1(\mathbb{R}^3)$；再由 $\mathcal{F}_i$ 的厄米性得 $F_i$ 几乎处处为实数，而 Fubini 定理给出 $\widetilde{D}_{1,(0)}^{h_1 h_2/i}=\left\|\int d^3\mathbf{r}^{\ast}\,\Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf{r}^{\ast})\right\|^2\ge0$。只有在 $\widetilde{D}_{1,(0)}^{h_1 h_2/i}>0$ 时才写
 
 $$
 \hat{\rho}_{12}^{h_1 h_2/i}=\frac{\mathcal{F}_i}{\widetilde{D}_{1,(0)}^{h_1 h_2/i}},\qquad
 \mathcal{S}_{12}^{h_1 h_2/i}=\frac{F_i}{\widetilde{D}_{1,(0)}^{h_1 h_2/i}}.
 $$
 
-将匹配余项也除以同一基线，就得到开头 1A 的归一化匹配余项。再加上 L0 的对角误差上界，便得到修订稿式 (9) 的总误差界。
+将匹配余项也除以同一基线（记 $C_0=\langle\Psi_{\mathbf{k}^{\ast}}^{(-)}|\hat{\rho}_{12}^{h_1 h_2/i}|\Psi_{\mathbf{k}^{\ast}}^{(-)}\rangle$，于是 $\|\text{保留振幅}\|/\sqrt{\widetilde{D}_{1,(0)}^{h_1 h_2/i}}=\sqrt{C_0}$；若已知独立振幅余项界 $\|\text{振幅余项}\|\le d$，记 $\delta=d/\sqrt{\widetilde{D}_{1,(0)}^{h_1 h_2/i}}$），就得到开头 1A 的归一化匹配余项及其上界 $2\sqrt{C_0}\,\delta+\delta^2$。若 $\hat{\rho}_{12}^{h_1 h_2/i}$ 还满足中点权 $|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r})|^2$ 下的绝对可积性（[L0](#l0) 的第三项条件，不被上面的端点控制函数自动蕴含），则再加上 L0 将绝对值移入积分所得的对角误差上界 $E_{\mathrm{diag}}$，便得到修订稿式 (9) 的总误差界 $|\widetilde{D}_1^{h_1 h_2/i}/\widetilde{D}_{1,(0)}^{h_1 h_2/i}-C_{\mathrm{KP}}|\le 2\sqrt{C_0}\,\delta+\delta^2+E_{\mathrm{diag}}$。
 
 **干涉项不能随意删。** 令 $\epsilon_{\mathrm{femto}}=|\mathbf{k}^{\ast}|/\Lambda_{\mathrm{had}}$。取保留振幅为 $1/\epsilon_{\mathrm{femto}}$，振幅余项为 $\epsilon_{\mathrm{femto}}>0$。相对振幅误差为 $\epsilon_{\mathrm{femto}}^2$，产额差却为 $2+\epsilon_{\mathrm{femto}}^2$。见[对照 C](examples.md#c)。
 
