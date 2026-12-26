@@ -1,8 +1,10 @@
 # 从双点核到源函数：四步短证明
 
+> **定位与约定。** 本页是英文修订稿 [FINAL_PROOF_MANUSCRIPT.md](../FINAL_PROOF_MANUSCRIPT.md) 的中文导读，展示给定匹配输入后的**条件推论**，**并非**第一性原理 QCD 因子化证明。采用自然单位制，针对单一弹性道中无库仑作用、可区分、稳定且自旋为零的强子对，固定 $z\in(0,1)$、因子化标度 $\mu$ 与匹配截断 $\Lambda_M$，并设能量低于首个非弹性阈值。四步结构依次为：[L0](#l0)（对角约化 1B）、[L1](#l1)（振幅匹配与 1A）、[L2](#l2)（硬过程合并与截面比值）、[L3](#l3)（共同演化输入下的标度抵消）。
+
 ## 核心关系：双强子碎裂函数与双点源密度核（1A）
 
-在 [L1 的振幅匹配条件](#l1) 下，若无再散射的阈值参考基线 $\widetilde{D}_{1,(0)}^{h_1 h_2/i}(z;\mu)>0$，则
+在固定 $i,z,\mu,\Lambda_M$ 与低于首个非弹性阈值的相对动量 $\mathbf{k}^{\ast}$ 时，假设满足 [L1](#l1) 的正、$\sigma$ 有限振幅匹配条件（联合可测及控制函数可积条件，对应[修订稿](../FINAL_PROOF_MANUSCRIPT.md) §2–§3 式 (3)、(5)–(6)）。若无再散射的阈值参考基线 $\widetilde{D}_{1,(0)}^{h_1 h_2/i}(z;\mu)>0$（其有限性由 L1 的可积条件保证），则
 
 $$
 \boxed{\begin{aligned}
@@ -15,9 +17,9 @@ $$
 \end{aligned}}
 $$
 
-$i$ 是碎裂的部分子，$h_1,h_2$ 是观测到的强子。$\mathbf{k}^{\ast}$ 和 $\mathbf{r}^{\ast}$ 上的星号表示强子对质心系，$\Psi_{\mathbf{k}^{\ast}}^{(-)}$ 是单位入射振幅的散射波，$\Psi_{\mathbf{k}^{\ast}}^{(-)\ast}$ 是它的复共轭。下标 $(0)$ 表示**无再散射的参考基线**，不等于简单地把含末态相互作用的碎裂函数取在 $\mathbf{k}^{\ast}=\mathbf{0}$。
+$i$ 是碎裂的部分子，$h_1,h_2$ 是观测到的强子。$\mathbf{k}^{\ast}$ 和 $\mathbf{r}^{\ast}$ 上的星号表示强子对质心系，$\Psi_{\mathbf{k}^{\ast}}^{(-)}$ 是单位入射振幅的散射波（并满足 L1 中的可积条件），$\Psi_{\mathbf{k}^{\ast}}^{(-)\ast}$ 是它的复共轭。$\widetilde{D}_{1,(0)}^{h_1 h_2/i}$ 与归一化核 $\hat{\rho}_{12}^{h_1 h_2/i}=\mathcal{F}_i/\widetilde{D}_{1,(0)}^{h_1 h_2/i}$ 由 [L1](#l1) 从未归一化阈值核 $\mathcal{F}_i$ 定义，分别对应修订稿 §3 的 $B$ 与 $\rho$。下标 $(0)$ 表示常数探针 $1$ 给出的**无再散射参考基线**，不等于简单地把含末态相互作用的碎裂函数取在 $\mathbf{k}^{\ast}=\mathbf{0}$，且一般依赖于所选的匹配方案与固定参考探针约定（见修订稿 §3.1 式 (7)）。
 
-按[原稿式 (2.1)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L270-L277)，上式的迹记号表示下列收敛的双点配对。以下省略固定的 $z,\mu,\Lambda_M$ 等自变量，不改变通道标记：
+按[原稿式 (2.1)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L270-L277)与[修订稿](../FINAL_PROOF_MANUSCRIPT.md) §3（式 (5)–(6)），上式的迹记号表示下列**绝对收敛**的双点配对（以下省略固定的 $z,\mu,\Lambda_M$ 等自变量，不改变通道标记）：
 
 $$
 \langle\Psi_{\mathbf{k}^{\ast}}^{(-)}|\hat{\rho}_{12}^{h_1 h_2/i}|\Psi_{\mathbf{k}^{\ast}}^{(-)}\rangle
@@ -27,7 +29,9 @@ $$
 \Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}'^{\ast}).
 $$
 
-**这里没有做对角近似。** 归一化指核的双积分为 1，不是要求算符的迹为 1。
+在 L1 的条件下，核 $\hat{\rho}_{12}^{h_1 h_2/i}$ 几乎处处有定义且属 $L^1(\mathbb{R}^6)$，并在所有使 L1 积分（以 $|v|$ 替代 $1+|\Psi_{\mathbf{k}^{\ast}}^{(-)}|$）有限的容许探针 $v$（含常数探针 $1$ 与 $\Psi_{\mathbf{k}^{\ast}}^{(-)}$）上构成**厄米半正定**双点型。若 L1 给出振幅余项范数上界 $d\ge 0$，记 $C_0=\langle\Psi_{\mathbf{k}^{\ast}}^{(-)}|\hat{\rho}_{12}^{h_1 h_2/i}|\Psi_{\mathbf{k}^{\ast}}^{(-)}\rangle\ge 0$、$\delta=d/\sqrt{\widetilde{D}_{1,(0)}^{h_1 h_2/i}}$，则框内的归一化匹配余项 $e_A$ 满足绝对误差界 $|e_A|\le 2\sqrt{C_0}\,\delta+\delta^2$（修订稿式 (6)）。
+
+**这里没有做对角近似。** 散射波 $\Psi_{\mathbf{k}^{\ast}}^{(-)}$ 与常数探针 $1$ 均不属于 $L^2(\mathbb{R}^3)$，因此框内 $\mathrm{Tr}_{\mathcal{H}_{\mathrm{rel}}}$ 只是上述双积分的形式记号；归一化指核的双积分为 1，不能等同于算符的迹为 1。若要在 $L^2(\mathbb{R}^3)$ 上得到迹类算子实现，还须在 L1 的正权半范数（或商去零空间后的范数）记号下附加 $\sum_X\int d^3\mathbf{r}^{\ast}\,\|\Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf{r}^{\ast})\|^2<\infty$：此时轮廓算子为 Hilbert–Schmidt 算子，其与伴随的乘积为核等于 $\mathcal{F}_i$ 的正迹类算子（除以 $\widetilde{D}_{1,(0)}^{h_1 h_2/i}>0$ 后即得 $\hat{\rho}_{12}^{h_1 h_2/i}$ 的迹类实现，其算符迹等于 $\sum_X\int d^3\mathbf{r}^{\ast}\,\|\Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf{r}^{\ast})\|^2/\widetilde{D}_{1,(0)}^{h_1 h_2/i}$，一般不为 1）。
 
 ### 从双点核到局域源函数（1B）
 
