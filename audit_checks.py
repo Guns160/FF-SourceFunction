@@ -287,7 +287,8 @@ def check_nonzero_emission_time():
     print("\n[KEY FINDING] Even at k* = 0 (epsilon_femto = 0 identically!):")
     print("  - Nonzero Delta t* suppresses BOTH <1/r> (by c1) and <1/r^2> (by c2), with c2/c1^2 != 1.")
     print("  - For light pions in an e+e- jet (R ~ 0.7-1.0 fm, tau ~ R), xi_ET ~ 1.4-2.0,")
-    print("    causing a 30%-45% O(1) violation of equal-time Koonin-Pratt EVEN AT k* = 0!")
+    print("    causing a 37%-46% deficit (1 - c2) in the NR f0^2 coefficient EVEN AT k* = 0")
+    print("    (see Suite 6d for the resulting percent-level physical pi-pi C(0) shifts)!")
     print("  - For heavy hadrons (M >> Lambda_had) or large sources (R >> sqrt(tau/M)), xi_ET << 1.")
 
 
@@ -313,7 +314,7 @@ def check_coherence_and_smoothness_exponent():
     # Exact analytical formula for E[1 / (|X| |Y|)] for jointly Gaussian 3D vectors X, Y
     # with X_i, Y_i ~ N(0, sigma^2) and Corr(X_i, Y_i) = rho_corr:
     #   Using Schwinger parameters: 1/|X| = (1/sqrt(pi)) int_0^oo da a^{-1/2} exp(-a X^2):
-    #   E[1/(|X||Y|)] = (1 / (pi sigma^2)) * (1 / rho_corr) * arcsin(rho_corr) !!
+    #   E[1/(|X||Y|)] = (2 / (pi sigma^2)) * (1 / rho_corr) * arcsin(rho_corr) !!
     # WAIT: Let's verify that gorgeous closed-form formula numerically AND symbolically!
 
     # Verify via 1D integral:
@@ -376,7 +377,8 @@ def check_coherence_and_smoothness_exponent():
     print(f"       arcsin(rho_c)/rho_c = {series_u}")
     print("       IT IS LINEAR IN 1/(R Lambda_q) (NOT QUADRATIC!) FOR THE SINGULAR 1/r^2 KERNEL!")
     print("       (Because 1/r^2 is marginally singular at r->0, the off-diagonal smearing ~ 1/Lambda_q")
-    print("        regulates r=0 and gives a LINEAR -2/(sqrt(2) R Lambda_q) = -sqrt(2)/(R Lambda_q) shift!)")
+    print("        regulates r=0 and gives a LINEAR -1/(sqrt(2) R Lambda_q) shift in <1/(r' r'')>/<1/r'>^2,")
+    print("        i.e. -sqrt(2)/(pi R Lambda_q) relative to the KP limit pi/2!)")
 
     # Now check the k*-expansion exponent m=1 vs m=2 for an asymmetric 3D jet source!
     # Take W(r, q) = S(r) * (2 pi)^3 * G(q), where G(q) is shifted or tilted along the jet axis z:
@@ -524,7 +526,8 @@ def check_scheme_dependence_and_wigner_negativity():
 
     # Also check a coherent 0s + 1s superposition: can <r^2> of S_12(r) even become NEGATIVE?!
     # Take psi(r) = cos(th) psi_0s(r) + sin(th) psi_1s(r) where psi_1s = sqrt(2/3) pi^(-3/4) (3/2 - r^2) e^{-r^2/2}
-    # At q=0, int d^3r r^2 W(r, 0) / int d^3r W(r, 0) = - [nabla_q^2 |psi_tilde(q)|^2 / |psi_tilde(0)|^2]_{q=0} / 2 ?
+    # At q=0, int d^3r r^2 W(r, 0) / int d^3r W(r, 0) = -(1/4) [nabla_q^2 |psi_tilde(q)|^2 / |psi_tilde(0)|^2]_{q=0}
+    # (since int d^3r e^{i p.r} W(r, 0) = |psi_tilde(-p/2)|^2 and p = 2 q).
     # Wait: int d^3r r^2 W(r, q=0) = int d^3r r^2 int d^3s psi(r+s/2) psi*(r-s/2)
     #   = (1/4) int d^3r' d^3r'' (r' + r'')^2 psi(r') psi*(r'')
     #   = (1/2) [ (int d^3r r^2 psi)(int d^3r psi*) + |int d^3r r psi|^2 ]!
@@ -667,21 +670,36 @@ def check_wave1_regressions():
         c2 = (4.0 / np.pi**1.5) * integrate.quad(lambda v: np.exp(-v**2) * np.arctan(1.0 / (xi * v)), 0, np.inf)[0]
         return c1, c2
 
+    # ChPT / particle-physics convention: k cot(delta_0) = +1/a_0 + ..., so f_0(0) = +a_0
+    # (attractive I=0 has a_0 > 0, f_0 > 0, C(0) > 1; repulsive I=2 has a_0 < 0, f_0 < 0, C(0) < 1).
+    # In the nuclear convention k cot(delta_0) = -1/a_0, a_0^nucl = -a_0^ChPT so f_0 = -a_0^nucl gives the same f_0.
     shifts = {}
+    c_kp_vals = {}
+    c_ex_vals = {}
     for lab, a_mpi in [("I=0", 0.22), ("I=2", -0.044)]:
         a_fm = a_mpi / mpi_fm
-        f0 = -a_fm
+        f0 = a_fm
         for R in (1.0, 0.7):
             xi = (1.0 / R) * (hbarc / mpi)  # tau = R
             c1, c2 = c1_c2(xi)
             C_kp = 1.0 + 2.0 * f0 / (np.sqrt(np.pi) * R) + f0**2 / (2.0 * R**2)
             C_ex = 1.0 + c1 * 2.0 * f0 / (np.sqrt(np.pi) * R) + c2 * f0**2 / (2.0 * R**2)
-            shifts[(lab, R)] = abs(C_kp - C_ex) / C_kp * 100.0
-    assert 5.4 < shifts[("I=0", 1.0)] < 5.7 and 11.6 < shifts[("I=0", 0.7)] < 11.9
-    assert 1.0 < shifts[("I=2", 1.0)] < 1.2 and 2.1 < shifts[("I=2", 0.7)] < 2.4
-    print(f"[PASS] 6d. Physical pi-pi observable C(0) shifts verified:")
-    print(f"       I=0 (|a0|={0.22/mpi_fm:.3f} fm): {shifts[('I=0', 1.0)]:.2f}% (R=1.0 fm), {shifts[('I=0', 0.7)]:.2f}% (R=0.7 fm);")
-    print(f"       I=2 (|a0|={0.044/mpi_fm:.3f} fm): {shifts[('I=2', 1.0)]:.2f}% (R=1.0 fm), {shifts[('I=2', 0.7)]:.2f}% (R=0.7 fm).")
+            c_kp_vals[(lab, R)] = C_kp
+            c_ex_vals[(lab, R)] = C_ex
+            shifts[(lab, R)] = (C_kp - C_ex) / C_kp * 100.0
+    assert c_kp_vals[("I=0", 1.0)] > 1.0 and c_kp_vals[("I=0", 0.7)] > 1.0
+    assert c_kp_vals[("I=2", 1.0)] < 1.0 and c_kp_vals[("I=2", 0.7)] < 1.0
+    assert 5.2 < shifts[("I=0", 1.0)] < 5.5 and 9.9 < shifts[("I=0", 0.7)] < 10.2
+    assert -1.3 < shifts[("I=2", 1.0)] < -1.0 and -2.5 < shifts[("I=2", 0.7)] < -2.2
+    print(f"[PASS] 6d. Physical pi-pi observable C(0) shifts verified (ChPT f0 = +a0):")
+    print(
+        f"       I=0 (f0={0.22/mpi_fm:+.3f} fm): C_KP={c_kp_vals[('I=0', 1.0)]:.4f}->{c_ex_vals[('I=0', 1.0)]:.4f} ({shifts[('I=0', 1.0)]:+.2f}%, R=1.0 fm), "
+        f"C_KP={c_kp_vals[('I=0', 0.7)]:.4f}->{c_ex_vals[('I=0', 0.7)]:.4f} ({shifts[('I=0', 0.7)]:+.2f}%, R=0.7 fm);"
+    )
+    print(
+        f"       I=2 (f0={-0.044/mpi_fm:+.3f} fm): C_KP={c_kp_vals[('I=2', 1.0)]:.4f}->{c_ex_vals[('I=2', 1.0)]:.4f} ({shifts[('I=2', 1.0)]:+.2f}%, R=1.0 fm), "
+        f"C_KP={c_kp_vals[('I=2', 0.7)]:.4f}->{c_ex_vals[('I=2', 0.7)]:.4f} ({shifts[('I=2', 0.7)]:+.2f}%, R=0.7 fm)."
+    )
 
 
 if __name__ == "__main__":
