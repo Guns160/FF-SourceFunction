@@ -14,18 +14,20 @@ python3 -I minimal/ablate.py L2
 
 | Earlier claim | Current result | Where to check |
 |---|---|---|
-| Exact PRF change of variables | Kinematic identity with an explicit density convention | §1, (1) |
-| Unconditional Theorem 1A | Norm bound given a matched amplitude; retained hard, time, spectator and matching errors | §§2–3, (3)–(6) |
-| Scheme invariance of the normalized kernel pairing | Only the unnormalized simultaneous pairing is invariant in general | §3.1, (7) |
-| Theorem 1B: small fixed coherence or weak scattering iff a pure momentum error rate | Withdrawn. Sufficient integral bounds, an elastic counterexample, and a joint-limit criterion only for the tuned Gaussian model | §§4–5, (8)–(12a) |
-| Theorem 2: observable source | Baseline-dependent ratio; neither uniqueness nor mixed-event normalization follows | §6, (13) |
-| All-orders operator RG closure and a universal numerical prediction | Conditional cancellation and moment derivative given a common evolution law | §7, (14)–(16) |
+| Exact PRF change of variables | Kinematic identity with an explicit number-density convention | §1, (1) |
+| Leading-twist collinear factorization | Explicit hard input H with retained remainder $e_H$ (not deduced from small $k$); $z$ away from endpoints | §1, (2) |
+| Unconditional Theorem 1A | Absolute norm bound given matched amplitude (3) ($\sigma$-finite measure, integrability in M) and baseline $B>0$; §2.1 (4) gives a sufficient budget for $d(k)$, and §2.2 separates real-time, spectator, gauge-link, and Dirac-positivity caveats | §§2–3, (3)–(6) |
+| Scheme invariance of the normalized kernel pairing | Only the unnormalized simultaneous pairing is invariant (for admissible unitary $U$); fixed-probe renormalization requires $B,B'>0$ | §3.1, (7) |
+| Theorem 1B: small coherence ($\eta_{\rm eff}$) or weak scattering iff pure momentum error rate | Withdrawn. Sufficient integral bounds (9)–(10); elastic zero-range Gaussian counterexample at fixed $a_0$ (11) and $ka_0=c\ne0$ (12); diagonal-only joint-limit criterion for $\eta=\eta(u)\downarrow0$ ($u=kR_s$) in that tuned model (12a) | §§4–5, (8)–(12a) |
+| Theorem 2: observable source | Baseline-dependent ratio conditional on (2), a common wave, absolute integrability/interchanges, and $D\ne0$ (individual $B_i$ may vanish); $e_H$ enters here, and a uniform error bound also needs control of $1/D$; neither uniqueness nor mixed-event normalization follows | §6, (13) |
+| All-orders operator RG closure and a universal numerical prediction | Conditional scale cancellation and moment derivative given common evolution (14), a scale-independent wave, projection-derivative/convolution interchanges, and nonzero baselines ($D\ne0$; $B_i(z),B_j(u)\ne0$ for (15); absolute second moments, $D_w\ne0$, constant Born weights, and $Q$-dependence only via evolution at $\mu=Q$ for (16)) | §7, (14)–(16) |
+| Spin, identical-particle, coupled-channel, QED, bound-state, chiral-odd, and energy-correlation extensions | Not consequences of these theorems; require separate analyses alongside the missing QCD inputs | §8 |
 
 ## Verification & review log
 
 - **Revision & independent review record:** [REVISION_LOG.md](REVISION_LOG.md)
-- **Lean 4 & Wolfram checks (revised manuscript):** [ThresholdAudit.lean](ThresholdAudit.lean) · [ThresholdChecks.wl](ThresholdChecks.wl) · [JointLimit.wl](JointLimit.wl)
-- **Minimal guide verification:** [minimal/test_ablate.py](minimal/test_ablate.py) (`python3 -I -B minimal/test_ablate.py`) · [minimal/matching.wl](minimal/matching.wl)
+- **Lean 4 & Wolfram checks (revised manuscript):** [ThresholdAudit.lean](ThresholdAudit.lean) (`lean +leanprover/lean4:v4.36.0 ThresholdAudit.lean`; 8 discrete/integer lemmas without `sorryAx`, not Hilbert-space integrals or QCD) · [ThresholdChecks.wl](ThresholdChecks.wl) (11 symbolic/numerical checks) · [JointLimit.wl](JointLimit.wl) (numerical cross-check of (12a) at $R_s=c=1$, not a proof)
+- **Minimal guide verification:** [minimal/ablate.py](minimal/ablate.py) (`python3 -I minimal/ablate.py`) · [minimal/test_ablate.py](minimal/test_ablate.py) (`python3 -I -B minimal/test_ablate.py`; 11 unit tests) · [minimal/matching.wl](minimal/matching.wl) (20 algebraic/model checks)
 
 ## Reading the archive
 
