@@ -8,9 +8,9 @@ This paper replaces the [earlier manuscript](archive-20a19a9/FINAL_PROOF_MANUSCR
 
 ## 1. Observable and conventions
 
-Use natural units. We consider distinguishable, stable, spin-zero hadrons of masses $M_a>0$ in a single elastic channel, without Coulomb forces. Write $k=|\mathbf k|$ in the pair rest frame (PRF), $E_a=\sqrt{M_a^2+k^2}$, $M_h=E_1+E_2$, $v^\pm=(v^0\pm v^3)/\sqrt2$. The total pair plus fraction is $z\in(0,1)$; $\zeta=(P_1^+-P_2^+)/P_h^+$, $P_h=P_1+P_2$. Keep $z$ away from endpoints for the hard expansion. The leading-power description at large hard scale $Q$ is an input, not a consequence of the smallness of $k$. Hold the hadronic matching prescription and cutoff $\Lambda_M$ fixed, with $k\ll\Lambda_M\lesssim\Lambda_{\rm had}\ll Q$ and energy below the first inelastic threshold. Write $\epsilon=k/\Lambda_{\rm had}$. Limits at fixed scattering length and limits in a family tuned to $ka_0=c\ne0$ are distinct.
+Use natural units. We consider distinguishable, stable, spin-zero hadrons of masses $M_a>0$ ($a=1,2$) in a single elastic channel, without Coulomb forces. In the pair rest frame (PRF), let $\mathbf k=\mathbf P_1=-\mathbf P_2$, $k=|\mathbf k|$, $E_a=\sqrt{M_a^2+k^2}$, and $M_h=E_1+E_2$; define light-cone components by $v^\pm=(v^0\pm v^3)/\sqrt2$. The total pair plus fraction is $z\in(0,1)$; $\zeta=(P_1^+-P_2^+)/P_h^+$, $P_h=P_1+P_2$. Keep $z$ away from endpoints for the hard expansion. The leading-power description at large hard scale $Q$ is an input, not a consequence of the smallness of $k$. Hold the hadronic matching prescription and cutoff $\Lambda_M$ fixed, with $k\ll\Lambda_M\lesssim\Lambda_{\rm had}\ll Q$ and energy below the first inelastic threshold. Write $\epsilon=k/\Lambda_{\rm had}$. Limits at fixed scattering length and limits in a family tuned to $ka_0=c\ne0$ are distinct.
 
-**Kinematics.** Boost along the pair axis from a frame with $\mathbf P_{hT}=0$. The common longitudinal boost factor cancels in the plus fractions. Thus $\mathbf R_T=\mathbf k_T$ and $1+\zeta=2(E_1+k_z)/M_h$. Using $\partial_{k_z} E_a=k_z/E_a$ at fixed $\mathbf k_T$ gives
+**Kinematics.** Define $\mathbf R_T=(\mathbf P_{1T}-\mathbf P_{2T})/2$ in a frame with $\mathbf P_{hT}=0$ and $P_h^+>0$. A longitudinal boost along the $+3$ axis connects this frame to the PRF, leaving transverse momenta unchanged and multiplying all plus components by the same positive factor, which cancels in $\zeta$. Thus $\mathbf R_T=\mathbf k_T$ and $1+\zeta=2(E_1+k_z)/M_h$ (with $1-\zeta=2(E_2-k_z)/M_h$). Since $\mathbf R_T=\mathbf k_T$, the three-dimensional Jacobian $\det[\partial(\zeta,\mathbf R_T)/\partial(k_z,\mathbf k_T)]$ reduces to $\partial_{k_z}\zeta$ at fixed $\mathbf k_T$. Using $\partial_{k_z} E_a=k_z/E_a$ gives
 
 $$
 J=\frac{\partial\zeta}{\partial k_z}
@@ -18,7 +18,7 @@ J=\frac{\partial\zeta}{\partial k_z}
 =\frac{(1-\zeta^2)M_h}{2E_1 E_2}>0. \tag{1}
 $$
 
-Use the number-density convention $D_i\,dz\,d\zeta\,d^2R_T$ for the extended dihadron fragmentation function (extDiFF). In PRF variables $\widetilde D_i=J D_i$ is a density per $dz\,d^3k$; a prefactor $1/(1-\zeta^2)$ cancels in this convention. A relative flux correction need not be an additive correction of the same order to a large correlation.
+Because $M_a>0$ implies $E_a>|k_z|$, we have $\zeta\in(-1,1)$ and $J>0$ everywhere. Use the number-density convention $D_i\,dz\,d\zeta\,d^2R_T$ for the extended dihadron fragmentation function (extDiFF). In PRF variables $\widetilde D_i=J D_i$ is a density per $dz\,d^3k$; if $D_i$ carries a collinear $1/(1-\zeta^2)$ prefactor (from $1/(z_1z_2)$ with $z_{1,2}=z(1\pm\zeta)/2$), multiplying by $J$ cancels it, leaving $M_h/(2E_1E_2)$. A relative flux correction need not be an additive correction of the same order to a large correlation.
 
 **Hard input H.** In a chosen factorization scheme assume the differential cross section $Y=d\sigma/(dz_h\,d^3k)$ obeys
 
@@ -27,13 +27,13 @@ Y=\sum_i H_i\otimes\widetilde D_i+e_H,\qquad
 (H\otimes F)(z_h)=\int_{z_h}^1\frac{du}{u}H(z_h/u)F(u). \tag{2}
 $$
 
-Here $z_h$ is the observed scaling fraction, $i$ runs over active quarks, antiquarks and gluons, and $H_i$ includes the overall hard normalization. Keep the hard remainder $e_H$ explicit. All convolutions below are assumed to exist, including any endpoint subtractions; they must also exist for the required spatial moments. Interchanges involving a distribution require convergence in its test-function topology, not just integrability at each $u$.
+Here $z_h\in(0,1)$ is the observed pair scaling fraction, $i$ runs over active quarks, antiquarks and gluons, and $H_i$ (independent of $\mathbf k$ at leading power, with dependence on $Q,\mu,\alpha_s(\mu)$ suppressed) includes the overall hard normalization, while $\widetilde D_i$ depends on $(u,\mathbf k;\mu,\Lambda_M)$. Keep the hard remainder $e_H$ explicit. All Mellin convolutions below act only on the longitudinal momentum fraction $u$ and are assumed to exist, including any endpoint subtractions; they must also exist for the required spatial moments. Interchanges involving a distribution require convergence in its test-function topology, not just integrability at each $u$.
 
 ## 2. What the matching must supply
 
 Fix $i,z$ and factorization scale $\mu$ temporarily. The following is one sufficient amplitude-level hypothesis in a **positive, regulated representation**. It is not an assertion that an arbitrary subtracted fragmentation function has this representation.
 
-**Matching input M.** On a common spectator space with a positive $\sigma$-finite measure $d\nu(X)$, suppose $\widetilde D=\|A\|_X^2$, where the norm is in $L^2(d\nu)$. Absorb flux, spin/color weights when positive, and changes of phase-space measure into $A$. Assume matched production profiles $g_X(\mathbf x)$ independent of the external $\mathbf k$ within the chosen model and a scattering wave $\Psi_{\mathbf k}$ of unit incident amplitude such that
+**Matching input M.** On a common spectator space with a positive $\sigma$-finite measure $d\nu(X)$, suppose $\widetilde D=\|A\|_X^2$, where the norm is in $L^2(d\nu)$. Absorb flux, spin/color weights when positive, and changes of phase-space measure into $A$. Assume matched production profiles $g_X(\mathbf x)$ independent of the external $\mathbf k$ within the chosen model and a measurable scattering wave $\Psi_{\mathbf k}(\mathbf x)$ of unit incident amplitude (e.g. the in-state wave $\Psi_{\mathbf k}^{(-)}$ in §5) such that
 
 $$
 A_X(\mathbf k)=a_X(\mathbf k)+b_X(\mathbf k),\qquad
@@ -41,40 +41,47 @@ a_X=\int d^3x\,\Psi_{\mathbf k}^*(\mathbf x)g_X(\mathbf x),\qquad
 \|b\|_X\le d(\mathbf k). \tag{3}
 $$
 
-The **content** of matching is a prescribed $g$ (not fitted separately at each $k$) and an independently controlled $d$. Defining $b$ by subtraction gives no small parameter. We require joint measurability and
+The **content** of matching is a prescribed $g$ (not fitted separately at each $k$) and an independently controlled $d$. Defining $b$ by subtraction gives no small parameter. We require joint measurability of $(X,\mathbf x)\mapsto g_X(\mathbf x)$ (with $\Psi_{\mathbf k}$ measurable in $\mathbf x$) and
 
 $$
 \int d\nu(X)\left[\int d^3x\,|g_X(\mathbf x)|(1+|\Psi_{\mathbf k}(\mathbf x)|)\right]^2<\infty.
 $$
 
-Bounds intended along a tuned family must be checked along that family; nothing here guarantees independence of the profiles from the scattering length or from a change of EFT scheme. A positive baseline is a separate assumption below.
+This ensures that $g_X\in L^1(\mathbb R^3)$ for $d\nu$-a.e. $X$ and that $a_X(\mathbf k)$ is well defined $d\nu$-a.e. and belongs to $L^2(d\nu)$ (hence so does $b_X=A_X-a_X$, since $\widetilde D=\|A\|_X^2<\infty$). Bounds intended along a tuned family must be checked along that family; nothing here guarantees independence of the profiles from the scattering length or from a change of EFT scheme. A positive baseline is a separate assumption below.
 
 ### 2.1 From a production vertex to (3): a sufficient error budget
 
 The intended starting point is the cut fragmentation correlator with future-pointing gauge links. A proposed matching prescription would isolate the last two-hadron reducible ladder; the amputated two-particle-irreducible (2PI) production vertex and any spectator remainder must then be matched in the *same* scheme. Here is a precise way of propagating errors if such a reduction is available.
 
-In an instantaneous elastic model let $U_t$ propagate the earlier hadron freely over $|t|$; for example its momentum multiplier is $\exp[-i(\sqrt{M_{\rm first}^2+\mathbf q^2}-M_{\rm first})|t|]$. Suppose the retained pole contribution to $A$ is
+In an instantaneous elastic model, write $t=t_1-t_2\in\mathbb R$ for the relative emission time in the PRF (hadron $2$ is earlier for $t>0$, hadron $1$ for $t<0$), and let $U_t$ propagate the earlier hadron freely over $|t|$. For example, in terms of the PRF relative momentum $\mathbf q$ (so $U_t$ is independent of the external $\mathbf k$ and even in $\mathbf q$, acting on the source by transpose rather than conjugation), its momentum multiplier is $\exp[-i(\sqrt{M_{\rm first}^2+\mathbf q^2}-M_{\rm first})|t|]$. Suppose the retained pole contribution to $A$ is
 
 $$
-\int dt\,e^{i\omega_k(t)|t|}\,T_k[G_k(t)],\qquad
+\int_{-\infty}^{\infty} dt\,e^{i\omega_k(t)|t|}\,T_k[G_k(t)],\qquad
 (T_k G)_X=\int d^3x\,\Psi_{\mathbf k}^*(\mathbf x)G_X(\mathbf x),\quad
 G_k(t)=U_t\Gamma_k(t),
 $$
 
-where $\Gamma_k$ is the reduced production profile, $\omega_k(t)=E_{\rm first}-M_{\rm first}$, with the earlier species selected by the sign of $t$. This representation is an assumption about the pole projection. Set $g=\int G_0(t)dt$. Assume the integrals and the interchange with $T_k$ exist absolutely in the relevant norms. If the discarded part has norm at most $d_{\rm rest}$, subtraction, Minkowski's inequality and $|e^{ix}-1|\le |x|$ give
+where $\Gamma_k(t)$ is the reduced production profile (carrying any remaining center-of-mass phase and weight dependence on $k$, such as the $M_h$ dependence from integrating out the center-of-mass time), $\omega_k(t)=E_{\rm first}-M_{\rm first}$, and $(M_{\rm first},E_{\rm first})$ equals $(M_2,E_2)$ for $t>0$ and $(M_1,E_1)$ for $t<0$. This representation is an assumption about the pole projection. Set $g_X(\mathbf x)=\int_{-\infty}^{\infty} G_{0,X}(t,\mathbf x)\,dt$ and assume joint measurability, absolute convergence of $\int_{-\infty}^{\infty} dt\,\|T_k[G_k(t)-G_0(t)]\|_X$ and $\int_{-\infty}^{\infty} dt\,(1+|t|)\,\|T_k G_0(t)\|_X$, and the $d\nu$-a.e. Fubini interchange $T_k[g]=\int_{-\infty}^{\infty} dt\,T_k[G_0(t)]$ (for instance, $\int_{-\infty}^{\infty} dt\int d^3x\,(1+|\Psi_{\mathbf k}(\mathbf x)|)\,\|G_0(t,\mathbf x)\|_X<\infty$ implies existence of $g$, the integrability condition in M for $g$, $\int_{-\infty}^{\infty} dt\,\|T_k G_0(t)\|_X<\infty$, and this interchange by Minkowski's integral inequality and Fubini). If the discarded part $A_{\rm rest}$ obeys $\|A_{\rm rest}\|_X\le d_{\rm rest}(k)$, rewrite the retained difference as
 
 $$
-d(k)=d_{\rm rest}(k)+\int dt\,\|T_k[G_k(t)-G_0(t)]\|_X
-+\frac{k^2}{2M_{\min}}\int dt\,|t|\,\|T_k G_0(t)\|_X. \tag{4}
+e^{i\omega_k(t)|t|}T_k[G_k(t)]-T_k[G_0(t)]
+=e^{i\omega_k(t)|t|}T_k[G_k(t)-G_0(t)]+\bigl(e^{i\omega_k(t)|t|}-1\bigr)T_k[G_0(t)].
 $$
 
-Indeed $0\le\omega_k(t)=k^2/(E_{\rm first}+M_{\rm first})\le k^2/(2M_{\min})$. Equation (4) is an upper bound usable in (3), not a rate unless the weighted integrals are controlled. One may bound each $\|T_k G\|_X$ by $\int d^3x\,|\Psi_{\mathbf k}(\mathbf x)|\,\|G(\mathbf x)\|_X$. Even with fixed production support this need not stay bounded near unitarity.
+Since $\omega_k(t)$ is real, $|e^{i\omega_k(t)|t|}|=1$ and $|e^{i\omega_k(t)|t|}-1|\le\omega_k(t)|t|$. Setting $M_{\min}=\min(M_1,M_2)$ and applying the triangle and Minkowski integral inequalities in $L^2(d\nu)$ yields $\|b\|_X\le d(k)$ with
+
+$$
+d(k)=d_{\rm rest}(k)+\int_{-\infty}^{\infty} dt\,\|T_k[G_k(t)-G_0(t)]\|_X
++\frac{k^2}{2M_{\min}}\int_{-\infty}^{\infty} dt\,|t|\,\|T_k G_0(t)\|_X. \tag{4}
+$$
+
+Indeed $0\le\omega_k(t)=k^2/(E_{\rm first}+M_{\rm first})\le k^2/(2M_{\min})$ since $E_{\rm first}\ge M_{\rm first}\ge M_{\min}$. Equation (4) is an upper bound usable in (3), not a rate unless the weighted integrals are controlled. Under joint measurability, Minkowski's integral inequality bounds each $\|T_k G\|_X$ by $\int d^3x\,|\Psi_{\mathbf k}(\mathbf x)|\,\|G(\mathbf x)\|_X$ (whenever the right-hand side is finite). Even with fixed production support this need not stay bounded near unitarity.
 
 ### 2.2 What is not implied by the pole model
 
-* **Real time.** A spectral gap alone cannot bound a cut by $e^{-m|t|}$ in Minkowski time. For $s>0$, $\int_m^\infty e^{-s(E-m)}e^{-iEt}dE=e^{-imt}/(s+it)$. Retardation, negative-energy poles, inelastic cuts and off-shell residues require estimates or matching counterterms. A factor $\mathbf q^2/M_a^2$ at internal momentum $|\mathbf q|\sim R_s^{-1}$ is controlled by $1/(M_aR_s)^2$, not by $k^2/M_a^2$. Here $R_s$ is a characteristic separation. Keep such effects in (4) unless already matched.
+* **Real time.** A spectral gap alone cannot bound a cut by $e^{-m|t|}$ in Minkowski time. For $s>0$ and real $t$, $\int_m^\infty e^{-s(E-m)}e^{-iEt}dE=e^{-imt}/(s+it)$. Retardation, negative-energy poles, inelastic cuts and off-shell residues require estimates or matching counterterms. A factor $\mathbf q^2/M_a^2$ at internal momentum $|\mathbf q|\sim R_s^{-1}$ is controlled by $1/(M_aR_s)^2$, not by $k^2/M_a^2$. Here $R_s$ is a characteristic separation. Keep such effects in (4) unless already matched.
 * **Spectators.** For constants $C>1$ and $0<c_0<1$ with $Ck<c_0\Lambda_{\rm had}$, split the spectator momentum magnitude into $p\le Ck$, $Ck<p<c_0\Lambda_{\rm had}$ and $p\ge c_0\Lambda_{\rm had}$. The middle interval includes $p=\sqrt{k\Lambda_{\rm had}}$ at sufficiently small $k$. For a disjoint partition of final states the squared remainder norms add; for overlapping diagrams use the triangle inequality. For example, if the angular and other integrations in the soft squared norm leave an integrand bounded by $L p^{2-2\beta}dp$ with uniform $L$ and $\beta<3/2$, that **squared norm** is at most $L(Ck)^{3-2\beta}/(3-2\beta)$. This controls neither interference nor the other intervals by itself. Multiple spectators require a joint partition or an inclusive bound. No universal triangle exponent or automatic angular cancellation follows.
-* **Gauge links.** For a color singlet matrix $I/\sqrt{N_c}$, the color monopole commutator vanishes. This is not a contour deformation or a cancellation theorem for soft exchanges in the presence of a measured pair. In particular $W^\dagger P W=P$ does not follow from $W^\dagger W=I$ for a noncommuting measurement $P$. Ward identities, cut sums, and the absence or factorization of pinches have to be established for the proposed insertion. A universal lower bound $2m_\pi$ on all QCD exchange thresholds is not assumed.
+* **Gauge links.** For a color singlet matrix $I/\sqrt{N_c}$, the color monopole commutator $[T^a,I/\sqrt{N_c}]$ vanishes for every color generator $T^a$. This is not a contour deformation or a cancellation theorem for soft exchanges in the presence of a measured pair. In particular $W^\dagger P W=P$ does not follow from $W^\dagger W=I$ for a noncommuting measurement $P$. Ward identities, cut sums, and the absence or factorization of pinches have to be established for the proposed insertion. A universal lower bound $2m_\pi$ on all QCD exchange thresholds is not assumed.
 * **Positivity.** With metric $(+---)$ take $(\gamma^0)^\dagger=\gamma^0$, $(\gamma^j)^\dagger=-\gamma^j$ for spatial $j$, so $\gamma^\pm=(\gamma^0\pm\gamma^3)/\sqrt2$ obey $(\gamma^+)^\dagger=\gamma^-$. For $\Lambda_+=\gamma^-\gamma^+/2$, these adjoint conventions and the Clifford algebra give $\Lambda_+^2=\Lambda_+=\Lambda_+^\dagger$ and $\gamma^0\gamma^+=\sqrt2\Lambda_+^\dagger\Lambda_+$. It is the Dirac-adjoint bilinear that is nonnegative, not $\gamma^+$ itself. Neither a nonzero threshold overlap nor positivity after $\overline{\rm MS}$ subtractions follows from this identity.
 
 ## 3. Theorem 1A — density representation with an absolute error bound
@@ -87,7 +94,7 @@ B=\iint d^3x\,d^3y\,\mathcal F(\mathbf x,\mathbf y)
 =\int d\nu(X)\left|\int d^3x\,g_X(\mathbf x)\right|^2. \tag{5}
 $$
 
-Assume $B>0$, i.e. the zero-momentum overlap does not vanish almost everywhere. Set $\rho=\mathcal F/B$ and use $\langle v,Kv\rangle$ for the convergent integral of $v^*(\mathbf x)K(\mathbf x,\mathbf y)v(\mathbf y)$. Then
+Assume $B>0$, i.e. $\int d^3x\,g_X(\mathbf x)$ is nonzero on a set of positive $d\nu$-measure (finiteness $B<\infty$ follows from M). Set $\rho=\mathcal F/B$ and use $\langle u,Kv\rangle$ for the absolutely convergent integral $\iint d^3x\,d^3y\,u^*(\mathbf x)K(\mathbf x,\mathbf y)v(\mathbf y)$. Then
 
 $$
 \begin{aligned}
@@ -96,22 +103,22 @@ C_0&=\langle\Psi_{\mathbf k},\rho\Psi_{\mathbf k}\rangle,\qquad \delta=d/\sqrt B
 \end{aligned}
 $$
 
-**Proof.** The spectator measure and the spatial Lebesgue measures are $\sigma$-finite. Apply Tonelli to $h_X(\mathbf x)h_X(\mathbf y)$ with $h_X=|g_X|(1+|\Psi_{\mathbf k}|)$. Its triple integral equals the finite quantity in M. This majorant permits Fubini in (5) and for the wave pairing; the kernel need only be defined almost everywhere. For any probe satisfying the same integrability condition in place of the wave, the pairing is an integral of a squared modulus. This gives a Hermitian positive semidefinite form on admissible probes and $\|a\|_X^2=B C_0$. Expand $\|a+b\|_X^2$ and use $|\langle a,b\rangle_X|\le\|a\|_X\|b\|_X$. This proves (6), including at a zero of $a$. The constant probe $1$ denotes an integral, not a normalizable Hilbert vector. We do not identify $\langle1,\rho1\rangle=1$ with a trace. For a trace-class realization on $L^2$ it suffices additionally that $\int\|g_X\|_2^2 d\nu<\infty$: the profile map is then Hilbert–Schmidt and its product with its adjoint is trace class.
+**Proof.** The spectator measure $d\nu$ and the spatial Lebesgue measures $d^3x,d^3y$ are $\sigma$-finite. Apply Tonelli to $h_X(\mathbf x)h_X(\mathbf y)$ with $h_X=|g_X|(1+|\Psi_{\mathbf k}|)$; its triple integral equals the finite quantity in M. Since $h_X(\mathbf x)h_X(\mathbf y)$ dominates $|g_X(\mathbf x)g_X^*(\mathbf y)|$ (with or without $|\Psi_{\mathbf k}^*(\mathbf x)\Psi_{\mathbf k}(\mathbf y)|$), $\mathcal F(\mathbf x,\mathbf y)$ is well defined for Lebesgue-a.e. $(\mathbf x,\mathbf y)\in\mathbb R^6$, belongs to $L^1(\mathbb R^6)$, and Fubini justifies both (5) (giving $B<\infty$) and the wave pairing $\langle\Psi_{\mathbf k},\mathcal F\Psi_{\mathbf k}\rangle=\|a\|_X^2$ (giving $C_0=\|a\|_X^2/B<\infty$ once $B>0$). More generally, let $\mathcal A_g$ be the vector space of measurable probes $v$ satisfying $\int d\nu(X)\left[\int d^3x\,|g_X(\mathbf x)||v(\mathbf x)|\right]^2<\infty$. For any $u,v\in\mathcal A_g$, Cauchy–Schwarz in $L^2(d\nu)$ and Tonelli show $\iiint d\nu(X)\,d^3x\,d^3y\,|u(\mathbf x)g_X(\mathbf x)g_X^*(\mathbf y)v(\mathbf y)|<\infty$, so Fubini yields $\langle u,\mathcal F v\rangle=\int d\nu(X)\bigl(\int u^*g_X\bigr)\bigl(\int v^*g_X\bigr)^*$. Thus $\langle\cdot,\rho\cdot\rangle$ is a Hermitian positive semidefinite sesquilinear form on $\mathcal A_g$ (which contains $1$ and $\Psi_{\mathbf k}$ by M). Denoting the $L^2(d\nu)$ inner product by $\langle\cdot,\cdot\rangle_X$, expand $\widetilde D=\|a+b\|_X^2=\|a\|_X^2+2\operatorname{Re}\langle a,b\rangle_X+\|b\|_X^2$, divide by $B>0$, and apply Cauchy–Schwarz $|\langle a,b\rangle_X|\le\|a\|_X\|b\|_X$ together with $\|b\|_X\le d$ and $\|a\|_X=\sqrt{BC_0}$ to obtain (6), including when $a=0$. The constant probe $1$ denotes an integral, not a normalizable Hilbert vector, so we do not identify $\langle1,\rho1\rangle=1$ with a trace. For a trace-class realization on $L^2(\mathbb R^3)$ it suffices additionally that $\int\|g_X\|_2^2\,d\nu(X)<\infty$: the integral operator $(Gf)(\mathbf x)=\int d\nu(X)\,g_X(\mathbf x)f(X)$ from $L^2(d\nu)$ to $L^2(\mathbb R^3)$ is then Hilbert–Schmidt, and $GG^*$ is a positive trace-class operator with kernel $\mathcal F$ and trace $\int\|g_X\|_2^2\,d\nu(X)$.
 
-If $d\le r\|a\|_X$, (6) gives $|e_A|\le C_0(2r+r^2)$. For $C_0=O(\epsilon^{-2})$ and a vanishing absolute target $O(\epsilon^m)$ with $m>0$, $r=O(\epsilon^{m+2})$ suffices. The distinction is sharp in general: $a=1/\epsilon$, $A=(1+\epsilon^2)/\epsilon$, $B=1$ give a relative amplitude error $\epsilon^2$ but an absolute squared error $2+\epsilon^2$. This example tests the inference, not a specific QCD channel.
+If $r\ge0$ and $d\le r\|a\|_X$, then $\delta\le r\sqrt{C_0}$ and (6) gives $|e_A|\le C_0(2r+r^2)$ (when $\|a\|_X=0$ this forces $d=0$ and $e_A=0$). For $C_0=O(\epsilon^{-2})$ and a vanishing absolute target $O(\epsilon^m)$ with $m>0$, $r=O(\epsilon^{m+2})$ suffices (since $2rC_0=O(\epsilon^m)$ and $r^2C_0=O(\epsilon^{2m+2})=o(\epsilon^m)$ as $\epsilon\downarrow0$). The distinction is sharp in general: $a=1/\epsilon$, $A=(1+\epsilon^2)/\epsilon$, $B=1$ give a relative amplitude error $\epsilon^2$ but an absolute squared error $2+\epsilon^2$. This example tests the inference, not a specific QCD channel.
 
 ### 3.1 Scheme changes
 
-Consider a unitary $U$ acting on the relative space. Restrict to transformations for which all pairings below exist and the adjoint moves through them (e.g. finite-rank perturbations of the identity with sufficiently regular localized vectors). Under $g_X'=Ug_X$ and $\Psi'=U\Psi$, the unnormalized pairing is invariant. For a **fixed** reference probe,
+Consider a unitary $U$ acting on the relative space. Restrict to transformations for which all pairings below exist and the adjoint moves through them (e.g. finite-rank perturbations of the identity with sufficiently regular localized vectors). Under $g_X'=Ug_X$ and $\Psi'=U\Psi$, the unnormalized pairing $\langle\Psi',\mathcal F'\Psi'\rangle=\langle U\Psi,U\mathcal F U^\dagger U\Psi\rangle=\langle\Psi,\mathcal F\Psi\rangle$ is invariant (where $U\mathcal F U^\dagger$ denotes the kernel $\int d\nu(X)\,(Ug_X)(\mathbf x)(Ug_X)^*(\mathbf y)$). Assuming $B>0$ and keeping the reference probe $1$ **fixed**,
 
 $$
 \mathcal F'=U\mathcal F U^\dagger,\qquad B'=\langle1,\mathcal F'1\rangle,\qquad
-\rho'=\frac{B}{B'}U\rho U^\dagger\quad(B'>0). \tag{7}
+\rho'=\frac{\mathcal F'}{B'}=\frac{B}{B'}U\rho U^\dagger\quad(B'>0). \tag{7}
 $$
 
-Thus $B'C_0'=BC_0$, not necessarily $C_0'=C_0$. A zero $B'$ invalidates this normalization. Transforming the probe as well is a different convention.
+Thus $B'C_0'=BC_0$ (with $C_0'=\langle\Psi',\rho'\Psi'\rangle$), not necessarily $C_0'=C_0$. A zero $B'$ invalidates this normalization even though $\mathcal F'$ remains well defined. Transforming the reference probe to $U1$ as well is a different convention.
 
-For example in units of length $R=1$, let $\phi=(4\pi)^{-3/2}e^{-x^2/4}$, $\chi=(\pi h^2)^{-3/4}e^{-x^2/(2h^2)}$, $h>0$, $x=|\mathbf x|$. Take $\mathcal F=|\phi\rangle\langle\phi|$ and $U=I-2|\chi\rangle\langle\chi|$. Since $\int\phi=1$ and $\|\chi\|_2=1$, $B=1$ and Gaussian integration gives $B'=[1-2(2h^2/(2+h^2))^{3/2}]^2$, about $0.9960337542$ at $h=0.1$.
+For example in units of length $R=1$, let $\phi=(4\pi)^{-3/2}e^{-x^2/4}$, $\chi=(\pi h^2)^{-3/4}e^{-x^2/(2h^2)}$, $h>0$, $x=|\mathbf x|$. Take $\mathcal F=|\phi\rangle\langle\phi|$ and $U=I-2|\chi\rangle\langle\chi|$. Since $\int\phi=1$ and $\|\chi\|_2=1$, $B=1$ and Gaussian integration gives $B'=[1-2(2h^2/(2+h^2))^{3/2}]^2$, which equals about $0.9960337542$ at $h=0.1$ and vanishes at $h=\sqrt{2/(2^{5/3}-1)}\approx0.9590$.
 
 ## 4. Theorem 1B — a sufficient diagonal reduction, not an equivalence
 
