@@ -60,6 +60,13 @@ class Ablations(unittest.TestCase):
             self.assertAlmostEqual(value, expected)
         self.assertAlmostEqual((delayed[1]-delayed[0]) - (no_time[1]-no_time[0]), -1/4)
 
+    def test_L1_roundoff(self):
+        # 大余项时 |value - 1| 恰好触及误差界，按量级缩放容差以避免浮点舍入误报。
+        for spectator in (1000.1, 1e8 + 0.1):
+            value = model.intensity(0.0, spectator)
+            self.assertTrue(math.isclose(value, (1 + spectator)**2, rel_tol=1e-12))
+        self.assertTrue(math.isclose(model.intensity(math.pi, 1e6 + 0.3), (1e6 + 0.3)**2, rel_tol=1e-12))
+
     def test_L1_fixed_z_cut(self):
         # H：从在壳四动量求 q²，直接积 p dp，不用对数公式。所有动量以 M 为单位。
         for k, b, inverse in [(.01, .01, 0), (.01, .01, -1), (.03, .25, 0), (.1, .25, -.2)]:
@@ -74,6 +81,12 @@ class Ablations(unittest.TestCase):
         k = 1.e-8
         self.assertAlmostEqual(model.spectator_cut(k, k, 0), 4*math.pi*math.log(2), delta=1.e-7)
         self.assertAlmostEqual(model.spectator_cut(k, k, -1)/k**2, math.pi, places=12)
+        # 极端尺度下不因 k² 下溢或 1+k² 上溢而失败。
+        self.assertAlmostEqual(model.spectator_cut(1e-165, 1e-165, 0), 4*math.pi*math.log(2), places=12)
+        self.assertAlmostEqual(model.spectator_cut(1e200, 1.0, 0), 2*math.pi*math.log1p(4.0), places=12)
+        for bad_k, bad_b in [(0, .1), (-.1, .1), (.1, -.1)]:
+            with self.assertRaises(ValueError):
+                model.spectator_cut(bad_k, bad_b, 0)
 
     def test_L2_zero_baseline(self):
         self.assertEqual(model.ratio(spectator=0, hard=0), 5)
