@@ -19,15 +19,15 @@ $$
 S_R(\mathbf{r}^{\ast})S_R(\mathbf{r}'^{\ast})\left[1+2r_1^{\ast}r_1^{\prime\ast}+\mathrm{i}(r_1^{\ast}-r_1^{\prime\ast})\right].
 $$
 
-下标 1 表示第一坐标。`beta` 是方括号内虚奇项的倍数，依次比较 1（如上）、0（去掉）和 2（加倍）。上式方括号等于 $(1+\mathrm{i}r_1^{\ast})(1-\mathrm{i}r_1^{\prime\ast})+r_1^{\ast}r_1^{\prime\ast}$，所以核半正定；去掉虚奇项也半正定。三种核都厄米，双积分均为 1。
+下标 1 表示第一坐标。`beta` 是方括号内虚奇项的倍数，依次比较 1（如上）、0（去掉）和 2（加倍）。对任意实数 $\beta$，方括号恒等于 $(1+\mathrm{i}\beta r_1^{\ast})(1-\mathrm{i}\beta r_1^{\prime\ast})+(2-\beta^2)r_1^{\ast}r_1^{\prime\ast}$，对应基底 $(1,r_1^{\ast})$ 上的厄米系数矩阵 $\begin{pmatrix}1&-\mathrm{i}\beta\\ \mathrm{i}\beta&2\end{pmatrix}$（行列式为 $2-\beta^2$）。因 $S_R>0$ 且 $S_R,r_1^{\ast}S_R$ 在 $L^2(\mathbb{R}^3)$ 中线性无关，该核半正定当且仅当 $|\beta|\le\sqrt{2}$；故 $\beta=1,0$ 半正定，而 $\beta=2$ 不再半正定。三种核都厄米，且因奇项在对称高斯权下积分为零，双积分均为 1。
 
-在两个高斯因子的乘积下，$\mathbf{r}$、$\mathbf{s}$ 独立，每个坐标的方差分别为 1 和 4。用 $2r_1^{\ast}r_1^{\prime\ast}=2r_1^2-s_1^2/2$，对 $\mathbf{s}$ 积分，虚奇项消失，三种核都给出
+在两个高斯因子的乘积下，$\mathbf{r}$、$\mathbf{s}$ 独立，每个坐标的方差分别为 1 和 4（对应 $\mathbf{r}^{\ast}=\mathbf{r}+\mathbf{s}/2$、$\mathbf{r}^{\prime\ast}=\mathbf{r}-\mathbf{s}/2$）。用 $1+2r_1^{\ast}r_1^{\prime\ast}+\mathrm{i}\beta(r_1^{\ast}-r_1^{\prime\ast})=1+2r_1^2-s_1^2/2+\mathrm{i}\beta s_1$ 对 $\mathbf{s}$ 积分（$\mathbb{E}[s_1^2]=4$，$\mathbb{E}[s_1]=0$），虚奇项消失，三种核都给出
 
 $$
 \mathcal{S}_{12}^{h_1 h_2/i}(\mathbf{r})=(2r_1^2-1)\frac{e^{-\mathbf{r}^2/2}}{(2\pi)^{3/2}}.
 $$
 
-源在原点附近为负，说明核半正定不保证源处处非负。取自由平面波 $\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}^{\ast})=e^{\mathrm{i}\mathbf{k}^{\ast}\cdot\mathbf{r}^{\ast}}$，则 $C_{\mathrm{KP}}=1$。$S_R$ 和 $r_1^{\ast}S_R$ 的傅里叶振幅分别为 $e^{-\mathbf{k}^{\ast 2}}$ 和 $-2\mathrm{i}k_1^{\ast}e^{-\mathbf{k}^{\ast 2}}$。代入双点配对，原例和去奇部的结果分别为
+源在原点附近为负，说明核半正定不保证源处处非负。取自由平面波 $\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}^{\ast})=e^{\mathrm{i}\mathbf{k}^{\ast}\cdot\mathbf{r}^{\ast}}$，则 $C_{\mathrm{KP}}=1$。在双点配对 $\iint\Psi_{\mathbf{k}^{\ast}}^{(-)\ast}(\mathbf{r}^{\ast})\hat{\rho}(\mathbf{r}^{\ast},\mathbf{r}^{\prime\ast})\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}^{\prime\ast})\,d^3\mathbf{r}^{\ast}d^3\mathbf{r}^{\prime\ast}$ 中，按共轭波采用的傅里叶变换 $\int d^3\mathbf{r}^{\ast}\,e^{-\mathrm{i}\mathbf{k}^{\ast}\cdot\mathbf{r}^{\ast}}(\cdot)$ 计算，$S_R$ 和 $r_1^{\ast}S_R$ 的变换值分别为 $e^{-\mathbf{k}^{\ast 2}}$ 和 $-2\mathrm{i}k_1^{\ast}e^{-\mathbf{k}^{\ast 2}}$（此符号约定确定下方一阶项 $+4k_1^{\ast}$ 的正负）。代入双点配对，原例（$\beta=1$）和去奇部（$\beta=0$）的结果分别为
 
 $$
 \begin{aligned}
@@ -36,9 +36,9 @@ $$
 \end{aligned}
 $$
 
-- **只去奇部。** 沿第一轴取 $k_1^{\ast}=0.01$，$C_{\mathrm{exact}}-C_{\mathrm{KP}}$ 从 $0.04059186$ 变成 $0.00059986$。展开首项分别为 $4k_1^{\ast}$ 和 $6(k_1^{\ast})^2$。对每个固定核，绝对二阶矩与动量无关。因此仅凭厄米性不能保证二阶界。
-- **只转探针。** 保留奇部，改沿第二轴，$k_1^{\ast}=0$。误差为 $e^{-2\mathbf{k}^{\ast 2}}-1$。核仍非偶，一阶项却消失。
-- **只加倍奇部。** 固定 $k_1^{\ast}=-1/2$、其余分量为零，$C_{\mathrm{exact}}$ 从 $e^{-1/2}$ 变成 $-e^{-1/2}$。L0 的三角不等式仍成立，但加倍后的核不再半正定，负配对不能解释成振幅范数平方。
+- **只去奇部。** 沿第一轴（$k_2^{\ast}=k_3^{\ast}=0$）取 $k_1^{\ast}=0.01$，$C_{\mathrm{exact}}-C_{\mathrm{KP}}$ 从 $0.04059186$ 变成 $0.00059986$。沿第一轴展开的首项分别为 $4k_1^{\ast}$ 和 $6(k_1^{\ast})^2$，其中一阶项恰与 [L0](README.md#l0) 的 $\int d^3\mathbf{r}\sum_a K^a S_a^{(1)}=4\beta k_1^{\ast}$ 一致（此处 $K^a=k_a^{\ast}$，$S_1^{(1)}(\mathbf{r})=-\mathrm{i}(\mathrm{i}\beta)\mathbb{E}[s_1^2]\,e^{-\mathbf{r}^2/2}/(2\pi)^{3/2}=4\beta\,e^{-\mathbf{r}^2/2}/(2\pi)^{3/2}$）。对每个固定核，绝对二阶矩 $\iint d^3\mathbf{r}\,d^3\mathbf{s}\,|\mathbf{s}|^2|\hat{\rho}_{12}^{h_1 h_2/i}|$ 均有限且与动量无关，但 $\beta=1$ 时核关于 $\mathbf{s}$ 非偶、一阶奇部不抵消，故修订稿式 (10) 不适用。因此仅凭厄米性不能保证二阶界。
+- **只转探针。** 保留奇部，改沿第二轴，$k_1^{\ast}=0$。误差为 $e^{-2\mathbf{k}^{\ast 2}}-1$。核仍非偶，但 $K^1=k_1^{\ast}=0$，一阶项因探针与奇部方向正交而消失。
+- **只加倍奇部。** 固定 $k_1^{\ast}=-1/2$、其余分量为零，$C_{\mathrm{exact}}$ 从 $e^{-1/2}$ 变成 $-e^{-1/2}$。L0 的三角不等式仍成立（不依赖半正定性），但加倍后的核行列式 $2-\beta^2=-2<0$、不再半正定，负配对不能解释成振幅范数平方。
 
 ## B
 
@@ -53,7 +53,7 @@ S_R\!\left(\frac{\mathbf{r}'+\mathbf{r}''}{2}\right)
 \exp\!\left[-\frac{\Lambda_q^2}{2}(\mathbf{r}'-\mathbf{r}'')^2\right].
 $$
 
-$I_0(\eta)$ 是原稿式 (3.5) 中未归一化指数因子的双积分，尖括号表示按 $\hat{\rho}_\eta$ 取平均。两端对应坐标的相关系数为 $\rho_c=(1-\eta^2)/(1+\eta^2)$。在零力程弹性模型的阈值，$\Psi_{\mathbf{0}}^{(-)}(\mathbf{r}^{\ast})=1+f_0/r^{\ast}$，$f_0=f_0(0)=-a_0$ 为固定实数。展开双点乘积得（$\eta=1$ 取连续极限）
+$I_0(\eta)$ 是原稿式 (3.5) 中未归一化指数因子的双积分，尖括号表示按 $\hat{\rho}_\eta$ 取平均。两端对应坐标的相关系数为 $\rho_c=(1-\eta^2)/(1+\eta^2)\in[0,1)$。在零力程弹性模型的阈值，取固定有限非零实散射长度 $a_0$（对应 $f(k^{\ast})=(-1/a_0-\mathrm{i}k^{\ast})^{-1}$），$\Psi_{\mathbf{0}}^{(-)}(\mathbf{r}^{\ast})=1+f_0/r^{\ast}$，$f_0=f_0(0)=-a_0$。展开双点乘积得（$\eta=1$ 取连续极限）
 
 $$
 \begin{aligned}
@@ -63,7 +63,7 @@ C_\eta^{\mathrm{exact}}(0)&=1+2f_0\frac{I_1(\eta)}{I_0(\eta)}+f_0^2\frac{I_2(\et
 \end{aligned}
 $$
 
-**复算二次项。** 每个端点的单坐标方差为 $R_s^2(1+\eta^2)$。对两个半径都用 $1/r'=\sqrt{2/\pi}\int_0^\infty e^{-r'^2t^2/2}dt$，按端点标准差把两个积分变量无量纲化。三对独立的高斯积分给出
+**复算二次项。** 每个端点的单坐标标准差为 $\sigma=R_s\sqrt{1+\eta^2}$。对两个半径都用 $1/r'=\sqrt{2/\pi}\,\sigma^{-1}\int_0^\infty e^{-r'^2t^2/(2\sigma^2)}dt$，无量纲化后因被积函数非负，由 Tonelli 定理交换期望与 $(t,y)$ 积分。每对标准化坐标具有协方差矩阵 $\Sigma=\begin{pmatrix}1&\rho_c\\ \rho_c&1\end{pmatrix}$，其高斯积分给出 $[\det(I+\Sigma\,\mathrm{diag}(t^2,y^2))]^{-1/2}=[1+t^2+y^2+(1-\rho_c^2)t^2y^2]^{-1/2}$；三对独立坐标相乘得
 
 $$
 \begin{aligned}
@@ -76,52 +76,52 @@ $$
 
 先积 $y$，再令 $t=x/\sqrt{1-x^2}$。最后一个积分为 $\arcsin(\rho_c)/\rho_c$，$\rho_c=0$ 时取 1。因此 $\eta=1$ 时 $I_2/I_0=1/(\pi R_s^2)$。代码用 $\arcsin\rho_c=2\arctan[(1-\eta)/(1+\eta)]$ 的等价形式并单独处理端点。
 
-**只去相干性。** $\eta=0$ 指对角极限。保持源 $S_R$ 和 $f_0/R_s=1$，$\eta=0.01\to0$ 给出 $3.58305610\to3.59576912$。由原稿式 (3.6a,b)，固定 $f_0/R_s\ne0$ 时
+**只去相干性。** $\eta=0$ 指对角极限。保持源 $S_R$ 和 $f_0/R_s=1$，$\eta=0.01\to0$ 给出 $3.58305610\to3.59576912$。由于 $R_s I_1(\eta)/I_0(\eta)=\sqrt{2/\pi}\,[1-\eta^2/2+\mathcal{O}(\eta^4)]$，线性项完全来自 $I_2/I_0$；由原稿式 (3.6a,b)，固定 $f_0/R_s\ne0$ 且 $\eta\downarrow0$ 时（余项常数依赖 $f_0/R_s$），
 
 $$
 C_\eta^{\mathrm{exact}}(0)-C_{\mathrm{KP}}(\mathbf{0})
 =-\frac{4}{\pi}\frac{f_0^2}{R_s^2}\eta+\mathcal{O}(\eta^2).
 $$
 
-固定散射长度下，波的模不超过 $1+|a_0|/r^{\ast}$，相应乘积在高斯权下可积。因此两项在阈值连续。对充分小但固定的正 $\eta$，偏差不会随动量消失，哪怕散射很弱。
+固定非零散射长度时，对所有 $k^{\ast}\ge0$ 有 $|f(k^{\ast})|=(a_0^{-2}+k^{\ast 2})^{-1/2}\le|a_0|$，故 $|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}^{\ast})|\le1+|a_0|/r^{\ast}$；控制函数 $(1+|a_0|/r')(1+|a_0|/r'')$ 在任意固定 $\eta\in(0,1]$ 的 $\hat{\rho}_\eta$ 下可积（对角极限 $\eta=0$ 下 $(1+|a_0|/r)^2$ 在 $S_R$ 下可积，因三维高斯满足 $\mathbb{E}[1/r^2]<\infty$）。由控制收敛定理，两项在阈值均连续。对充分小但固定的正 $\eta$，偏差不会随动量消失，哪怕散射很弱。
 
 **只去末态相互作用。** 固定两个 KP 源的 $R_s$ 为 1 和 2（同一长度单位）。$f_0=1$ 时两者的阈值差为 $\sqrt{2/\pi}+3/4$；关掉散射后为 0。自由、可区分粒子的波函数模平方为 1，所有单位积分的 KP 源给出同样结果。这并不说明打开散射就能唯一反演。
 
-**调谐极限不同。** 固定 $R_s$ 和非零的 $k^{\ast}a_0$，让 $k^{\ast}R_s\to0$ 和 $\eta\to0$。此时 $a_0$ 不再固定，必须使用完整有限动量波，不能把上面的阈值展开直接代入。由[修订稿 §5.1](https://github.com/Guns160/FF-SourceFunction/blob/08c0cd118028bc3e45f84fad41f2450445ab1d69/FINAL_PROOF_MANUSCRIPT.md#L185-L199) 的一致估计，
+**调谐极限不同。** 固定 $R_s>0$ 和非零实数 $c=k^{\ast}a_0$，令 $u=k^{\ast}R_s\downarrow0$，并取 $0<\eta=\eta(u)\le1$ 且 $\eta(u)\downarrow0$。此时每个 $k^{\ast}>0$ 处 $a_0=c/k^{\ast}$ 不再固定，必须使用完整有限动量波 $\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}^{\ast})=e^{\mathrm{i}\mathbf{k}^{\ast}\cdot\mathbf{r}^{\ast}}+f(k^{\ast})^{\ast}e^{-\mathrm{i}k^{\ast}r^{\ast}}/r^{\ast}$（$k^{\ast}|f(k^{\ast})|=|c|/\sqrt{1+c^2}$），不能把上面的阈值展开直接代入。由[修订稿 §5.1](https://github.com/Guns160/FF-SourceFunction/blob/08c0cd118028bc3e45f84fad41f2450445ab1d69/FINAL_PROOF_MANUSCRIPT.md#L185-L199) 的一致估计（固定 $c$ 时余项常数在 $0<u,\eta\le1$ 上一致），
 
 $$
-(k^{\ast}R_s)^2\bigl[C_\eta^{\mathrm{exact}}(k^{\ast})-C_{\mathrm{KP}}(\mathbf{k}^{\ast})\bigr]
-=-\frac{4}{\pi}\frac{(k^{\ast}a_0)^2}{1+(k^{\ast}a_0)^2}\eta
-+\mathcal{O}\!\left(\eta^2+(k^{\ast}R_s)^2\eta\right).
+u^2\bigl[C_\eta^{\mathrm{exact}}(k^{\ast})-C_{\mathrm{KP}}(\mathbf{k}^{\ast})\bigr]
+=-\frac{4}{\pi}\frac{c^2}{1+c^2}\eta
++\mathcal{O}\!\left(\eta^2+u^2\eta\right).
 $$
 
-仅对这个调谐族，**对角误差**趋于零当且仅当 $\eta=o((k^{\ast}R_s)^2)$。`threshold` 不计算此极限；有限动量积分见 [JointLimit.wl](https://github.com/Guns160/FF-SourceFunction/blob/08c0cd118028bc3e45f84fad41f2450445ab1d69/JointLimit.wl)。
+仅对这个调谐族与**单独的对角误差**（不含匹配余项），对任意正目标 $T(u)\to0$，该误差为 $\mathcal{O}(T(u))$ 当且仅当 $\eta(u)=\mathcal{O}(u^2 T(u))$；特别地，它趋于零当且仅当 $\eta(u)=o(u^2)$。若改把 $\eta\in(0,1]$ 固定为正数，则修订稿式 (12) 给出 $u^2[C_\eta^{\mathrm{exact}}(k^{\ast})-C_{\mathrm{KP}}(\mathbf{k}^{\ast})]\to\frac{c^2}{1+c^2}[B_G(\eta)-1]<0$，其中 $B_G(\eta)=R_s^2 I_2(\eta)/I_0(\eta)$（因 $\arctan\eta$ 在 $(0,1)$ 上严格凹，$\frac{4}{\pi}\arctan\eta>\eta>\eta^2$，且 $B_G(1)=1/\pi<1$），未缩放误差按 $u^{-2}$ 发散。`threshold` 不计算此极限；有限动量积分见 [JointLimit.wl](https://github.com/Guns160/FF-SourceFunction/blob/08c0cd118028bc3e45f84fad41f2450445ab1d69/JointLimit.wl)。
 
 ## C
 
 ### 时间与旁观者的影响能直接相加吗？
 
-对应 `L1` 的 `intensity`。固定同一个末态，令保留振幅为 1。取两条等权发射路径，自由传播已吸收到等时生产振幅中，只在第二条上加入[原稿式 (2.23)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L466-L473) 的第二个相位因子。此例的旁观者余项只取原稿式 (2.9) 的三体振幅修正，数值设为 0 或 $1/4$。产额为
+对应 `L1` 的 `intensity`。固定同一个末态，令保留振幅为 1。取两条等权发射路径，自由传播已吸收到等时生产振幅中，只在第二条上加入[原稿式 (2.23)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L466-L473) 的第二个相位因子，记相位角 $\theta=(E_{\mathrm{first}}^{\ast}-M_{\mathrm{first}})|\Delta t^{\ast}|\in\mathbb{R}$。此例的旁观者余项只取[原稿式 (2.9)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L336-L340) 的三体振幅修正 $b=\delta\mathcal{M}_{X,\alpha}^{(3\text{-body})}$，数值设为 0 或 $1/4$。产额为
 
 $$
-\left|\frac{1+\exp[\mathrm{i}(E_{\mathrm{first}}^{\ast}-M_{\mathrm{first}})|\Delta t^{\ast}|]}{2}
+\left|\frac{1+e^{\mathrm{i}\theta}}{2}
 +\delta\mathcal{M}_{X,\alpha}^{(3\text{-body})}\right|^2.
 $$
 
-总振幅余项的模不超过相位角绝对值的一半加三体修正的模。这里没有把三体修正当作一般匹配的全部误差。
+改写为 $|1+\delta_t+b|^2$（其中 $\delta_t=(e^{\mathrm{i}\theta}-1)/2$），由 $|e^{\mathrm{i}\theta}-1|=2|\sin(\theta/2)|\le|\theta|$ 和三角不等式得 $|\delta_t+b|\le|\theta|/2+|b|=:\delta$，再按修订稿式 (6) 得 $|\text{产额}-1|\le2\delta+\delta^2$。这里没有把三体修正当作一般匹配的全部误差。
 
 | 相位角 | 无三体修正 | 三体振幅修正为 $1/4$ |
 |---|---:|---:|
 | $0$ | $1$ | $25/16$ |
 | $\pi/2$ | $1/2$ | $13/16$ |
 
-同行或同列比较才是单项消融。两次差分 $13/16-25/16-1/2+1=-1/4$ 来自干涉。这里改变的是相对相位，不是整体相位。若余项属于正交末态，就应加概率而非振幅。真实的时间投影和旁观者误差仍需独立估计。
+同行或同列比较才是单项消融。在 $\theta=\pi/2,b=1/4$ 处，两次差分 $13/16-25/16-1/2+1=2\operatorname{Re}(\delta_t^{\ast}b)=2(-1/2)(1/4)=-1/4$ 正是同时开启两项扰动与单独效应之和间的干涉交叉项。这里改变的是两条路径之间的相对相位，而非同时乘在总振幅上的整体相位（后者在取模平方时抵消）。若余项属于正交末态，就应加概率而非振幅。真实的时间投影和旁观者误差仍需独立估计。
 
 ## D
 
 ### 基线用在哪里？
 
-对应 `two_sites` 与 `L2`。取单个末态的秩一核 $\mathcal{F}_i$，将两点的积分权重吸收到等时生产振幅中。用原稿 §2.4 的两端 $\mathbf{r}^{\ast},\mathbf{r}'^{\ast}$ 和中点 $\mathbf{r}$。对角项不变，两个非对角项互为共轭。未归一化的双点主项减去 $\mathcal{K}[F_i]$ 等于
+对应 `two_sites` 与 `L2`。取单个末态的秩一核 $\mathcal{F}_i$，将两点的积分权重吸收到等时生产振幅 $g=(g_1,g_2)$ 中，于是 $\mathcal{F}_i(\mathbf{r}^{\ast},\mathbf{r}'^{\ast})=g_1 g_2^{\ast}$。用原稿 §2.4 的两端 $\mathbf{r}^{\ast},\mathbf{r}'^{\ast}$ 和中点 $\mathbf{r}=(\mathbf{r}^{\ast}+\mathbf{r}'^{\ast})/2$。在离散两点 KP 约化中，两个对角元位于 $(\mathbf{r}^{\ast},\mathbf{r}^{\ast})$ 和 $(\mathbf{r}'^{\ast},\mathbf{r}'^{\ast})$ 上、波权不变，两个互为共轭的非对角元共享中点 $\mathbf{r}$ 并合为 $2\operatorname{Re}[\mathcal{F}_i(\mathbf{r}^{\ast},\mathbf{r}'^{\ast})]|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r})|^2$。未归一化的双点主项减去 $\mathcal{K}[F_i]$ 等于
 
 $$
 2\operatorname{Re}\!\left\{\mathcal{F}_i(\mathbf{r}^{\ast},\mathbf{r}'^{\ast})
@@ -129,7 +129,7 @@ $$
 -|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r})|^2\right]\right\}.
 $$
 
-将实部改为模即得 L0 的上界。`L2` 固定两端波值为 $(1,-1)$。第一通道的等时生产振幅为 $(1,-1)$，基线为 0，双点主项为 $|1+1|^2=4$，KP 主项为 $2-2|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r})|^2$。删掉第一通道则不管中点波值如何，贡献都为 0。
+将实部改为模即得 L0 的上界。`L2` 固定两端波值 $(\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}^{\ast}),\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}'^{\ast}))=(1,-1)$（故 $\Psi_{\mathbf{k}^{\ast}}^{(-)\ast}(\mathbf{r}^{\ast})\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r}'^{\ast})=-1$）。第一通道的等时生产振幅为 $(1,-1)$，基线为 $|1+(-1)|^2=0$，双点主项为 $|1\cdot 1+(-1)\cdot(-1)|^2=4$，KP 主项为 $2-2|\Psi_{\mathbf{k}^{\ast}}^{(-)}(\mathbf{r})|^2$。删掉第一通道则不管中点波值如何，贡献都为 0。
 
 第二通道的等时生产振幅为 $(1,0)$，没有非对角项。保留振幅余项 $1/4$ 和硬过程余项 $1/8$，第二通道与硬过程余项共给 $(1+1/4)^2+1/8=27/16$。总基线 $D=1$。每一行从同一个完整值出发，分别做两种操作，不重新拟合余项。
 
@@ -140,16 +140,16 @@ $$
 
 原例重合是因为中点波函数的模为 1，不是因为第一通道的基线为零。第二行只改中点模，作为离散核的回归对照，不假定它仍是自由平面波。若把 KP 错写成跳过零基线通道，第一行会通过，第二行会失败。
 
-- **换方案。** 若等时生产振幅与散射波同时作酉变换且可移伴随，未归一化配对不变。常数探针不动时，$\widetilde{D}_{1,(0)}^{h_1 h_2/i}$ 可变：将 $(1,1)$ 的第二分量反号，基线从 4 变为 0。变换后不能再除以该通道的基线。
-- **小分母。** 仅 $D\ne0$ 不给一致误差界。分子有界且 $|D|$ 有正下界是充分条件；若分子同步趋零也可能有界。对于加号分布，卷积误差还依赖端点差值，不能只看点态误差。
+- **换方案。** 若等时生产振幅与散射波同时作酉变换且可移伴随，未归一化配对不变。常数探针不动时，$\widetilde{D}_{1,(0)}^{h_1 h_2/i}$ 可变：另取二分量振幅 $g=(1,1)$ 并施加酉变换 $U=\mathrm{diag}(1,-1)$（将第二分量反号，对应 [ThresholdAudit.lean](../ThresholdAudit.lean) 的离散例），基线从 4 变为 0。固定参考探针 $(1,1)$ 时，该通道不再满足修订稿式 (6)–(7) 的归一化写法。
+- **小分母。** 仅 $D\ne0$ 不给一致误差界。分子有界且 $|D|$ 有正下界是充分条件；若分子同步趋零也可能有界。对于加号分布，例如按标准定义 $\int_0^1 f(x)(1-x)_+^{-1}dx=\int_0^1 [f(x)-f(1)](1-x)^{-1}dx$ 在 $z_h\in(0,1)$ 处作用于 $E_i$，有 $\int_{z_h}^1 \frac{du}{u}\frac{E_i(u)}{(1-z_h/u)_+}=\int_{z_h}^1 \frac{dx}{x}\frac{E_i(z_h/x)-xE_i(z_h)}{1-x}+E_i(z_h)\ln(1-z_h)$；卷积误差依赖 $E_i$ 在端点 $u=z_h$ 附近的差值正则性（以及 $|E_i(z_h)|$ 与远离 $z_h=1$ 的条件），不能只看点态误差大小。
 
 ## E
 
 ### 形状不变，能证明演化闭合吗？
 
-对应 `L3` 的 `slopes`。把投影后的空间分布离散成两格，以普通乘法模拟卷积。两个通道的硬系数为 $(H_1,H_2)=(1,2)$，投影为 $F_1=(1,1)$、$F_2=(1,2)$。按原稿 §5.1，$N=H_1F_1+H_2F_2=(3,5)$，$D=8$，$S_{12}=N/D$。
+对应 `L3` 的 `slopes`。把投影后的空间分布离散成两格（以两格之和模拟 $\int d^3\mathbf{r}^{\ast}$），以普通乘法模拟卷积。两个通道的硬系数为 $(H_1,H_2)=(1,2)$，投影为 $F_1=(1,1)$、$F_2=(1,2)$。按原稿 §5.1，$N=H_1F_1+H_2F_2=(3,5)$，$D=3+5=8$，$S_{12}=N/D=(3/8,5/8)$。
 
-令 $P_{21}^{(T)}=1$、$P_{12}^{(T)}=2$，对角元为 0。这只是乘积法则的例子，不是实际劈裂函数。只比较同一初值处对 $\ln\mu^2$ 的导数。按 L3，基准导数分别是 $dF_1/d\ln\mu^2=F_2$、$dF_2/d\ln\mu^2=2F_1$ 和 $(dH_1/d\ln\mu^2,dH_2/d\ln\mu^2)=(-4,-1)$。
+令 $P_{21}^{(T)}=1$、$P_{12}^{(T)}=2$，对角元为 0（$P_{ji}^{(T)}$ 按子部分子 $j$ 由母部分子 $i$ 产生约定）。这只是乘积法则的例子，不是实际劈裂函数。只比较同一初值处对 $\ln\mu^2$ 的导数。按 L3，基准导数分别是 $dF_1/d\ln\mu^2=P_{21}^{(T)}F_2=F_2$、$dF_2/d\ln\mu^2=P_{12}^{(T)}F_1=2F_1$ 以及 $(dH_1/d\ln\mu^2,dH_2/d\ln\mu^2)=(-H_2P_{12}^{(T)},-H_1P_{21}^{(T)})=(-4,-1)$。
 
 | 相对于基准只改一处 | $dN/d\ln\mu^2$ | $dD/d\ln\mu^2$ | 首格 $dS_{12}/d\ln\mu^2$ |
 |---|---|---:|---:|
@@ -160,10 +160,10 @@ $$
 
 最后一行的形状不变，但总基线在变。只看归一化曲线无法诊断是否有遗漏的混合。
 
-**两个商法则。** 投影到 $F_i$、$\widetilde{D}_{1,(0)}^{h_1 h_2/i}$ 或 $M_i^{(2)}=\int d^3\mathbf{r}^{\ast}\,\mathbf{r}^{\ast 2}F_i(\mathbf{r}^{\ast})/6$ 时，须分别允许空间积分与尺度微分、与每项演化卷积交换。对普通积分可用差商支配与联合绝对可积性；对分布须检查测试函数拓扑和端点。以下两式只用核侧演化。
+**两个商法则。** 投影到 $F_i$、$\widetilde{D}_{1,(0)}^{h_1 h_2/i}$ 或 $M_i^{(2)}=\int d^3\mathbf{r}^{\ast}\,\mathbf{r}^{\ast 2}F_i(\mathbf{r}^{\ast})/6$ 时，须分别允许空间积分与尺度微分、与每项演化卷积交换。对普通积分可用差商支配与联合绝对可积性（其中二阶矩投影需双点核本身满足 $\iint d^3\mathbf{r}^{\ast}\,d^3\mathbf{s}^{\ast}\,\mathbf{r}^{\ast 2}|\mathcal{F}_i(\mathbf{r}^{\ast}+\mathbf{s}^{\ast}/2,\mathbf{r}^{\ast}-\mathbf{s}^{\ast}/2)|<\infty$，它强于 $\int d^3\mathbf{r}^{\ast}\,\mathbf{r}^{\ast 2}|F_i|<\infty$）；对分布须检查测试函数拓扑和端点。以下两式只用核侧演化。
 
 1. **分通道源函数。** 对 $\mathcal{S}_{12}^{h_1 h_2/i}=F_i/\widetilde{D}_{1,(0)}^{h_1 h_2/i}$ 求导。若卷积支撑上各通道都可归一化，分子中出现[原稿式 (4.13)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L907-L914) 的差 $\mathcal{S}_{12}^{h_1 h_2/j}(\mathbf{r}^{\ast};u,\mu)-\mathcal{S}_{12}^{h_1 h_2/i}(\mathbf{r}^{\ast};z,\mu)$。若子通道基线为零，卷积内直接保留 $F_j$ 和 $\widetilde{D}_{1,(0)}^{h_1 h_2/j}$。母通道基线非零时仍可用商法则；母通道基线为零时，不能定义该通道的归一化源。
-2. **二阶矩。** 按[原稿 §6.2](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L1112-L1125)，纯光子交换且仅取 Born 硬系数时，$\mathcal{D}_0=\sum_{i=q,\bar q}e_i^2\widetilde{D}_{1,(0)}^{h_1 h_2/i}$、$\mathcal{M}^{(2)}=\sum_{i=q,\bar q}e_i^2 M_i^{(2)}$。固定 $z_h$ 和活跃物种，要求绝对二阶矩存在、$\mathcal{D}_0\ne0$。在此近似下 $R_{\mathrm{eff}}^2=\mathcal{M}^{(2)}/\mathcal{D}_0$。沿 $\mu=Q$ 且无其他 $Q$ 依赖时，
+2. **二阶矩。** 按[原稿 §6.2](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L1112-L1125)，纯光子交换且仅取 Born 硬系数（约去分子分母共有的 $Q$ 依赖硬因子）时，$\mathcal{D}_0=\sum_{i=q,\bar q}e_i^2\widetilde{D}_{1,(0)}^{h_1 h_2/i}$、$\mathcal{M}^{(2)}=\sum_{i=q,\bar q}e_i^2 M_i^{(2)}$。固定 $z_h$ 和活跃物种，要求上述绝对二阶矩存在且相应交换成立、$\mathcal{D}_0\ne0$。在此近似下 $R_{\mathrm{eff}}^2=\mathcal{M}^{(2)}/\mathcal{D}_0$。沿 $\mu=Q$（$P_{ji}^{(T)}$ 取在 $\alpha_s(Q)$ 处，且外层仅对 $i=q,\bar q$ 求和而每个 $dM_i^{(2)}/d\ln Q^2$、$d\widetilde{D}_{1,(0)}^{h_1 h_2/i}/d\ln Q^2$ 内的子部分子 $j$ 仍遍取 $q,\bar q,g$）且无其他 $Q$ 依赖时，
 
 $$
 \frac{dR_{\mathrm{eff}}^2}{d\ln Q^2}=\frac{1}{\mathcal{D}_0}\left(
