@@ -20,7 +20,7 @@ $$
 
 先不吸收权重。原稿定义 $\mathcal M_{X,\alpha}^{(i)}={}_{\mathrm{out}}\langle P_1,P_2;X|\bar{\mathcal O}^{(i)}_\alpha(0)|0\rangle$。在保平移、保正的正则化中，若两侧插入互为相应的伴随，平移左侧插入并积分 $\xi^-$，得到 $\delta(k^+-P_h^+-P_X^+)$。这一步没有移走任何 Wilson 线。单侧振幅可带端点颜色指标，规范不变性应检查收缩后的对象。
 
-原稿式 (2.4) 的 $\mathcal P^{(i)}_{\beta\alpha}$ 要按式 (1.5) 的完整双线性理解。对夸克，若左侧列为 $v$，则右侧行为 $v^\dagger\gamma^0$，迹为 $v^\dagger\gamma^0\gamma^+v=\sqrt2\|\Lambda_+v\|^2$，其中 $\Lambda_+=\gamma^-\gamma^+/2$。若直接用右侧行 $r^T=v^\dagger\gamma^0$，双线性为 $r^T(\gamma^+\gamma^0)r^{\ast}=\sum_{\alpha,\beta}r_\alpha(\gamma^+\gamma^0)_{\alpha\beta}r_\beta^{\ast}$（写成 $\sum_{\alpha,\beta}r_\beta^{\ast}\mathcal P^{(q)}_{\beta\alpha}r_\alpha$ 时为 $(\gamma^+\gamma^0)^T$，标准实 Dirac/Weyl 表示下即 $\gamma^+\gamma^0$）；反夸克按列、行顺序相应还原。胶子取物理横向偏振。不是把 $\gamma^+$ 当正矩阵。对零范数方向取商。以下假设末态求和确为正测度且正则化后各范数有限；不把它推广到任意 $\overline{\mathrm{MS}}$ 减除结果。
+原稿式 (2.4) 的 $\mathcal P^{(i)}_{\beta\alpha}$ 要按式 (1.5) 的完整双线性理解。取度规 $(+---)$ 与厄米性约定 $(\gamma^0)^\dagger=\gamma^0$、$(\gamma^j)^\dagger=-\gamma^j$（$j=1,2,3$），则 $\gamma^\pm=(\gamma^0\pm\gamma^3)/\sqrt2$ 满足 $(\gamma^+)^\dagger=\gamma^-$，且 $\Lambda_\pm=\gamma^\mp\gamma^\pm/2$ 为正交投影（$\Lambda_\pm^2=\Lambda_\pm=\Lambda_\pm^\dagger$）。对夸克，若左侧列为 $v$，则右侧行为 $v^\dagger\gamma^0$，迹为 $v^\dagger\gamma^0\gamma^+v=\sqrt2\|\Lambda_+v\|^2$。若直接用右侧行 $r^T=v^\dagger\gamma^0$，双线性为 $r^T(\gamma^+\gamma^0)r^{\ast}=\sum_{\alpha,\beta}r_\alpha(\gamma^+\gamma^0)_{\alpha\beta}r_\beta^{\ast}$（写成 $\sum_{\alpha,\beta}r_\beta^{\ast}\mathcal P^{(q)}_{\beta\alpha}r_\alpha$ 时 $\mathcal P^{(q)}=(\gamma^+\gamma^0)^T$）；由于 $\gamma^+\gamma^0=\sqrt2\Lambda_-=\sqrt2\Lambda_-^\dagger\Lambda_-$，任意满足上述厄米性约定的表示下 $\gamma^+\gamma^0$ 与 $(\gamma^+\gamma^0)^T$ 均厄米半正定；在 $\gamma^0,\gamma^3$ 为实矩阵的标准 Dirac/Weyl 表示下（尽管 $\gamma^2$ 为纯虚矩阵），$\gamma^+\gamma^0$ 为实对称矩阵，故 $(\gamma^+\gamma^0)^T=\gamma^+\gamma^0$。对反夸克，$\bar{\mathcal O}_\alpha^{(\bar q)}=\psi_\alpha$ 对应列向量 $v_\alpha$，按 $\sum_{\alpha,\beta}[\mathcal M_{X,\beta}^{(\bar q)}]^{\ast}\mathcal P^{(\bar q)}_{\beta\alpha}\mathcal M_{X,\alpha}^{(\bar q)}$ 书写时直接得 $\mathcal P^{(\bar q)}=\gamma^0\gamma^+=\sqrt2\Lambda_+$（无需转置）。胶子取物理横向偏振。不是把 $\gamma^+$ 当正矩阵。对零范数方向取商。以下假设末态求和确为正测度且正则化后各范数有限；不把它推广到任意 $\overline{\mathrm{MS}}$ 减除结果。
 
 **共同空间可以显式构造。** 在质心系，每个有 $n\ge1$ 个在壳旁观者的扇区，取 $x_j=p_j^{\ast+}/P_X^{\ast+}$，$P_X^{\ast+}=(1-z)M_h/(\sqrt2 z)$ 为切口规定的值。则
 
@@ -120,18 +120,18 @@ $$
 
 **误差阶数。** 第一项为零时，波界一致有界、$L$ 有界、$\int t\|j(t;0)\|_Ydt$ 一致有限，才由此得到二阶绝对振幅界。若沿 $k^{\ast}a_0=c\ne0$ 波界增长为 $O(1/k^{\ast})$，其余条件一致，也只保证一阶。甚至只要有共同包络 $\|j(t;0)\|_Y\le h(t)$ 且 $\int(1+\sqrt{\Lambda_M t})h(t)dt<\infty$，就可用 $\min(2,ut)/k^{\ast}\le\sqrt{t/\mu_{12}}$ 和支配收敛得到 $o(1)$。这些都是振幅界，不能跳过 [L1 的干涉项](README.md#l1)。
 
-**非弹性谱不必在实时间指数衰减。** 上面绝对可积的判据还可放宽。允许 $j$ 除可积部分外另含 $\int e^{-\mathrm i\lambda t}\,d\sigma_u(\lambda)$，其中谱测度在 $Y$ 和平方可积空间中总变差有限，支撑在 $|\lambda|\ge\Delta>0$，取 $0\le u<\Delta/2$。另要求 $f(T;u)$ 在平方可积空间一致有界且原来的弱出态识别成立。$\Delta$ 是**这个驱动项**的频率间隔，不能用真空质量隙或两体非弹性阈值直接代替。
+**非弹性谱不必在实时间指数衰减。** 上面绝对可积的判据还可放宽。允许 $j$ 除可积部分 $j_1$ 外另含 $\int e^{-\mathrm i\lambda t}\,d\sigma_u(\lambda)$，其中谱测度在 $Y$ 和平方可积空间中总变差有限，支撑在 $|\lambda|\ge\Delta>0$，取 $0\le u<\Delta/2$。另要求 $f(T;u)$ 在平方可积空间一致有界且原来的弱出态识别成立。$\Delta$ 是**这个驱动项**的频率间隔，不能用真空质量隙或两体非弹性阈值直接代替。
 
-证明时先以固定的 $\Omega_{(-)}$ 代替随 $T$ 的波算符：对任一测试波包，差值由波算符的强收敛和 $f(T;u)$ 的一致界控制。再将有限时间恒等式乘 $\varepsilon e^{-\varepsilon T}$ 对 $T\ge0$ 平均，$\varepsilon\downarrow0$ 时保留原弱极限。交换积分后每个频率的乘子是 $1/[\varepsilon+\mathrm i(\lambda-u)]$；先在能量小于 $\Delta/2$ 的波包上取极限，再取连续代表。因此只需在阈值向量中加入 $-\mathrm i\int d\sigma_0(\lambda)/\lambda$，并在上界的方括号中另加
+证明时先以固定的 $\Omega_{(-)}$ 代替随 $T$ 的波算符：对任一测试波包 $\phi$，差值由波算符的强收敛和 $f(T;u)$ 的一致界控制，且 $\langle\Omega_{(-)}\phi|e^{\mathrm iH_{\mathrm{eff}}T}f(T;u)\rangle$ 关于 $T$ 一致有界并收敛到原弱极限。再将有限时间恒等式乘 $\varepsilon e^{-\varepsilon T}$ 对 $T\ge0$ 平均；由 Abel 极限，该有界函数在 $\varepsilon\downarrow0$ 时保留原弱极限。对支持在能量 $u'=H_0(\mathbf k^{\ast})<\Delta/2$ 的紧支集波包，$\sigma_u$ 在 $L^2_X(L^2)$ 中的有限总变差保证 $T$ 平均可与时间及谱积分交换，$\sigma_u$ 在 $Y$ 中的有限总变差加局部一致波界保证可与波包 $\mathbf k^{\ast}$ 积分交换，每个频率的乘子为 $1/[\varepsilon+\mathrm i(\lambda-u')]$（此处 $u'$ 是波包能量，与固定在 $\sigma_u$ 上的参数 $u$ 区分）。由于 $|\lambda-u'|>\Delta/2$，控制收敛在 $\varepsilon\downarrow0$ 时给出 $-\mathrm i\int d\sigma_u(\lambda)/(\lambda-u')$（同时 $j_1$ 部分因 $j_1\in L^1_t Y$ 经控制收敛回到原傅里叶积分），并在 $0<u'<\Delta/2$ 上由 $|\sigma_u|_Y$ 控制收敛与前文波连续性保持关于 $\mathbf k^{\ast}$ 的连续代表。再施加切口 $u'=u$，便只需在阈值向量中加入 $-\mathrm i\int d\sigma_0(\lambda)/\lambda$，并在上界的方括号中另加
 
 $$
 \frac{2}{\Delta}\|\sigma_u-\sigma_0\|_{\mathrm{TV},Y}
 +\frac{2u}{\Delta^2}\|\sigma_0\|_{\mathrm{TV},Y}.
 $$
 
-这里 $\mathrm{TV}$ 表示总变差。第二项来自 $|1/(\lambda-u)-1/\lambda|\le2u/\Delta^2$。若谱测度在上述总变差下对 $u$ 为 Lipschitz 连续，这一部分也有二阶动量界。谱移到阈值、测度奇异或旁观者导致的无隙部分不能这样处理。
+这里 $\mathrm{TV}$ 表示总变差。第二项来自 $|1/(\lambda-u)-1/\lambda|\le2u/\Delta^2$。要使该附加余项随 $u\downarrow0$ 趋零，还需 $\|\sigma_u-\sigma_0\|_{\mathrm{TV},Y}\to0$；若谱测度在上述总变差下对 $u$ 为 Lipschitz 连续，这一部分也有二阶动量界。谱移到阈值、测度奇异或旁观者导致的无隙部分不能这样处理。
 
-**一个可直接估计旁观者的例子。** 在独立的通道模型中，假设只在初始时刻注入，形成后只多一个强可测、有界自伴相互作用。它可混合共同空间内的 $X$，但作用后的相对坐标支撑在体积 $|B|$ 的区域中。设算符范数不超过可积函数 $v(t)$，则 $j$ 是该作用乘 $-\mathrm i f$。酉演化和空间柯西–施瓦茨给 $\|j(t;u)\|_Y\le |B|^{1/2} v(t)\|f(0;u)\|_{L^2_X(L^2)}$。若 $\Gamma^{\mathrm{ET}}=f(0;0)$，不吸收该作用，直接用 $\int v(t)dt$ 乘上前述因子和波界即可估计它的全部贡献，另计初值变化。此估计包含任意多次交错散射，却**不随小动量自动消失**。真实三体势未必满足这个支撑条件。
+**一个可直接估计旁观者的例子。** 在独立的通道模型中，假设 $H_{\mathrm{eff}}$ 对旁观者标签 $X$ 平凡作用（即 $H_{\mathrm{eff}}\otimes I_X$），只在初始时刻注入，形成后只多一个强可测、有界自伴相互作用 $W(t)$。它可混合共同空间内的 $X$，但作用后的相对坐标支撑在体积 $|B|$ 的区域中（结合自伴性，等价于 $W(t)=\mathbf 1_B W(t)\mathbf 1_B$）。设算符范数不超过可积函数 $v(t)\in L^1(0,\infty)$，则 $j(t;u)=-\mathrm i W(t)f(t;u)$。相互作用绘景中的有界自伴演化保范（$\|f(t;u)\|_{L^2_X(L^2)}=\|f(0;u)\|_{L^2_X(L^2)}$），再由空间柯西–施瓦茨得 $\|j(t;u)\|_Y\le |B|^{1/2} v(t)\|f(0;u)\|_{L^2_X(L^2)}$。若取 $\Gamma^{\mathrm{ET}}=f(0;0)$ 而不吸收该作用，直接按三角不等式比较 $f(0;u)+\int_0^\infty e^{\mathrm iut}j(t;u)\,dt$ 与 $f(0;0)$（不对 $j(t;u)-j(t;0)$ 作拆分），即可用 $|B|^{1/2}\|f(0;u)\|_{L^2_X(L^2)}\int_0^\infty v(t)\,dt$ 乘波界估计它的全部贡献，另加 $\|\Psi_{\mathbf k^{\ast}}^{(-)}\|_\infty\|f(0;u)-f(0;0)\|_Y$。此估计包含任意多次交错散射，却**不随小动量自动消失**。真实三体势未必满足这个支撑条件。
 
 ## 3
 
@@ -164,7 +164,7 @@ f(0;0)+\int_0^\infty dt\,j(t;0)
 \end{aligned}
 $$
 
-在初始时刻注入的部分计入初值而不重复积分。一般时间支撑也可直接对两次发射积分，把界中的 $t$ 换成 $|\max(t_1^{\ast},t_2^{\ast})|$。须对传播**后**的源验绝对收敛，不能把 $L^2$ 酉性当作空间 $L^1$ 界。
+在初始时刻注入的部分计入初值而不重复积分。一般时间支撑（允许 $t_1^{\ast},t_2^{\ast}$ 取负值）也可直接对两次发射在全实轴积分，即把 $[0,\infty)$ 改为 $(-\infty,\infty)$（探测时刻 $T\to+\infty$ 仍满足 $T>t=\max(t_1^{\ast},t_2^{\ast})$），并把界中的 $t$ 换成 $|\max(t_1^{\ast},t_2^{\ast})|$。须对传播**后**的源验绝对收敛，不能把 $L^2$ 酉性当作空间 $L^1$ 界。
 
 **可手算的充分例。** 若除上述外权外生产输入固定、全部注入都在 $0\le t\le\tau_s$，由 $|e^{\mathrm iut}-1|\le u t$，夸克和反夸克通道有
 
@@ -175,9 +175,9 @@ $$
 
 胶子通道另加 $\|\Psi_{\mathbf k^{\ast}}^{(-)}\|_\infty(1-\sqrt{(M_1+M_2)/M_h})\,\|\Gamma_{X,\alpha}^{\mathrm{ET}}\|_Y$ 即可，因为外权不超过 1，可先乘在相位误差上。右边各项量纲均为振幅。这样从演化推出修订稿式 (3)，没有假设式 (4) 的极点投影。夸克和反夸克通道只在 $t=0$ 注入时，振幅余项严格为零，$V_{12}$ 不必弱。即使两粒同时发射，若共同发射时刻不固定，仍要控制 $e^{\mathrm iut}$；见[反例 G](examples.md#g)。
 
-**怎样不借助未知振幅给波定界？** 只为这一例，在整个模型中采用原稿最低阶非相对论色散 $E^{\ast}=k^{\ast2}/(2\mu_{12})$，固定加权注入。设实局域势支撑在半径 $R$ 的球内，$\mu_{12}R^2\|V_{12}\|_\infty<1$。自由 resolvent 的核模为 $\mu_{12}/(2\pi|\mathbf r-\mathbf y|)$，而球上 $1/|\mathbf r-\mathbf y|$ 的积分在球心最大，等于 $2\pi R^2$（球内为 $2\pi(R^2-|\mathbf r|^2/3)$，球外为 $4\pi R^3/(3|\mathbf r|)$）。故散射方程是收缩映射，波界至多为 $1/(1-\mu_{12}R^2\|V_{12}\|_\infty)$。
+**怎样不借助未知振幅给波定界？** 只为这一例，在整个模型中采用原稿最低阶非相对论色散 $E^{\ast}=k^{\ast2}/(2\mu_{12})$，固定加权注入。设实局域势 $V_{12}\in L^\infty(\mathbb R^3)$ 支撑在半径 $R$ 的闭球内，$\mu_{12}R^2\|V_{12}\|_\infty<1$。入态 Lippmann–Schwinger 方程使用自由 resolvent $G_0^{(-)}(\mathbf r,\mathbf y)=(H_0-E^{\ast}+\mathrm i0)^{-1}(\mathbf r,\mathbf y)=\mu_{12}e^{-\mathrm ik^{\ast}|\mathbf r-\mathbf y|}/(2\pi|\mathbf r-\mathbf y|)$，其核模为 $\mu_{12}/(2\pi|\mathbf r-\mathbf y|)$，而球上 $1/|\mathbf r-\mathbf y|$ 的积分在球心最大，等于 $2\pi R^2$（球内为 $2\pi(R^2-|\mathbf r|^2/3)$，球外为 $4\pi R^3/(3|\mathbf r|)$）。故散射方程在 $L^\infty(\mathbb R^3)$ 上是收缩映射，唯一解连续有界且波界对所有 $k^{\ast}\ge0$ 一致不超过 $1/(1-\mu_{12}R^2\|V_{12}\|_\infty)$。
 
-取同时发射、但共同发射时刻有指数分布的**振幅**注入 $j(t;0)=e^{-t/\tau_s}\Gamma_{X,\alpha}^{\mathrm{ET}}/\tau_s$，$t\ge0$，无初值，$\tau_s>0$，空间轮廓属于前述两种空间。直接积分给保留振幅乘 $1/(1-\mathrm i E^{\ast}\tau_s)$，从而
+在夸克和反夸克通道（外权比因子为 $1$），取同时发射、但共同发射时刻有指数分布的**振幅**注入 $j(t;0)=e^{-t/\tau_s}\Gamma_{X,\alpha}^{\mathrm{ET}}/\tau_s$，$t\ge0$，无初值，$\tau_s>0$，空间轮廓属于前述两种空间。直接积分给保留振幅乘 $1/(1-\mathrm i E^{\ast}\tau_s)$，从而
 
 $$
 \|\text{振幅余项}\|\le
@@ -185,7 +185,7 @@ $$
 \frac{\|\Gamma_{X,\alpha}^{\mathrm{ET}}\|_Y}{1-\mu_{12}R^2\|V_{12}\|_\infty}.
 $$
 
-这是一条只含预先给定的势、生产输入与运动学的绝对界。收缩条件只是为了显式求界；不能拿它外推到幺正极限。
+（若在胶子通道中保持未加权输入固定，须如上文再加 $(1-\sqrt{(M_1+M_2)/M_h})\|\Gamma_{X,\alpha}^{\mathrm{ET}}\|_Y/(1-\mu_{12}R^2\|V_{12}\|_\infty)$。）这是一条只含预先给定的势、生产输入与运动学的绝对界。收缩条件只是为了显式求界；不能拿它外推到幺正极限。
 
 ## 4
 
