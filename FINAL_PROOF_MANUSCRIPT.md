@@ -122,7 +122,7 @@ S(\mathbf r)=\int d^3s\,w(\mathbf r,\mathbf s),\qquad
 C_{\rm KP}=\int d^3r\,S(\mathbf r)|\Psi_{\mathbf k}(\mathbf r)|^2. \tag{8}
 $$
 
-By (5), $w\in L^1$, $w(\mathbf r,-\mathbf s)=w(\mathbf r,\mathbf s)^*$, so $S$ is real, integrable and integrates to one. It is the zero-relative-momentum Wigner slice, **not** the spatial diagonal $\rho(\mathbf r,\mathbf r)$. Positivity of the form does not ensure $S\ge0$: for a real profile made of two disjoint identical positive compact bumps centered at $\pm\mathbf a$ with opposite unequal weights, only negative cross terms contribute at the midpoint (take even smooth bumps supported in balls of radius less than $|\mathbf a|$). Its integral overlap is nonzero.
+By (5), $w\in L^1(\mathbb R^3\times\mathbb R^3)$ and $w(\mathbf r,-\mathbf s)=w(\mathbf r,\mathbf s)^*$ a.e. (since $B>0$ is real), so by Fubini $S$ is real a.e., integrable and integrates to one. It is the zero-relative-momentum Wigner slice, **not** the spatial diagonal $\rho(\mathbf r,\mathbf r)$. Positivity of the form does not ensure $S\ge0$: for a real profile made of two disjoint identical nonzero nonnegative compact bumps centered at $\pm\mathbf a$ with opposite unequal weights, only negative cross terms contribute at the midpoint (take even smooth bumps supported in balls of radius less than $|\mathbf a|$), making $S(\mathbf r)<0$ on an open neighborhood of $\mathbf r=\mathbf 0$ by continuity (so $S\ge0$ fails even a.e.). Its integral overlap is nonzero.
 
 Assume also $\iint |w|\,|\Psi_{\mathbf k}(\mathbf r)|^2 d^3r\,d^3s<\infty$. With $P(\mathbf r,\mathbf s)=\Psi_{\mathbf k}^*(\mathbf x)\Psi_{\mathbf k}(\mathbf y)$,
 
@@ -133,13 +133,27 @@ $$
 \end{aligned}
 $$
 
-**Proof and usable criteria.** Subtract (8) from (6)'s leading pairing and apply the triangle inequality. For a wave with uniform bounds $|\Psi|\le L_0$, $\|\nabla\Psi\|\le L_1$ on the segments used, vary the two factors separately to obtain $E_{\rm diag}\le L_0 L_1 M_1^{(s)}$, where $M_j^{(s)}=\iint |w||\mathbf s|^j d^3r\,d^3s$. If $w$ is even in $\mathbf s$ and $\|\nabla^2\Psi\|_{\rm op}\le L_2$ (Hessian), average $P(\mathbf r,\pm\mathbf s)$ **before** taking the absolute value. Twice differentiating $P(\mathbf r,t\mathbf s)$ bounds its second derivative by $(L_0L_2+L_1^2)|\mathbf s|^2/2$. Taylor's formula gives
+**Proof and usable criteria.** When $\iint |w|\,|P(\mathbf r,\mathbf s)|\,d^3r\,d^3s<\infty$ (guaranteed under M), subtracting (8) from (6)'s leading pairing via Fubini and applying the triangle inequality gives the first line of (9); combining with (6) gives the second. Define the absolute relative moments $M_j^{(s)}=\iint |w|\,|\mathbf s|^j\,d^3r\,d^3s$. Suppose that for $w$-a.e. $(\mathbf r,\mathbf s)$ the wave $\Psi=\Psi_{\mathbf k}$ is $C^1$ on a neighborhood of the closed segment $[\mathbf r-\mathbf s/2,\mathbf r+\mathbf s/2]$ with uniform bounds $|\Psi|\le L_0$ and Euclidean gradient norm $\|\nabla\Psi\|\le L_1$ on that segment. Writing $P(\mathbf r,\mathbf s)-P(\mathbf r,0)=[\Psi^*(\mathbf r+\mathbf s/2)-\Psi^*(\mathbf r)]\Psi(\mathbf r-\mathbf s/2)+\Psi^*(\mathbf r)[\Psi(\mathbf r-\mathbf s/2)-\Psi(\mathbf r)]$ and bounding each increment along its half-segment of length $|\mathbf s|/2$ gives $|P(\mathbf r,\mathbf s)-P(\mathbf r,0)|\le L_0L_1|\mathbf s|$, hence $E_{\rm diag}\le L_0L_1 M_1^{(s)}$ whenever $M_1^{(s)}<\infty$.
+
+If in addition $M_2^{(s)}<\infty$ and $\Psi$ is $C^2$ on a neighborhood of $[\mathbf r-\mathbf s/2,\mathbf r+\mathbf s/2]$ for $w$-a.e. $(\mathbf r,\mathbf s)$ with uniform Hessian operator-norm bound $\|\nabla^2\Psi\|_{\rm op}\le L_2$ (so $|\mathbf u^T(\nabla^2\Psi)\mathbf u|\le L_2|\mathbf u|^2$ for all $\mathbf u\in\mathbb R^3$), set $f(t)=P(\mathbf r,t\mathbf s)$ for $t\in[-1,1]$, with $\mathbf x_t=\mathbf r+t\mathbf s/2$ and $\mathbf y_t=\mathbf r-t\mathbf s/2$. Then $f'(0)=-i\sum_a s^a K^a(\mathbf r,\mathbf k)$ with $K^a=\operatorname{Im}(\Psi^*\partial_a\Psi)$ evaluated at $\mathbf r$, and twice differentiating gives
+
+$$
+|f''(t)|=\left|\tfrac14(\mathbf s^T\nabla^2\Psi^*(\mathbf x_t)\mathbf s)\Psi(\mathbf y_t)-\tfrac12(\mathbf s\cdot\nabla\Psi^*(\mathbf x_t))(\mathbf s\cdot\nabla\Psi(\mathbf y_t))+\tfrac14\Psi^*(\mathbf x_t)(\mathbf s^T\nabla^2\Psi(\mathbf y_t)\mathbf s)\right|\le\tfrac12(L_0L_2+L_1^2)|\mathbf s|^2.
+$$
+
+By Taylor's theorem with integral remainder, $|f(1)-f(0)-f'(0)|=|\int_0^1(1-t)f''(t)\,dt|\le\tfrac14(L_0L_2+L_1^2)|\mathbf s|^2$. Because $M_0^{(s)}=\|w\|_1<\infty$ and $M_2^{(s)}<\infty$ imply $M_1^{(s)}\le\sqrt{M_0^{(s)}M_2^{(s)}}<\infty$ by Cauchy–Schwarz (and $|K^a|\le L_0L_1$ on the relevant midpoints, so $\iint |w|\,|s^a K^a|\,d^3r\,d^3s<\infty$), Fubini lets us set $S_a^{(1)}(\mathbf r)=-i\int d^3s\,s^a w(\mathbf r,\mathbf s)$ (real a.e. for Hermitian $w$) and obtain
+
+$$
+\left|C_0-C_{\rm KP}-\int d^3r\sum_a K^a(\mathbf r,\mathbf k)S_a^{(1)}(\mathbf r)\right|\le\tfrac14(L_0L_2+L_1^2)M_2^{(s)}.
+$$
+
+Whenever the integrated linear term vanishes—in particular if $w$ is even in $\mathbf s$ a.e. (which with Hermiticity means $w$ is real and even in $\mathbf s$ a.e., so $S_a^{(1)}=0$ a.e.; equivalently, change variables $\mathbf s\mapsto-\mathbf s$ to average $P(\mathbf r,\pm\mathbf s)$ **before** taking the absolute value)—this reduces to
 
 $$
 |C_0-C_{\rm KP}|\le\tfrac14(L_0L_2+L_1^2) M_2^{(s)}. \tag{10}
 $$
 
-These estimates require the stated finite moments and differentiability. Hermiticity alone is not evenness. The last estimate bounds the signed integral, not $E_{\rm diag}$. For a desired vanishing rate $T(\epsilon)$ it suffices that the amplitude bound and one applicable diagonal bound each be $O(T)$. All constants may depend on the wave and must be tracked in a family. The singular $1/r$ wave requires a separate argument.
+These estimates require the stated finite moments and regularity. Hermiticity alone is not evenness, and (10) bounds the signed integral, not $E_{\rm diag}$. For a desired vanishing rate $T(\epsilon)$ it suffices that the amplitude bound and one applicable diagonal bound each be $O(T)$. All constants may depend on the wave and must be tracked in a family. A wave singular on the support of $w$ (such as the global $1/r$ wave) requires a separate argument.
 
 ## 5. Exact checks in a Gaussian zero-range model
 
@@ -159,7 +173,7 @@ A(\eta)=\sqrt{\frac{2}{\pi(1+\eta^2)}},\quad
 B_G(\eta)=\frac{1-4\arctan(\eta)/\pi}{1-\eta^2}. \tag{11}
 $$
 
-The KP value replaces $A,B_G$ by $A(0),1$; $B_G(1)=1/\pi$ by continuity.
+The KP value replaces $A,B_G$ by $A(0),1$; $B_G(1)=1/\pi$ follows by continuity (and directly at $q=0$ from independence of $\mathbf X,\mathbf Y$, giving $\mathbb E[1/(|\mathbf X||\mathbf Y|)]=(\mathbb E[1/|\mathbf X|])^2=1/(\pi R_s^2)$).
 
 **Derivation.** Regard $(\mathbf X,\mathbf Y)$ as a joint Gaussian with density $w$ in the original two positions. Each component has variance $p=R_s^2(1+\eta^2)$ and corresponding covariance $q=R_s^2(1-\eta^2)$. Radial integration gives $\mathbb E[1/|\mathbf X|]=\sqrt{2/(\pi p)}$. Conditional on $\mathbf X$, the second vector has mean $(q/p)\mathbf X$ and covariance $vI$, $v=(p^2-q^2)/p$. For a Gaussian with mean of magnitude $m$ and variance $vI$, angular integration of $1/r$ gives $\operatorname{erf}(m/\sqrt{2v})/m$ (integrate the difference of the shifted radial Gaussians, using continuity at zero). Therefore for $q>0$,
 
@@ -171,7 +185,7 @@ $$
 
 For the second equality differentiate the integral with respect to the coefficient of $r$ in the error function: $\partial_b\int_0^\infty e^{-a r^2}\operatorname{erf}(br)dr=1/[\sqrt\pi(a+b^2)]$ for $a>0$, and integrate from $b=0$. The identity $\arcsin[(1-\eta^2)/(1+\eta^2)]=\pi/2-2\arctan\eta$ finishes the calculation.
 
-**Two obstructions.** First, $B_G=1-4\eta/\pi+O(\eta^2)$. Even a small fixed positive $\eta$ generally gives a nonzero offset at fixed $a_0$; for example take $f_0=R_s$ and sufficiently small $\eta$. Both correlations are continuous at zero by Gaussian domination. At $\eta=1$ no nonnegative unit-mass $L^1$ source independent of $f_0$ can reproduce (11) for a whole interval of $f_0$: matching coefficients forces the variance of $1/r$ to be zero, hence support on a sphere of Lebesgue measure zero. This last argument does not exclude signed sources or fits at one value of $f_0$.
+**Two obstructions.** First, $B_G=1-4\eta/\pi+O(\eta^2)$. Even a small fixed positive $\eta$ generally gives a nonzero offset at fixed $a_0$; for example take $f_0=R_s$ and sufficiently small $\eta$. Both correlations are continuous at zero by Gaussian domination. At $\eta=1$ no nonnegative unit-mass $L^1$ source independent of $f_0$ can reproduce (11) for a whole interval of $f_0$: matching coefficients forces the variance of $1/r$ to be zero, hence support on a sphere of Lebesgue measure zero (namely $r=\sqrt{\pi}R_s$, where any probability measure supported on that sphere reproduces (11) for all $f_0\in\mathbb R$ but is not in $L^1$). This last argument does not exclude signed sources or fits at one value of $f_0$.
 
 Second, take $a_0=c/k$ for fixed real $c\ne0$, $k>0$, holding $R_s,\eta$ fixed. Then $k^2|f|^2=c^2/(1+c^2)$. Multiply the **full finite-momentum** wave by $k$ before taking the limit. Its plane part vanishes and its modulus is bounded by $k_{\max}+1/x$ for $0<k\le k_{\max}$. The products of these bounds are integrable under both the joint and diagonal measures (the latter has finite $\mathbb E[1/r^2]$). Dominated convergence gives
 
@@ -193,10 +207,10 @@ $$
 Here is a uniform estimate, since (12) at fixed $\eta$ alone does not imply (12a). Measure positions in units of $R_s$. Write $X=Z+\eta W$, $Y=Z-\eta W$ with independent standard three-dimensional Gaussian vectors $Z,W$; let $x=|X|$, $y=|Y|$, $l=\sqrt{1+\eta^2}$, $n=\mathbf k/k$. KP uses the same $Z$ at both arguments. Use the scaled wave $u e^{iu n\cdot X}+\lambda e^{-iux}/x$.
 
 * The plane-plane difference is $u^2(e^{-2u^2\eta^2}-1)$, bounded in modulus by $2u^4\eta^2$.
-* In the mixed expectation $\mathbb E[e^{-iu(x+n\cdot Y)}/x]$, replacing $Y$ by $X$ costs at most $u\sqrt{\mathbb E|Y-X|^2\,\mathbb E[x^{-2}]}\le\sqrt{12}\,u\eta$ by Cauchy–Schwarz, since $\mathbb E[x^{-2}]=l^{-2}$. Now $X$ has the law of $lZ$. Replacing $l$ by one in the denominator and phase costs at most $(1-1/l)\mathbb E[1/|Z|]+2u(l-1)\le(1/2+u)\eta^2$. The two mixed terms together multiply this combined bound by $2u|\lambda|$.
-* Exchange symmetry makes the spherical expectation real. Replacing $\cos[u(x-y)]$ by one costs at most $u^2\mathbb E[|X-Y|^2/(xy)]/2$. Since $1/(xy)\le(x^{-2}+y^{-2})/2$, the expectation is bounded by $\mathbb E[|X-Y|^2/x^2]$. Conditional on $X$, the difference $X-Y$ has mean $2\eta^2 X/l^2$ and covariance $4\eta^2 I/l^2$. Thus this last moment is $4\eta^2(3+\eta^2)/l^4\le12\eta^2$. The remaining spherical difference is exactly $|\lambda|^2[B_G(\eta)-1]$.
+* In the mixed expectation $\mathbb E[e^{-iu(x+n\cdot Y)}/x]$, replacing $Y$ by $X$ costs at most $u\sqrt{\mathbb E|Y-X|^2\,\mathbb E[x^{-2}]}\le\sqrt{12}\,u\eta$ by Cauchy–Schwarz, since $Y-X=-2\eta W$ gives $\mathbb E|Y-X|^2=12\eta^2$, $\mathbb E[|Z|^{-2}]=1$ gives $\mathbb E[x^{-2}]=l^{-2}$, and $l\ge1$. Now $X$ has the law of $lZ$. Replacing $l$ by one in the denominator and phase costs at most $(1-1/l)\mathbb E[1/|Z|]+2u(l-1)\le(1/2+u)\eta^2$, using $\mathbb E[1/|Z|]=\sqrt{2/\pi}<1$ and $1-1/l\le l-1=\eta^2/(l+1)\le\eta^2/2$. Since $|\lambda|=|c|/\sqrt{1+c^2}<1$, the two mixed terms together multiply this combined bound by $2u|\lambda|$, contributing at most $2u|\lambda|[\sqrt{12}\,u\eta+(1/2+u)\eta^2]$.
+* Exchange symmetry makes the spherical expectation real. Replacing $\cos[u(x-y)]$ by one costs at most $u^2\mathbb E[|X-Y|^2/(xy)]/2$ (via $0\le 1-\cos\theta\le\theta^2/2$ and $|x-y|\le|X-Y|$). Since $1/(xy)\le(x^{-2}+y^{-2})/2$ and $(X,Y)\stackrel{d}{=}(Y,X)$, the expectation is bounded by $\mathbb E[|X-Y|^2/x^2]$. Conditional on $X$, the vector $W$ has mean $\eta X/l^2$ and covariance $l^{-2}I$, so $X-Y=2\eta W$ has mean $2\eta^2 X/l^2$ and covariance $4\eta^2 I/l^2$. Hence $\mathbb E[|X-Y|^2\mid X]=4\eta^4 x^2/l^4+12\eta^2/l^2$; dividing by $x^2$ and using $\mathbb E[x^{-2}]=l^{-2}$ gives $\mathbb E[|X-Y|^2/x^2]=4\eta^2(3+\eta^2)/l^4\le12\eta^2$, since $3+\eta^2\le 3(1+\eta^2)^2$. Thus the cosine replacement costs at most $6|\lambda|^2 u^2\eta^2$. The remaining spherical difference is exactly $|\lambda|^2[B_G(\eta)-1]$.
 
-Combining the bounds for $0<u,\eta\le1$ proves (12a). Consequently, along this family and for positive $T(u)\to0$, the **diagonal error alone** is $O(T(u))$ if and only if $\eta(u)=O(u^2T(u))$: the ratio of its absolute value to $\eta/u^2$ tends to $4|\lambda|^2/\pi>0$. The equivalence does not include matching errors, different sources or other scattering regimes.
+Using $\pi/4-\arctan\eta=\arctan[(1-\eta)/(1+\eta)]$, we can write $B_G(\eta)=\frac{4}{\pi(1+\eta)^2}\int_0^1\frac{ds}{1+s^2[(1-\eta)/(1+\eta)]^2}$, which is manifestly $C^\infty$ on $[0,1]$; since $B_G(0)=1$ and $B_G'(0)=-4/\pi$, Taylor's theorem gives $B_G(\eta)-1=-4\eta/\pi+O(\eta^2)$ uniformly for $0<\eta\le1$. Combining all bounds for $0<u,\eta\le1$ (where $u^4\eta^2\le\eta^2$, $u\eta^2\le\eta^2$, $u^2\eta^2\le u^2\eta$, and $|\lambda|<1$) proves (12a). Consequently, along this family with $\eta(u)\in(0,1]$, $\eta(u)\downarrow0$ and positive $T(u)\to0$, the **diagonal error alone** is $O(T(u))$ if and only if $\eta(u)=O(u^2T(u))$: the ratio of its absolute value to $\eta/u^2$ tends to $4|\lambda|^2/\pi>0$. (Even without assuming $\eta(u)\downarrow0$, strict concavity of $\arctan$ on $[0,1]$ implies $B_G(\eta)<1$ on $(0,1]$; along any subsequence $u_n\downarrow0$ with $\eta(u_n)\ge\eta_0>0$, the uniform bounds above give $\liminf_n u_n^2|C_0-C_{\rm KP}|\ge|\lambda|^2\inf_{\eta\in[\eta_0,1]}[1-B_G(\eta)]>0$, so neither condition holds.) The equivalence does not include matching errors, different sources or other scattering regimes.
 
 ## 6. Theorem 2 — a baseline ratio, not a unique image
 
