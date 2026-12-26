@@ -12,7 +12,7 @@ $$
 \Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf r^{\ast})+\text{振幅余项}.
 $$
 
-如 [L1](README.md#l1)，此式按正权表示写。修订稿的 $A_X$ 是加权后的碎裂振幅，$g_X$ 对应加权后的生产轮廓，$b_X$ 是全部振幅余项，不只是 $\delta\mathcal M_{X,\alpha}^{(3\text{-body})}$。下文固定 $i,z,\mu,\Lambda_M$，$0<z<1$，取可区分、稳定、无自旋的两粒子，无库仑力。用 $\hbar=c=1$，$k^{\ast}=|\mathbf k^{\ast}|$。只读模型内的证明可直接看[第三节](#3)。
+如 [L1](README.md#l1)，此式按正权表示写。修订稿的 $A_X$ 是加权后的碎裂振幅，$g_X$ 对应加权后的生产轮廓，$b_X$ 是全部振幅余项，不只是 $\delta\mathcal M_{X,\alpha}^{(3\text{-body})}$。下文固定 $i,z,\mu,\Lambda_M$，$0<z<1$，取质量 $M_1,M_2>0$、可区分、稳定、无自旋的两粒子，无库仑力，能量低于首个非弹性阈值；质心系中 $P_1^{\ast},P_2^{\ast}$ 由相对动量 $\mathbf k^{\ast}$ 确定。用 $\hbar=c=1$，$k^{\ast}=|\mathbf k^{\ast}|$。只读模型内的证明可直接看[第三节](#3)。
 
 ## 1
 
@@ -22,7 +22,7 @@ $$
 
 原稿式 (2.4) 的 $\mathcal P^{(i)}_{\beta\alpha}$ 要按式 (1.5) 的完整双线性理解。对夸克，若左侧列为 $v$，则右侧行为 $v^\dagger\gamma^0$，迹为 $v^\dagger\gamma^0\gamma^+v=\sqrt2\|\Lambda_+v\|^2$，其中 $\Lambda_+=\gamma^-\gamma^+/2$。若直接用右侧行 $r^T=v^\dagger\gamma^0$，双线性为 $r^T(\gamma^+\gamma^0)r^{\ast}=\sum_{\alpha,\beta}r_\alpha(\gamma^+\gamma^0)_{\alpha\beta}r_\beta^{\ast}$（写成 $\sum_{\alpha,\beta}r_\beta^{\ast}\mathcal P^{(q)}_{\beta\alpha}r_\alpha$ 时为 $(\gamma^+\gamma^0)^T$，标准实 Dirac/Weyl 表示下即 $\gamma^+\gamma^0$）；反夸克按列、行顺序相应还原。胶子取物理横向偏振。不是把 $\gamma^+$ 当正矩阵。对零范数方向取商。以下假设末态求和确为正测度且正则化后各范数有限；不把它推广到任意 $\overline{\mathrm{MS}}$ 减除结果。
 
-**共同空间可以显式构造。** 在质心系，每个有 $n\ge1$ 个在壳旁观者的扇区，取 $x_j=p_j^{\ast+}/P_X^{\ast+}$，$P_X^{\ast+}=(1-z)M_h/(\sqrt2 z)$ 为切口规定的值。则
+**共同空间可以显式构造。** 在质心系，由 $0<z<1$ 与 $M_h\ge M_1+M_2>0$ 知切口规定的 $P_X^{\ast+}=(1-z)M_h/(\sqrt2 z)>0$，故 $n=0$ 真空扇区无法满足动量守恒 $\delta$ 函数，只需考虑含 $n\ge1$ 个在壳旁观者的扇区。排除零模（即各 $p_j^{\ast+}>0$，此时在壳分量 $p_j^{\ast-}=(m_j^2+\mathbf p_{jT}^{\ast2})/(2p_j^{\ast+})$ 对有质量或无质量旁观者均自动确定而无需额外能量约束），取 $x_j=p_j^{\ast+}/P_X^{\ast+}\in(0,1]$。由 $\delta$ 函数的正齐次性（$P_X^{\ast+}>0$）与 $dp_j^{\ast+}/p_j^{\ast+}=dx_j/x_j$ 得
 
 $$
 \begin{aligned}
@@ -33,9 +33,9 @@ $$
 \end{aligned}
 $$
 
-右边除首因子外的测度与 $\mathbf k^{\ast}$ 无关；在开单纯形和横向空间上可数分块为有限测度，再对粒子数、种类和离散指标求和。这里不含零模或额外约束。比较不同动量时固定这些标签，不能用任意随动量变的旁观者酉变换重新对齐振幅。下文直接在质心系规定割量；若从另一系变换过来，须另要求调节与匹配保持纵向 boost 协变，或计入相应转换。不能只变相空间而不变好分量或场强的矩阵元。
+右边除首因子外的测度与 $\mathbf k^{\ast}$ 无关（若某扇区含全同旁观者，还须乘以与 $\mathbf k^{\ast}$ 无关的对称因子 $1/\prod_s n_s!$，其中 $n_s$ 为第 $s$ 类全同粒子的重数）。当 $n=1$ 时约束退化为单点 $\{x_1=1\}$，由 $\delta(1-x_1)\,dx_1/x_1$ 直接积出 $1$，仅余 $\mathbb R^2_{\mathbf p_{1T}^{\ast}}$；当 $n\ge2$ 时积分为开 $(n-1)$-单纯形 $\{(x_1,\dots,x_n):x_j>0,\ \sum_j x_j=1\}$ 与 $(\mathbb R^2)^n$ 的乘积。对每个固定 $n\ge1$，取可数覆蔽 $K_m=\{x_j\ge1/m,\ |\mathbf p_{jT}^{\ast}|\le m\ \forall j\}$（$m\in\mathbb N$）：在 $K_m$ 上 $1/x_j\le m$ 且横向域紧，故测度有限（$n=1$ 时为 $\pi m^2/[2(2\pi)^3]$；$n\ge2$ 时消去 $x_n$ 后不超过 $m^n(\pi m^2)^n/[2(2\pi)^3]^n$，再乘可能的对称因子）。对可数个粒子数、种类及自旋/颜色等离散指标求和后仍为正的 $\sigma$ 有限测度，从而满足主稿 §3 的 Tonelli/Fubini 交换条件。这里不含零模或额外约束。比较不同动量时固定这些标签，不能用任意随动量变的旁观者酉变换重新对齐振幅。下文直接在质心系规定割量；若从另一系变换过来，须另要求调节与匹配保持纵向 boost 协变，或计入相应转换（也会影响下文胶子通道 $1/P_h^+$ 因子的动量依赖，对比[例 F](examples.md#f)）。不能只变相空间而不变好分量或场强的矩阵元。
 
-把 $\widetilde C_i(z,\mathbf0)/(P_X^{\ast+})_0$ 放进 $\sum_X$ 的测度。按[原稿式 (1.15)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L167-L180)，剩余的**平方**权重是
+在 $0<z<1$、$M_1,M_2>0$（及固定维度 $d>2$、色数 $N_c\ge2$）下有 $(P_X^{\ast+})_0=(1-z)(M_1+M_2)/(\sqrt2 z)>0$ 与 $\widetilde C_i(z,\mathbf0)>0$，故可将正因子 $\widetilde C_i(z,\mathbf0)/(P_X^{\ast+})_0$ 吸收到 $\sum_X$ 的共同 $\sigma$ 有限测度中。按[原稿式 (1.15)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L167-L180)（其中 $d$ 维公共常数因子在比值中全部抵消，且胶子通道的 $1/k^+=z/P_h^+$ 在质心系中按 $P_h^{\ast+}=M_h/\sqrt2$ 取值），剩余的**平方**权重是
 
 $$
 \frac{\widetilde C_i(z,\mathbf k^{\ast})/P_X^{\ast+}}{\widetilde C_i(z,\mathbf0)/(P_X^{\ast+})_0}
@@ -43,7 +43,14 @@ $$
 \begin{cases}1,& i=q,\bar q,\\(M_1+M_2)/M_h,&i=g.\end{cases}
 $$
 
-下文用 $w(u)$ 表示这个纯运动学比值的正平方根，$u=M_h-M_1-M_2$ 是能量增量，$w(0)=1$。这里只用 $u$ 作实变量，不是 L2 的卷积变量。由 $E_1^{\ast}=(M_h^2+M_1^2-M_2^2)/(2M_h)$ 以及交换粒子指标后的式子可知，$w$ 在阈值光滑，$w(u)-1=O(u)$。若有其他权重或随动量移动的截断，须另计入振幅。这样得到 $\widetilde D_1^{h_1h_2/i}=\|\mathcal M_{X,\alpha}^{(i)}\|^2$，但还没有得到源。
+下文用 $w(u)$ 表示这个纯运动学比值的正平方根，其中 $u=M_h-M_1-M_2\ge0$ 是能量增量，$w(0)=1$。这里只用 $u$ 作实变量，不是 L2 的卷积变量。由 $E_1^{\ast}=(M_h^2+M_1^2-M_2^2)/(2M_h)$（$M_h=M_1+M_2+u$）及交换粒子指标 $1\leftrightarrow2$ 的对称式可知，对 $u\ge0$ 有 $E_1^{\ast}-M_1=u(2M_2+u)/(2M_h)\ge0$、$E_2^{\ast}-M_2=u(2M_1+u)/(2M_h)\ge0$ 与 $M_h\ge M_1+M_2>0$，故 $w(u)$ 在 $u=0$ 的邻域内光滑（实解析）且满足 $0<w(u)\le1$；一阶展开为
+
+$$
+w(u)=1-\frac{M_1^2+M_2^2}{2M_1M_2(M_1+M_2)}\,u+O(u^2)\quad(i=q,\bar q),\qquad
+w(u)=1-\frac{M_1^2+M_1M_2+M_2^2}{2M_1M_2(M_1+M_2)}\,u+O(u^2)\quad(i=g),
+$$
+
+因而按动量计 $w(u)-1=O(k^{\ast2})$（因为 $u=k^{\ast2}/(2\mu_{12})+O(k^{\ast4})$）。若有其他权重或随动量移动的截断，须另计入振幅。这样得到 $\widetilde D_1^{h_1h_2/i}=\|w(u)\mathcal M_{X,\alpha}^{(i)}\|^2$（范数同时包含正权收缩 $\mathcal P_{\beta\alpha}^{(i)}$ 与已并入 $\widetilde C_i(z,\mathbf0)/(P_X^{\ast+})_0$ 的共同 $\sigma$ 有限测度 $d\mu_X$）：前文引言、主式及 [L1](README.md#l1) 将 $w(u)$ 并入加权振幅（对应修订稿的 $A_X$），而第二节显式保留 $w(u)$ 乘在未加权振幅上；但这还没有得到源。
 
 ## 2
 
