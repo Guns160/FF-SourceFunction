@@ -139,9 +139,20 @@ $$
 
 **独立的模型起点。** 在同一方案固定一个双时生产顶点 $\Gamma_{X,\alpha}^{(0)}$，不含随后要演化的末端纯两体梯子。假设两粒子产生前无该对，先产生的一粒在另一粒产生前自由传播，两者齐备后只受 $H_{\mathrm{eff}}$ 作用。允许两次产生相关，无需把顶点写成两个单粒子源之积。这是**瞬时、保粒子数模型**，不是由观测对低于非弹性阈值推得的结论。以下只复用第二节的受驱方程和散射理论，不把注入态认作由 QCD 场提取的态。
 
-在 $\langle\mathbf r^{\ast}|\mathbf q\rangle=e^{\mathrm i\mathbf q\cdot\mathbf r^{\ast}}$ 的归一化下指定注入。采用 $d^3\mathbf q/(2\pi)^3$ 的相对动量积分，并将总三动量投影到零；其他与动量无关的归一化放入顶点。两条外腿从平面波转到协变态给 $2\sqrt{E_1^{\ast}E_2^{\ast}}$。将阈值常数 $2\sqrt{M_1M_2}$ 一次性纳入生产顶点，第一节的 $w(u)$ 还须乘 $\sqrt{E_1^{\ast}E_2^{\ast}/(M_1M_2)}$。两者乘积在夸克和反夸克通道为 1，在胶子通道为 $\sqrt{(M_1+M_2)/M_h}$。这是在壳后的标量，不能把依赖内部 $\mathbf q$ 的因子穿过 $V_{12}$。在这个模型中，式 (2.26) 的顶点按此方案理解。
+在 $\langle\mathbf r^{\ast}|\mathbf q\rangle=e^{\mathrm i\mathbf q\cdot\mathbf r^{\ast}}$ 的归一化下指定注入。采用 $d^3\mathbf q/(2\pi)^3$ 的相对动量积分，并将总三动量投影到零；其他与动量无关的归一化放入顶点。两条外腿从平面波转到协变态给 $2\sqrt{E_1^{\ast}E_2^{\ast}}$。将阈值常数 $2\sqrt{M_1M_2}$ 一次性纳入生产顶点，第一节的 $w(u)$ 还须乘 $\sqrt{E_1^{\ast}E_2^{\ast}/(M_1M_2)}$。两者乘积记作 $\kappa_i(u)$：夸克和反夸克通道为 $1$，胶子通道为 $\sqrt{(M_1+M_2)/M_h}\in(0,1]$。这是在壳后的标量，不能把依赖内部 $\mathbf q$ 的因子穿过 $V_{12}$。在这个模型中，式 (2.26) 的顶点按此方案理解。
 
-**先看一次发射。** 取 $t_1^{\ast},t_2^{\ast}\ge0$，$t=\max(t_1^{\ast},t_2^{\ast})$，$\Delta t^{\ast}=t_1^{\ast}-t_2^{\ast}$。第一粒从早到晚的单体演化在动量表象乘 $e^{-\mathrm i\omega_{\mathrm{first}}(\mathbf q)|\Delta t^{\ast}|}$。晚时刻到探测时刻 $T$ 的演化为 $e^{-\mathrm i(H_{\mathrm{eff}}+M_1+M_2)(T-t)}$。投影到自由出态并取 $T\to\infty$，从波算符定义得 $e^{\mathrm iM_h t}\langle\Psi_{\mathbf k^{\ast}}^{(-)}|$。因而两段演化合起来给
+**先看一次发射。** 取 $t_1^{\ast},t_2^{\ast}\ge0$，$t=\max(t_1^{\ast},t_2^{\ast})$，$\Delta t^{\ast}=t_1^{\ast}-t_2^{\ast}$。早先发射的那一粒（记其质量为 $M_{\mathrm{first}}(\Delta t^{\ast})=M_2$ 当 $\Delta t^{\ast}>0$，$M_1$ 当 $\Delta t^{\ast}<0$；总三动量为零时它携带动量 $-\mathbf q$ 或 $+\mathbf q$）从早到晚的单体演化，因 $\omega_{\mathrm{first}}(-\mathbf q)=\omega_{\mathrm{first}}(\mathbf q)$，在两种顺序下都在动量表象乘 $e^{-\mathrm i\omega_{\mathrm{first}}(\mathbf q)|\Delta t^{\ast}|}$。晚时刻到探测时刻 $T$ 的演化为 $e^{-\mathrm i(H_{\mathrm{eff}}+M_1+M_2)(T-t)}$。记 $\Omega_{(-),T}=e^{\mathrm i H_{\mathrm{eff}}T}e^{-\mathrm i H_0T}$，在第二节的波包意义下投影到自由出态并利用交织关系 $e^{-\mathrm i H_{\mathrm{eff}}t}\Omega_{(-)}=\Omega_{(-)}e^{-\mathrm i H_0t}$ 与 $u=H_0(\mathbf k^{\ast})=M_h-M_1-M_2$，有
+
+$$
+\begin{aligned}
+\langle\mathbf k^{\ast}|e^{\mathrm i(H_0+M_1+M_2)T}e^{-\mathrm i(H_{\mathrm{eff}}+M_1+M_2)(T-t)}
+&=e^{\mathrm i(M_1+M_2)t}\langle\mathbf k^{\ast}|\Omega_{(-),T}^\dagger e^{\mathrm i H_{\mathrm{eff}}t}\\
+&\xrightarrow{T\to+\infty}e^{\mathrm i(M_1+M_2+u)t}\langle\Psi_{\mathbf k^{\ast}}^{(-)}|
+=e^{\mathrm i M_h t}\langle\Psi_{\mathbf k^{\ast}}^{(-)}|,
+\end{aligned}
+$$
+
+切口上按第二节取连续代表理解。因而两段演化合起来给
 
 $$
 \begin{aligned}
@@ -151,9 +162,20 @@ e^{\mathrm iut}\,e^{-\mathrm i(\omega_{\mathrm{first}}(\mathbf q)-M_{\mathrm{fir
 \end{aligned}
 $$
 
-两种发射顺序都成立。最后一项即式 (2.25) 的 $\mathcal U_{\mathrm{free}}$。把它从共轭波移到顶点上用的是核的**转置**（乘子关于 $\mathbf q$ 偶），不是取厄米共轭。用原稿坐标再看一遍：$M_h T^{\ast}=E_1^{\ast}t_1^{\ast}+E_2^{\ast}t_2^{\ast}$，加上式 (2.23) 的 $(E_{\mathrm{first}}^{\ast}-M_{\mathrm{first}})|\Delta t^{\ast}|$，恰好等于 $M_1t_1^{\ast}+M_2t_2^{\ast}+ut$。**不必分别估计重心漂移和相对时间相位。**
+两种发射顺序都成立。最后一项即式 (2.25) 的 $\mathcal U_{\mathrm{free}}(\Delta t^{\ast})$。它在 $L^2_{\mathbf r^{\ast}}$ 上酉而非自伴（$\mathcal U_{\mathrm{free}}^\dagger=\mathcal U_{\mathrm{free}}^{-1}$），但动量乘子关于 $\mathbf q$ 偶，故积分核对称（$\mathcal U_{\mathrm{free}}^T=\mathcal U_{\mathrm{free}}$）；将其从共轭波移到顶点上用的是核的**转置**而非厄米共轭：在波包/缓增分布配对下（或两侧绝对收敛时），$\int d^3\mathbf r^{\ast}\,[\mathcal U_{\mathrm{free}}(\Delta t^{\ast})\Psi_{\mathbf k^{\ast}}^{(-)\ast}]\,\Gamma=\int d^3\mathbf r^{\ast}\,\Psi_{\mathbf k^{\ast}}^{(-)\ast}\,[\mathcal U_{\mathrm{free}}(\Delta t^{\ast})\Gamma]$。用原稿坐标再核对一次：$T^{\ast}=\alpha_1(\mathbf k^{\ast})t_1^{\ast}+\alpha_2(\mathbf k^{\ast})t_2^{\ast}$（$\alpha_a(\mathbf k^{\ast})=E_a^{\ast}/M_h$）给出 $M_h T^{\ast}=E_1^{\ast}t_1^{\ast}+E_2^{\ast}t_2^{\ast}$；对 $\Delta t^{\ast}\ge0$（$t=t_1^{\ast},M_{\mathrm{first}}=M_2$），加上式 (2.23) 的 $(E_2^{\ast}-M_2)(t_1^{\ast}-t_2^{\ast})$ 得 $M_h t_1^{\ast}-M_2(t_1^{\ast}-t_2^{\ast})=M_1t_1^{\ast}+M_2t_2^{\ast}+ut_1^{\ast}$；对 $\Delta t^{\ast}<0$（$t=t_2^{\ast},M_{\mathrm{first}}=M_1$），加上 $(E_1^{\ast}-M_1)(t_2^{\ast}-t_1^{\ast})$ 得 $M_h t_2^{\ast}-M_1(t_2^{\ast}-t_1^{\ast})=M_1t_1^{\ast}+M_2t_2^{\ast}+ut_2^{\ast}$。$\alpha_a(\mathbf k^{\ast})$ 的动量依赖精确抵消，**不必分别估计重心漂移和相对时间相位。**
 
-**再叠加发射。** 将每次注入按晚时刻 $t$ 分组。剥去 $e^{\mathrm iut}$ 后，把剩下的阈值载频、早粒子传播和生产顶点以及上述外权、旁观者拉回一起作为模型的注入项 $j(t;u)$。$f(0;u)$ 只计初始注入。要求满足第二节相应可积性和输入变化条件。对 $u=0$ 积分，用阈值重心坐标 $T_0^{\ast}=(M_1t_1^{\ast}+M_2t_2^{\ast})/(M_1+M_2)$，与 $\Delta t^{\ast}$ 换元的雅可比绝对值为 1。质心空间积分同样平移到阈值坐标，恰得[原稿式 (2.22)、(2.26)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L455-L494)：
+**再叠加发射。** 令 $\alpha_{a,0}=M_a/(M_1+M_2)$，记已包含阈值归一化 $2\sqrt{M_1M_2}$、固定共同标签下的旁观者拉回及阈值质心积分后的顶点为 $\Gamma_{X,\alpha}^{\mathrm{CM}}(t_1^{\ast},t_2^{\ast};\mathbf r^{\ast};u)=2\sqrt{M_1M_2}\int d^3\mathbf X_0^{\ast}\,\Gamma_{X,\alpha}^{(0)}((t_1^{\ast},\mathbf X_0^{\ast}+\alpha_{2,0}\mathbf r^{\ast}),(t_2^{\ast},\mathbf X_0^{\ast}-\alpha_{1,0}\mathbf r^{\ast}))$。在固定相对坐标 $\mathbf r^{\ast}=\mathbf x_1^{\ast}-\mathbf x_2^{\ast}$ 下，由 $\mathbf X_0^{\ast}=\mathbf X^{\ast}+(\alpha_{1,0}-\alpha_1)\mathbf r^{\ast}$，若被积函数关于 $\mathbf X^{\ast}$ 绝对可积，则按 Lebesgue 平移不变性，总三动量零投影积分与阈值质心积分相同。将 $\{t_1^{\ast},t_2^{\ast}\ge0\}\setminus\{(0,0)\}$ 按晚时刻 $t>0$ 拆为两支互不相交的区域 $t_1^{\ast}=t>t_2^{\ast}\ge0$ 与 $t_2^{\ast}=t>t_1^{\ast}\ge0$（每支换元雅可比绝对值为 $1$，单边边界 $t_2^{\ast}=0$ 或 $t_1^{\ast}=0$ 各自落在 $[0,t)$ 中），剥去 $e^{\mathrm iut}$ 后定义
+
+$$
+\begin{aligned}
+j(t;u)=\kappa_i(u)\Bigg[
+&\int_{[0,t)} dt_2^{\ast}\,e^{\mathrm i(M_1 t+M_2 t_2^{\ast})}\,\mathcal U_{\mathrm{free}}(t-t_2^{\ast})\,\Gamma_{X,\alpha}^{\mathrm{CM}}(t,t_2^{\ast};\mathbf r^{\ast};u)\\
+&+\int_{[0,t)} dt_1^{\ast}\,e^{\mathrm i(M_1 t_1^{\ast}+M_2 t)}\,\mathcal U_{\mathrm{free}}(t_1^{\ast}-t)\,\Gamma_{X,\alpha}^{\mathrm{CM}}(t_1^{\ast},t;\mathbf r^{\ast};u)
+\Bigg]\quad (t>0).
+\end{aligned}
+$$
+
+若顶点在同时发射面 $t_1^{\ast}=t_2^{\ast}=t>0$ 含 $\delta(\Delta t^{\ast})$ 项，则在 $j(t;u)$ 中额外只计入一次（此时 $\mathcal U_{\mathrm{free}}(0)=I$）；若在 $t_1^{\ast}=t_2^{\ast}=0$ 含脉冲，则只计入初值 $f(0;u)$。要求 $f(0;u),j(\cdot;u)$ 满足第二节相应可积性、变化条件与波界，从而在模型内给出与第二节相同的切口表达式。在 $u=0$ 处，假设 $\Gamma_{X,\alpha}^{(0)}$ 支撑在 $t_1^{\ast},t_2^{\ast}\ge0$（与“产生前无该对”一致），且传播后的被积函数 $\mathcal U_{\mathrm{free}}(\Delta t^{\ast})\Gamma_{X,\alpha}^{\mathrm{CM}}(t_1^{\ast},t_2^{\ast};\mathbf r^{\ast};0)$ 在 $(t_1^{\ast},t_2^{\ast})$ 上对 $Y$ 与 $L^2_X(L^2_{\mathbf r^{\ast}})$ 均联合 Bochner 可积（同时传播前的 $\Gamma_{X,\alpha}^{\mathrm{CM}}(\cdot,\cdot;\mathbf r^{\ast};0)$ 对几乎所有 $\Delta t^{\ast}$ 在 $T_0^{\ast}$ 上于 $L^2_X(L^2_{\mathbf r^{\ast}})$ 可积）。换元 $T_0^{\ast}=\alpha_{1,0}t_1^{\ast}+\alpha_{2,0}t_2^{\ast}$、$\Delta t^{\ast}=t_1^{\ast}-t_2^{\ast}$ 的雅可比绝对值为 $|-\alpha_{1,0}-\alpha_{2,0}|=1$（逆变换 $t_1^{\ast}=T_0^{\ast}+\alpha_{2,0}\Delta t^{\ast}$、$t_2^{\ast}=T_0^{\ast}-\alpha_{1,0}\Delta t^{\ast}$），且 $M_1t_1^{\ast}+M_2t_2^{\ast}=(M_1+M_2)T_0^{\ast}$。由 Fubini 定理交换积分次序，并利用 $\mathcal U_{\mathrm{free}}(\Delta t^{\ast})$ 与 $T_0^{\ast}$ 无关且在 $L^2_X(L^2_{\mathbf r^{\ast}})$ 上酉（可移出 $T_0^{\ast}$ 积分；以 $\xi\in L^2_X$、$\phi\in C_c(\mathbb R^3)$ 配对可知 $Y$ 与 $L^2_X(L^2_{\mathbf r^{\ast}})$ 的 Bochner 积分几乎处处重合），把 $2\sqrt{M_1M_2}$ 与旁观者拉回记入 $\widehat\Gamma_{X,\alpha}^{(0)}$，即得[原稿式 (2.22)、(2.26)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L455-L494)：
 
 $$
 \begin{aligned}
@@ -166,14 +188,30 @@ $$
 
 在初始时刻注入的部分计入初值而不重复积分。一般时间支撑也可直接对两次发射积分，把界中的 $t$ 换成 $|\max(t_1^{\ast},t_2^{\ast})|$。须对传播**后**的源验绝对收敛，不能把 $L^2$ 酉性当作空间 $L^1$ 界。
 
-**可手算的充分例。** 若除上述外权外生产输入固定、全部注入都在 $0\le t\le\tau_s$，由 $|e^{\mathrm iut}-1|\le u t$，夸克和反夸克通道有
+**可手算的充分例。** 若除上述外权 $\kappa_i(u)$ 外生产输入与旁观者拉回均不依赖 $u$，即 $f(0;u)=\kappa_i(u)f(0;0)$、$j(t;u)=\kappa_i(u)j(t;0)$，全部注入都在 $0\le t\le\tau_s$ 内，且 $f(0;0)\in L^2_X(L^2_{\mathbf r^{\ast}})\cap Y$、$j(\cdot;0)\in L^1([0,\tau_s];Y)\cap L^1([0,\tau_s];L^2_X(L^2_{\mathbf r^{\ast}}))$、$\|\Psi_{\mathbf k^{\ast}}^{(-)}\|_\infty<\infty$，则 $\Gamma_{X,\alpha}^{\mathrm{ET}}=f(0;0)+\int_0^{\tau_s}dt\,j(t;0)\in Y$ 且 $\int_0^{\tau_s}dt\,t\,\|j(t;0)\|_Y\le\tau_s\int_0^{\tau_s}dt\,\|j(t;0)\|_Y<\infty$。把待配对差值拆为
+
+$$
+f(0;u)+\int_0^{\tau_s}dt\,e^{\mathrm iut}j(t;u)-\Gamma_{X,\alpha}^{\mathrm{ET}}
+=\kappa_i(u)\int_0^{\tau_s}dt\,(e^{\mathrm iut}-1)j(t;0)+\bigl(\kappa_i(u)-1\bigr)\Gamma_{X,\alpha}^{\mathrm{ET}}.
+$$
+
+由 $0<\kappa_i(u)\le1$、$|e^{\mathrm iut}-1|\le ut$（$u,t\ge0$）和 $0\le u\le k^{\ast2}/(2\mu_{12})$，夸克和反夸克通道（$\kappa_{q,\bar q}(u)=1$）有
 
 $$
 \|\text{振幅余项}\|\le \|\Psi_{\mathbf k^{\ast}}^{(-)}\|_\infty
 \frac{k^{\ast2}}{2\mu_{12}}\int_0^{\tau_s}dt\,t\,\|j(t;0)\|_Y .
 $$
 
-胶子通道另加 $\|\Psi_{\mathbf k^{\ast}}^{(-)}\|_\infty(1-\sqrt{(M_1+M_2)/M_h})\,\|\Gamma_{X,\alpha}^{\mathrm{ET}}\|_Y$ 即可，因为外权不超过 1，可先乘在相位误差上。右边各项量纲均为振幅。这样从演化推出修订稿式 (3)，没有假设式 (4) 的极点投影。夸克和反夸克通道只在 $t=0$ 注入时，振幅余项严格为零，$V_{12}$ 不必弱。即使两粒同时发射，若共同发射时刻不固定，仍要控制 $e^{\mathrm iut}$；见[反例 G](examples.md#g)。
+胶子通道（$\kappa_g(u)=\sqrt{(M_1+M_2)/M_h}$）只需另加 $\|\Psi_{\mathbf k^{\ast}}^{(-)}\|_\infty(1-\sqrt{(M_1+M_2)/M_h})\,\|\Gamma_{X,\alpha}^{\mathrm{ET}}\|_Y$（这比第二节把 $f(0;u)-f(0;0)$ 与 $j(t;u)-j(t;0)$ 分开取范数更紧）。而且因 $M_h=M_1+M_2+u\ge M_1+M_2>0$，
+
+$$
+0\le 1-\sqrt{\frac{M_1+M_2}{M_h}}
+=\frac{u}{M_h+\sqrt{M_h(M_1+M_2)}}
+\le\frac{u}{2(M_1+M_2)}
+\le\frac{k^{\ast2}}{4\mu_{12}(M_1+M_2)},
+$$
+
+故该附加项同样为 $O(k^{\ast2})$。右边各项量纲均为振幅。这样从演化推出修订稿式 (3)，没有假设式 (4) 的极点投影。夸克和反夸克通道只在 $t=0$ 注入（$j\equiv0$）时，振幅余项严格为零，$V_{12}$ 不必弱；胶子通道即使只在 $t=0$ 注入，若保留上述运动学权重 $\kappa_g(u)$，仍留下该 $O(k^{\ast2})$ 项。即使两粒同时发射，若共同发射时刻不固定，仍要控制 $e^{\mathrm iut}$；见[反例 G](examples.md#g)。
 
 **怎样不借助未知振幅给波定界？** 只为这一例，在整个模型中采用原稿最低阶非相对论色散 $E^{\ast}=k^{\ast2}/(2\mu_{12})$，固定加权注入。设实局域势支撑在半径 $R$ 的球内，$\mu_{12}R^2\|V_{12}\|_\infty<1$。自由 resolvent 的核模为 $\mu_{12}/(2\pi|\mathbf r-\mathbf y|)$，而球上 $1/|\mathbf r-\mathbf y|$ 的积分在球心最大，等于 $2\pi R^2$（球内为 $2\pi(R^2-|\mathbf r|^2/3)$，球外为 $4\pi R^3/(3|\mathbf r|)$）。故散射方程是收缩映射，波界至多为 $1/(1-\mu_{12}R^2\|V_{12}\|_\infty)$。
 
