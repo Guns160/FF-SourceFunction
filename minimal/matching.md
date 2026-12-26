@@ -62,9 +62,9 @@ e^{\mathrm i M_a t}\big(\omega_a(\mathbf q)+\mathrm i\partial_t\big)\Phi_a(t,\ma
 \qquad \omega_a(\mathbf q)=\sqrt{M_a^2+\mathbf q^2}.
 $$
 
-在 ${}_{\mathrm{out}}\langle X|\cdots\bar{\mathcal O}^{(i)}_\alpha(0)|0\rangle$ 中依次插入这两条腿，取动量 $\mathbf q,-\mathbf q$，乘第一节的 $w(u)$，对 $\mathbf q$ 作逆傅里叶变换，即为 $f(t;u)$。用独立时间求导再取等时。单粒子正能模给 $2\omega_a e^{-\mathrm i(\omega_a-M_a)t}$，符合协变态归一化。先用波包、平滑调节及必要的谱滤波定义乘积；若滤波随时间变，其导数也计入。这里 $t$ 是两条腿共同的提取时刻，不是 $\Delta t^{\ast}$。
+在 ${}_{\mathrm{out}}\langle X|\cdots\bar{\mathcal O}^{(i)}_\alpha(0)|0\rangle$ 中依次插入这两条腿，取动量 $\mathbf q,-\mathbf q$（质心系总三动量已投到零），乘第一节的 $w(u)$，再按 $\int\frac{d^3\mathbf q}{(2\pi)^3}e^{\mathrm i\mathbf q\cdot\mathbf r^{\ast}}$ 作逆傅里叶变换（与第三节 $\langle\mathbf r^{\ast}|\mathbf q\rangle=e^{\mathrm i\mathbf q\cdot\mathbf r^{\ast}}$ 一致），即为 $f(t;u)$。用独立时间求导再取等时。对单位系数的正能平面波模 $e^{-\mathrm i\omega_a t}$，有 $e^{\mathrm iM_a t}(\omega_a+\mathrm i\partial_t)e^{-\mathrm i\omega_a t}=2\omega_a e^{-\mathrm i(\omega_a-M_a)t}$，与自由场算符 $\Phi_a(t,\mathbf q)$ 中 $a_{\mathbf q}/(2\omega_a)$ 的协变归一化相配（从而抽出 $a_{\mathbf q}e^{-\mathrm i(\omega_a-M_a)t}$）。先用波包、平滑调节及必要的谱滤波定义乘积；若滤波随时间变，其导数也计入。这里 $t$ 是两条腿共同的提取时刻，不是 $\Delta t^{\ast}$。
 
-选定自伴、短程两体比较动力学 $H_{\mathrm{eff}}=H_0+V_{12}$。这里保留式 (2.14) 动能的完整色散 $H_0(\mathbf q)=\omega_1(\mathbf q)+\omega_2(\mathbf q)-M_1-M_2$，以便与精确在壳能量一致。若改用原稿最低阶非相对论模型，须在该模型中统一用 $E^{\ast}=k^{\ast2}/(2\mu_{12})$ 和相应传播子，不能只在无限时间相位里换色散。
+选定只作用在相对坐标上（对旁观者标签 $X$ 平凡，即 $H_{\mathrm{eff}}\otimes I_X$）的自伴、短程两体比较动力学 $H_{\mathrm{eff}}=H_0+V_{12}$。这里保留式 (2.14) 动能的完整色散 $H_0(\mathbf q)=\omega_1(\mathbf q)+\omega_2(\mathbf q)-M_1-M_2$，以便与精确在壳能量一致。若改用原稿最低阶非相对论模型，须在该模型中统一用 $E^{\ast}=k^{\ast2}/(2\mu_{12})$ 和相应传播子，不能只在无限时间相位里换色散。
 
 $$
 j(t;u)=(\partial_t+\mathrm i H_{\mathrm{eff}})f(t;u).
@@ -74,34 +74,67 @@ $$
 
 **判据。** 令 $Y=L^2_X(L^1(d^3\mathbf r^{\ast}))$，即先取空间绝对积分，再取第一节的正权范数。设：
 
-- **出态识别。** 对每个独立的 $u$，$e^{\mathrm iH_0 t} f(t;u)$ 在波包下的弱极限是上述两腿的出态矩阵元。先让 $\mathbf q,u$ 独立，再施加切口 $\mathbf q=\mathbf k^{\ast}$、$u=M_h-M_1-M_2$。要求切口按连续代表取值，或证明相应的波包极限。仅有几乎处处的等式不能限制到这张曲面上。
-- **动力学。** 原稿式 (2.13) 的 $\Omega_{(-)}=\lim_{T\to\infty} e^{\mathrm i H_{\mathrm{eff}}T}e^{-\mathrm i H_0T}$ 在波包上强存在，有单位入射振幅的广义本征波 $\Psi_{\mathbf k^{\ast}}^{(-)}$。$f$ 在 $L^2_X(L^2_{\mathbf r^{\ast}})$ 中满足上述受驱方程的积分形式。$f(0;u)$ 属于该空间与 $Y$ 的交，$j$ 在两种范数下均对 $t\ge0$ 绝对可积。各量联合可测。
-- **取值与变化。** 对非零动量，波对动量连续（几乎所有空间点），空间上确界在动量的每个紧子区间内一致有界；$f(0;u),j(\cdot;u)$ 在 $Y,L^1_t Y$ 中随 $u$ 连续。为给出量化界，设下式左端不超过 $Lu$，其中 $L$ 由场矩阵元估计；若只知连续，可保留左端本身。
+- **出态识别。** 对每个独立的 $u\ge0$，当 $t\to+\infty$ 时，$e^{\mathrm iH_0 t} f(t;u)$ 在 $L^2_X(L^2_{\mathbf r^{\ast}})$ 中对任意 $\xi\in L^2_X$ 和紧支集测试波包 $\phi\in C_c(\mathbb R^3\setminus\{\mathbf 0\})$ 的弱极限给出上述两腿的出态矩阵元 $\mathcal M^{(i)}(\mathbf q;u)$。先让 $\mathbf q,u$ 独立，再施加切口 $\mathbf q=\mathbf k^{\ast}$、$u=H_0(\mathbf k^{\ast})=M_h-M_1-M_2$。要求切口按连续代表取值，或证明相应的波包极限。仅有几乎处处的等式不能限制到这张零测度曲面上。
+- **动力学。** 原稿式 (2.13) 的 $\Omega_{(-)}=\lim_{T\to+\infty} e^{\mathrm i H_{\mathrm{eff}}T}e^{-\mathrm i H_0T}$（对 $X$ 平凡作用）在 $L^2_{\mathbf r^{\ast}}$ 的波包上强存在，并具有广义本征波表示 $(\Omega_{(-)}\psi)(\mathbf r^{\ast})=\int_K\frac{d^3\mathbf q}{(2\pi)^3}\Psi_{\mathbf q}^{(-)}(\mathbf r^{\ast})\psi(\mathbf q)$（$\psi\in C_c(K)$，其中 $K\subset\mathbb R^3\setminus\{\mathbf 0\}$ 紧致，$\Psi_{\mathbf q}^{(-)}$ 具有单位入射振幅）。$f$ 在 $L^2_X(L^2_{\mathbf r^{\ast}})$ 中满足上述受驱方程的 Bochner 积分形式，$f(0;u)\in L^2_X(L^2_{\mathbf r^{\ast}})\cap Y$，且 $j(\cdot;u)\in L^1([0,\infty);L^2_X(L^2_{\mathbf r^{\ast}}))\cap L^1([0,\infty);Y)$。各量联合可测。
+- **取值与变化。** 对非零动量 $\mathbf q\in\mathbb R^3\setminus\{\mathbf 0\}$，$\mathbf q\mapsto\Psi_{\mathbf q}^{(-)}(\mathbf r^{\ast})$ 对几乎所有 $\mathbf r^{\ast}$ 连续（连同关于 $\mathbf r^{\ast}$ 的可测性自动蕴含关于 $(\mathbf q,\mathbf r^{\ast})$ 的联合可测性），且空间上确界在远离原点的每个紧子集 $K\subset\mathbb R^3\setminus\{\mathbf 0\}$ 上一致有界：$M_K:=\sup_{\mathbf q\in K}\|\Psi_{\mathbf q}^{(-)}\|_\infty<\infty$。$f(0;u),j(\cdot;u)$ 在 $Y,L^1([0,\infty);Y)$ 中随 $u\ge0$ 连续。为给出量化界，设下式左端不超过 $Lu$（$u\ge0$），其中 $L$ 由场矩阵元估计（可依赖所考察的动量窗口及参数族）；若只知连续，可保留左端本身。
 
 $$
 \|f(0;u)-f(0;0)\|_Y+\int_0^\infty\!dt\,\|j(t;u)-j(t;0)\|_Y\le Lu.
 $$
 
-**证明。** 对 $e^{\mathrm iH_{\mathrm{eff}}t}f(t;u)$ 积分，得到
+**证明。** 在 $[0,T]$（$T>0$）上对 $\partial_t\bigl(e^{\mathrm iH_{\mathrm{eff}}t}f(t;u)\bigr)=e^{\mathrm iH_{\mathrm{eff}}t}j(t;u)$ 积分，得到
 
 $$
 e^{\mathrm i H_{\mathrm{eff}}T}f(T;u)=f(0;u)+\int_0^Tdt\,e^{\mathrm i H_{\mathrm{eff}}t}j(t;u).
 $$
 
-右端在平方可积空间强收敛。把左端与 $e^{\mathrm i H_{\mathrm{eff}}T}e^{-\mathrm iH_0T}$ 作用后的测试波包配对，公共酉算符消去；极限一侧由出态识别给出，另一侧由 $\Omega_{(-)}$ 给出。再用 $\langle\Psi_{\mathbf k^{\ast}}^{(-)}|e^{\mathrm iH_{\mathrm{eff}}t}=e^{\mathrm iut}\langle\Psi_{\mathbf k^{\ast}}^{(-)}|$，得
+因为 $e^{\mathrm i H_{\mathrm{eff}}t}$ 在 $L^2_X(L^2_{\mathbf r^{\ast}})$ 上酉且 $j(\cdot;u)\in L^1([0,\infty);L^2_X(L^2_{\mathbf r^{\ast}}))$，右端随 $T\to+\infty$ 在 $L^2_X(L^2_{\mathbf r^{\ast}})$ 中强收敛到 $f(0;u)+\int_0^\infty dt\,e^{\mathrm i H_{\mathrm{eff}}t}j(t;u)$。任取 $\xi\in L^2_X$ 和 $\phi\in C_c(\mathbb R^3\setminus\{\mathbf 0\})$，记 $K=\operatorname{supp}\phi$、$\Omega_{(-),T}=e^{\mathrm i H_{\mathrm{eff}}T}e^{-\mathrm i H_0T}$，将上式与 $\xi\otimes(\Omega_{(-),T}\phi)$ 配对。左端由 $e^{\mathrm i H_{\mathrm{eff}}T}$ 的酉性化为 $\langle\xi\otimes\phi\mid e^{\mathrm i H_0T}f(T;u)\rangle$，在 $T\to+\infty$ 时由出态识别趋于 $\langle\xi\otimes\phi\mid\mathcal M^{(i)}(\cdot;u)\rangle$；右端两因子均强收敛，故趋于
+
+$$
+\langle\xi\otimes\Omega_{(-)}\phi\mid f(0;u)\rangle
++\int_0^\infty dt\,\langle\xi\otimes\Omega_{(-)}\phi\mid e^{\mathrm i H_{\mathrm{eff}}t}j(t;u)\rangle.
+$$
+
+由 $\Omega_{(-)}$ 的强极限定义得交织关系 $e^{-\mathrm i H_{\mathrm{eff}}t}\Omega_{(-)}=\Omega_{(-)}e^{-\mathrm i H_0t}$（因 $e^{-\mathrm i H_{\mathrm{eff}}t}\Omega_{(-),T}=\Omega_{(-),T-t}e^{-\mathrm i H_0t}$）。由于 $e^{-\mathrm i H_0t}\phi\in C_c(K)$ 保持支集与模长不变，代入广义本征波表示后，每个频率 $\mathbf q\in K$ 上出现的是相位 $e^{\mathrm i H_0(\mathbf q)t}$（在施加切口前**不是** $e^{\mathrm iut}$）。由 $\sigma$-有限性、$L^2_X$ 上的柯西–施瓦茨不等式以及 $Y=L^2_X(L^1(d^3\mathbf r^{\ast}))$ 的定义，全部被积函数的绝对值积分满足控制界
+
+$$
+\frac{M_K}{(2\pi)^3}\|\phi\|_{L^1(K)}\|\xi\|_{L^2_X}
+\left(\|f(0;u)\|_Y+\int_0^\infty dt\,\|j(t;u)\|_Y\right)<\infty.
+$$
+
+由 Tonelli/Fubini 交换积分次序，记
+
+$$
+R_X(\mathbf q,u):=\left\langle\Psi_{\mathbf q}^{(-)}\left|\,
+f_X(0;u)+\int_0^\infty dt\,e^{\mathrm i H_0(\mathbf q)t}j_X(t;u)\right.\right\rangle,
+$$
+
+其中及下文尖括号只积相对坐标 $\mathbf r^{\ast}$。于是对一切 $\xi\in L^2_X$ 和 $\phi\in C_c(\mathbb R^3\setminus\{\mathbf 0\})$ 都有 $\langle\xi\otimes\phi\mid\mathcal M^{(i)}(\cdot;u)\rangle=\int_K\frac{d^3\mathbf q}{(2\pi)^3}\phi^{\ast}(\mathbf q)\langle\xi\mid R_{\cdot}(\mathbf q,u)\rangle_{L^2_X}$。由 Minkowski 积分不等式，$\bigl\|\int_0^\infty dt\,|j_X(t;u)(\mathbf r^{\ast})|\bigr\|_Y\le\int_0^\infty dt\,\|j(t;u)\|_Y<\infty$，故对 $\nu$-几乎所有 $X$ 与几乎所有 $\mathbf r^{\ast}$ 有 $\int_0^\infty dt\,|j_X(t;u)(\mathbf r^{\ast})|<\infty$；结合 $\Psi_{\mathbf q}^{(-)}(\mathbf r^{\ast})$ 对几乎所有 $\mathbf r^{\ast}$ 的动量连续性与一致界 $M_K$（对任一收敛序列 $\mathbf q_n\to\mathbf q$，只需除去可数个零测集），先在 $(t,\mathbf r^{\ast})$ 上再在 $L^2_X$ 中用控制收敛（控制函数为 $M_K\bigl[|f_X(0;u)(\mathbf r^{\ast})|+\int_0^\infty dt\,|j_X(t;u)(\mathbf r^{\ast})|\bigr]$），便知 $\mathbf q\mapsto R_{\cdot}(\mathbf q,u)$ 是从 $\mathbb R^3\setminus\{\mathbf 0\}$ 到 $L^2_X$ 的连续映射，从而在每个紧集 $K$ 上属于 $L^2(K;L^2_X)$；另一方面 $\mathcal M^{(i)}(\cdot;u)\in L^2_X(L^2_{\mathbf r^{\ast}})$ 经 Plancherel 等同到动量空间测度 $d^3\mathbf q/(2\pi)^3$ 后在 $K$ 上也属于 $L^2(K;L^2_X)$。因此由 $L^2_X$ 值函数的 Lebesgue 微分定理（并取覆盖 $\mathbb R^3\setminus\{\mathbf 0\}$ 的可数个紧集），对 Lebesgue 几乎所有 $\mathbf q\in\mathbb R^3\setminus\{\mathbf 0\}$ 有 $\mathcal M_{\cdot,\alpha}^{(i)}(\mathbf q;u)=R_{\cdot}(\mathbf q,u)$（作为 $L^2_X$ 元素）。对 $\mathbf k^{\ast}\ne\mathbf 0$，在切口 $\mathbf q=\mathbf k^{\ast}$、$u=H_0(\mathbf k^{\ast})\ge0$ 上取该连续代表，$e^{\mathrm i H_0(\mathbf q)t}$ 化为 $e^{\mathrm iut}$，即得（作为 $L^2_X$ 中的等式）
 
 $$
 \mathcal M_{X,\alpha}^{(i)}(P_1^{\ast},P_2^{\ast})
 =\left\langle\Psi_{\mathbf k^{\ast}}^{(-)}\left|\,f(0;u)+\int_0^\infty dt\,e^{\mathrm iut}j(t;u)\right.\right\rangle .
 $$
 
-这里及下文尖括号只积相对坐标。先在波包上推导，再用 $Y$ 控制和局部波界得到连续代表；没有把平面波当作 $L^2$ 向量。计算阈值向量
+（若动量连续性与局部一致界延拓到 $\mathbf q=\mathbf 0$，则该式在 $\mathbf k^{\ast}=\mathbf 0$、$u=0$ 处同样成立。）全过程没有把平面波当作 $L^2$ 向量。计算阈值向量
 
 $$
 f(0;0)+\int_0^\infty dt\,j(t;0).
 $$
 
-它不依赖外部 $\mathbf k^{\ast}$，且属于 $Y$，在波有界的窗口满足修订稿式 (3) 后的可积条件。**它是否恰为原稿式 (2.26) 的 $\Gamma^{\mathrm{ET}}$ 是另一个问题。** 若坚持指定的生产算符，另要求该轮廓属于 $Y$，并保留下面第一项。由 $|e^{\mathrm iut}-1|\le\min(2,ut)$ 和三角不等式，得到
+它不依赖外部 $\mathbf k^{\ast}$，且属于 $Y$，在波有界的窗口满足修订稿式 (3) 后的可积条件。**它是否恰为原稿式 (2.26) 的 $\Gamma^{\mathrm{ET}}$ 是另一个问题。** 若坚持指定的生产算符，另要求 $\Gamma^{\mathrm{ET}}\in Y$，并保留下面第一项。因 $h\mapsto\langle\Psi_{\mathbf k^{\ast}}^{(-)}|h\rangle$ 是从 $Y$ 到 $L^2_X$ 的有界线性映射，算符范数不超过 $\|\Psi_{\mathbf k^{\ast}}^{(-)}\|_\infty$（从而可与 $Y$ 中的 Bochner 积分交换），把被配对向量拆为
+
+$$
+\begin{aligned}
+&f(0;u)+\int_0^\infty dt\,e^{\mathrm iut}j(t;u)-\Gamma^{\mathrm{ET}}\\
+&\quad=\left[f(0;0)+\int_0^\infty dt\,j(t;0)-\Gamma^{\mathrm{ET}}\right]
++\bigl[f(0;u)-f(0;0)\bigr]\\
+&\qquad+\int_0^\infty dt\,e^{\mathrm iut}\bigl[j(t;u)-j(t;0)\bigr]
++\int_0^\infty dt\,(e^{\mathrm iut}-1)j(t;0),
+\end{aligned}
+$$
+
+再应用 Minkowski 积分不等式、$|e^{\mathrm iut}|=1$、$|e^{\mathrm iut}-1|\le\min(2,ut)$（$u,t\ge0$）与量化变化界 $\le Lu$，得到
 
 $$
 \begin{aligned}
@@ -112,9 +145,9 @@ $$
 \end{aligned}
 $$
 
-右端只需**独立计算的生产矩阵元、波和阈值匹配**，不含待估的物理振幅之差。若用阈值向量本身作匹配处方，第一项为零，但它可能含旁观者作用、依赖 $V_{12}$，不能据此宣称得到了原稿的短程两粒子不可约（2PI）算符。若波在原点奇异，可在所有 $Y$ 范数中加入同一空间权 $\ge1$，将波的上界换成除以该权后的上界，另验可积性。
+右端只需**独立计算的生产矩阵元、波和阈值匹配**，不含待估的物理振幅之差。若用阈值向量本身作匹配处方，第一项为零，但它可能含旁观者作用、依赖 $V_{12}$，不能据此宣称得到了原稿的短程两粒子不可约（2PI）算符。若波在原点奇异，可取几乎处处有限的可测空间权 $w(\mathbf r^{\ast})\ge1$ 并改用范数 $\|h\|_{Y_w}:=\bigl\|\int d^3\mathbf r^{\ast}\,w(\mathbf r^{\ast})|h_X(\mathbf r^{\ast})|\bigr\|_{L^2_X}$；因 $w\ge1$ 故 $Y_w\hookrightarrow Y$，将上述各处的波上界换为 $\|\Psi_{\mathbf q}^{(-)}/w\|_\infty$（并假设在每个紧集 $K$ 上一致有限）后全部交换与控制收敛照常成立，且 $1+|\Psi_{\mathbf k^{\ast}}^{(-)}|\le(1+\|\Psi_{\mathbf k^{\ast}}^{(-)}/w\|_\infty)w$，因此 $\Gamma^{\mathrm{ET}}\in Y_w$ 仍蕴含修订稿式 (3) 后的可积条件。
 
-**只计算到有限时间也能用。** 若只得到 $0\le t\le T$ 的场数据，可把方括号中第一项的积分截到 $T$，把其余两项改成初值变化和驱动变化在 $[0,T]$ 的界、同区间的相位误差，最后只加 $\int_T^\infty\|j(t;u)\|_Ydt$。这是把精确振幅在 $T$ 处分开后再作比较，尾部不需要再加一次阈值贡献。尾界仍须另证。这样不必先知道完整的在壳解。
+**只计算到有限时间也能用。** 若只得到 $0\le t\le T$（$T\ge0$）的场数据，可把 $\int_0^\infty dt\,e^{\mathrm iut}j(t;u)$ 拆成 $[0,T]$ 与 $[T,\infty)$ 两段，仅在 $[0,T]$ 上减去 $j(t;0)$ 并作同样的拆分，于是方括号中第一项的积分截到 $T$，其余两项的积分也截到 $T$，最后只另加 $\int_T^\infty dt\,\|j(t;u)\|_Y$（因 $|e^{\mathrm iut}|=1$），尾部不需要再加一次阈值贡献。尾界仍须另证。这样不必先知道完整的在壳解。
 
 **同一出态不决定阈值向量。** 例如把 $f$ 改成 $f+\chi(t)h$，$\chi$ 光滑且紧支撑在正时间，$h,H_{\mathrm{eff}}h$ 属于两种空间。出态不变，因为带相位配对多出的是 $\partial_t[e^{\mathrm iut}\chi(t)\langle\Psi_{\mathbf k^{\ast}}^{(-)}|h\rangle]$ 的积分。阈值向量却多出 $\mathrm i H_{\mathrm{eff}}h\int\chi(t)dt$。因此第三节的注入模型与这里的场提取方案不能凭相同出态等同。若场谱分析能独立分出在自由绘景下仅弱趋零的部分，也可先扣除它，再对剩余向量用判据；此时初值、驱动和阈值比较项须一起重算。
 
