@@ -56,6 +56,8 @@ $$
 
 定稿 SHA-256：`c255cdb77157f9b037029171b17e232edab44270113eeae53d60cd25c2608d33`。
 
+> 注：上述 SHA-256 记录的是完成上述五轮独立审查时的基线版本；其后通过独立 PR 对 [FINAL_PROOF_MANUSCRIPT.md](FINAL_PROOF_MANUSCRIPT.md) 所做的局部严谨性/表述修订未重跑该五轮整稿审查，故当前文件的 SHA-256 与该基线哈希不同。
+
 ### 第三轮反例为何有效
 
 令 $h$ 为标准三维正态密度，$g_u(\mathbf s)=(1-u)^3h((1-u)\mathbf s)$，$0<z<u<1$。对每个 $u$，$\int g_u\,d^3s=1$ 且 $\int \partial_u g_u\,d^3s=0$，但在每个固定的 $\mathbf s$ 上，$g_u\to0$。因此
