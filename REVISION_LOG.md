@@ -7,7 +7,7 @@
 
 ## 修订的边界
 
-新版证明的是给定匹配输入后的数学推论，不把输入本身作为第一性原理结果。H 指硬过程卷积，M 指在 $\sigma$ 有限正测度下的振幅表示与匹配误差控制，R 指假定各核具有共同演化。式 (6)、(9) 需要 M 和非零基线等条件；式 (13) 需要 H、共同散射波、相应的未归一化核表示、可交换性与非零总基线；式 (14) 是独立输入，不由 (13) 反演得到。式 (12a) 处理特定零力程高斯族的对角误差，而不是整个 QCD 匹配误差。
+新版证明的是给定匹配输入后的数学推论，不把输入本身作为第一性原理结果。H 指硬过程卷积（含显式余项 $e_H$ 与端点减除/测试函数拓扑），M 指在 $\sigma$-有限正测度下的振幅表示与匹配误差控制，R 指假定各核具有共同演化（含可结合 Mellin 卷积、乘积法则、尺度无关波及投影与微分/卷积的交换）。式 (6) 需要 M 与 $B>0$，式 (9) 另需对角配对绝对可积 $\iint|w|\,|\Psi_{\mathbf k}(\mathbf r)|^2d^3r\,d^3s<\infty$（式 (10) 进一步需关于 $\mathbf s$ 的偶性、有限 $M_2^{(s)}$ 与梯度/Hessian 界）；式 (13) 需要 H、共同散射波、分量核及组合核在无权与 $|\Psi(\mathbf x)\Psi(\mathbf y)|$ 加权下的绝对可积性、配对可交换性与非零总基线 $D\ne0$（一致误差界另需控制 $1/|D|$，含加号分布时需控制端点差值）；式 (14) 是独立输入，不由 (13) 反演得到，式 (15)–(16) 另需相应交换条件与非零基线（式 (15) 需 $B_i(z)\ne0$ 及卷积支撑上的 $B_j(u)\ne0$；式 (16) 需绝对二阶矩、固定活跃物种、常数 Born 权重、$D_w\ne0$，且 $\mu=Q$ 上 $Q$ 依赖仅来自演化）。式 (12a) 仅处理固定实 $c\ne0$、$R_s>0$、$u=kR_s\downarrow0$ 且 $0<\eta(u)\le1$、$\eta(u)\downarrow0$ 的零力程高斯族的对角误差，而不是整个 QCD 匹配误差。
 
 ## 独立检查的复现
 
@@ -17,9 +17,9 @@
 lean +leanprover/lean4:v4.36.0 ThresholdAudit.lean
 ```
 
-八个引理由 Lean 内核检查，`#print axioms` 不含 `sorryAx`。前六个检查离散反例、区域覆盖和二分量配对；另两个检查式 (6)、(9) 在整数上的不等式合并。它们不是复 Hilbert 空间积分、极限或 QCD 的完整形式化。相关解析证明见正文。
+八个引理由 Lean 内核检查，`#print axioms` 不含 `sorryAx`。前六个检查离散反例（`fixedOffset`、`noAbsoluteBound`，含辅助代数恒等式 `squareIdentity`）、任意有限尺度分离因子下的中间动量存在性（`intermediateMomentum`）以及二分量配对的不变性与固定探针变化（`jointInvariant`、`fixedProbeChanges`）；另两个检查式 (6)、(9) 在整数上的不等式合并（`squaredErrorBound`、`combinedBound`）。它们不是复 Hilbert 空间积分、极限或 QCD 的完整形式化。相关解析证明见正文。
 
-将 [ThresholdChecks.wl](ThresholdChecks.wl) 和 [JointLimit.wl](JointLimit.wl) 各自作为一个完整表达式交给 Wolfram Language 内核。使用 Wolfram 连接器对等价的完整表达式求值，未依赖本地 `wolframscript`。第一份给出 11 项布尔检查和若干诊断量：例如旧的 Dirac 等式输出 `False` 是预期结果；包含共轭矩阵的等式输出 `True`。数值积分不是对所有参数的证明。
+将 [ThresholdChecks.wl](ThresholdChecks.wl) 和 [JointLimit.wl](JointLimit.wl) 各自作为一个完整表达式交给 Wolfram Language 内核。使用 Wolfram 连接器对等价的完整表达式求值，未依赖本地 `wolframscript`。第一份给出 11 项布尔检查和若干诊断量：例如旧的 Dirac 等式 $\gamma^+=\sqrt2\Lambda_+^\dagger\Lambda_+$ 输出 `False` 是预期结果；包含 $\gamma^0$ 的等式（对应 Dirac 伴随双线性 $\gamma^0\gamma^+=\sqrt2\Lambda_+^\dagger\Lambda_+$）输出 `True`。需注意脚本自身的检查范围：第一份中 $k^2|f|^2$ 极限使用 `Assumptions->c>0`（同一极限 $c^2/(1+c^2)$ 对 §5 中任意实 $c\ne0$ 均成立）；$\arcsin[(1-x^2)/(1+x^2)]+2\arctan x$ 仅在 $(0,1)$ 上核验导数为零（常数 $\pi/2$ 需在 $x=0$ 处另行固定）；Dirac 块未单独断言 $(\gamma^+)^\dagger=\gamma^-$ 与 $\Lambda_+^2=\Lambda_+=\Lambda_+^\dagger$。第二份固定 $R_s=c=1$ 并要求 $0<\eta<1$（分母含 $q=1-\eta^2$）。另在 [minimal/matching.wl](minimal/matching.wl) 中，“spectral gap estimate”仅核验正半轴 $x\ge b>0$ 与严格 $0<u<b/2$ 的差值界（未覆盖 $\lambda\le-\Delta$、$u=0$ 及 $|1/(\lambda-u)|\le2/\Delta$），“finite-range potential bound”仅核验球内多项式 $2\pi(R^2-|\mathbf r|^2/3)$（未显式约束 $0<x\le b$，亦未核验球外 $4\pi R^3/(3|\mathbf r|)$ 与全局上界 $2\pi R^2$），“H: detuned”未核验反导数在 $p=0$ 处为零。数值积分不是对所有参数的证明。
 
 ### 联合极限的独立数值检验
 
@@ -39,7 +39,7 @@ $$
 -\eta e^{-\eta^2t^2/8}\operatorname{erfc}\left(\frac{t}{\sqrt8}\right)\right].
 $$
 
-这里使用 $0<\eta<1$，KP 对应系数为 1。用 $\operatorname{erfc}(z)\le e^{-z^2}$（$z\ge0$）可把球面系数在 $t>40$ 的截断误差界定为 $(1+\eta)\operatorname{erfc}(40/\sqrt8)/q$；混合项单个径向积分在 $r>20$ 的尾部不超过 $\sqrt{2/(\pi p)}\,e^{-200/p}$（对角项取 $p=1$）。这些仅是截断界，不是离散求积或舍入误差的认证。表中三个缩放误差的理论极限为 $-2/\pi$。最后一行三者与极限的差均小于 $0.0006$。还原未缩放误差时，三列分别对应二次消失、非零常数和按 $1/u$ 增长；这三种行为来自解析估计而非样本拟合。
+这里使用 $0<\eta<1$，KP 对应系数为 1。利用 $|\cos(u\eta t)|\le1$、第一项 $\operatorname{erfc}(\eta t/\sqrt8)\le1$ 以及第二项 $\operatorname{erfc}(t/\sqrt8)\le e^{-t^2/8}$ 与 $e^{-\eta^2t^2/8}\le1$（结合 $\frac{d}{dt}[-\operatorname{erfc}(t/\sqrt8)]=\frac{1}{\sqrt{2\pi}}e^{-t^2/8}$），可把球面系数在 $t>40$ 的截断误差界定为 $(1+\eta)\operatorname{erfc}(40/\sqrt8)/q$；对于混合项，由 $p-q^2/p=4\eta^2/(1+\eta^2)>0$ 得 $e^{-u^2(p-q^2/p)/2}\le1$，再结合 $|e^{-\mathrm iur}\operatorname{sinc}(uqr/p)|\le1$，单个径向积分在 $r>20$ 的尾部不超过 $\sqrt{2/(\pi p)}\,e^{-200/p}$（对角项取 $p=1$）。这些仅是截断界，不是离散求积或舍入误差的认证。在 $c=1$ 处 $|\lambda|^2=c^2/(1+c^2)=1/2$，故式 (12a) 给出表中三个缩放误差的理论极限 $-4|\lambda|^2/\pi=-2/\pi$。最后一行三者与极限的差均小于 $0.0006$；其中 $\eta=u=10^{-3}$ 一列偏高约 $5\times10^{-4}$，来自 $B_G(\eta)=1-4\eta/\pi+\eta^2+O(\eta^3)$ 在 $|\lambda|^2[B_G(\eta)-1]/\eta$ 中的次领头项 $+\eta/2$（另含 $O(\eta^2+u^2)$ 小项）。还原未缩放误差时，三列分别对应二次消失、非零常数和按 $1/u$ 增长；这三种行为来自解析估计而非样本拟合。
 
 ## 审查流程
 
@@ -58,14 +58,14 @@ $$
 
 ### 第三轮反例为何有效
 
-令 $h$ 为标准三维正态密度，$g_u(\mathbf s)=(1-u)^3h((1-u)\mathbf s)$，$0<z<u<1$。对每个 $u$，$\int g_u\,d^3s=1$ 且 $\int \partial_u g_u\,d^3s=0$，但在每个固定的 $\mathbf s$ 上，$g_u\to0$。因此
+令 $h$ 为标准三维正态密度，$g_u(\mathbf s)=(1-u)^3h((1-u)\mathbf s)$，$0<z<u<1$。对每个 $u$，$\int g_u\,d^3s=1$ 且 $\int \partial_u g_u\,d^3s=0$，但在每个固定的 $\mathbf s$ 上，当 $u\uparrow1$ 时 $g_u(\mathbf s)\to0$，故 $\int_z^1 du\,\partial_u g_u(\mathbf s)=\lim_{b\uparrow1}g_b(\mathbf s)-g_z(\mathbf s)=-g_z(\mathbf s)$。因此
 
 $$
 \int_z^1 du\int d^3s\,\partial_u g_u=0,\qquad
 \int d^3s\int_z^1 du\,\partial_u g_u=-1.
 $$
 
-这是式 (14) 中取常数核、在输入中乘 $u$ 抵消 $du/u$ 后可出现的项。换元 $\mathbf t=(1-u)\mathbf s$ 得 $\|\partial_u g_u\|_1=\int |\mathbf t^2-3|h(\mathbf t)d^3t/(1-u)$，在上端不可积。再乘 $d(\mathbf r)=(r^4-10r^2+15)h(\mathbf r)$ 可使零阶和二阶空间矩同时为零，仍改变局部投影。Wolfram 核实了两个零矩、归一化、导数和逐点极限。它给出的两个积分次序分别为 $0$ 与 $-1$，绝对积分的发散系数为 $6\sqrt{6/\pi}\,e^{-3/2}$。可在 Wolfram Language 中用下式复查（最后一项利用带符号积分为零，将正部积分加倍）：
+这是式 (14) 中取常数核 $P(z/u)\equiv1$ 并取输入 $\mathcal F(u)=u\,\partial_u g_u(\mathbf s)$ 抵消 $du/u$ 后可出现的项。换元 $\mathbf t=(1-u)\mathbf s$ 得 $\|\partial_u g_u\|_1=\int |\mathbf t^2-3|h(\mathbf t)d^3t/(1-u)$，在上端 $u\uparrow1$ 处对数不可积；因带符号积分为零，将该常数写成 $2\int_0^{\sqrt3}4\pi r^2(3-r^2)h(r)\,dr$ 并用 $\frac{d}{dr}(r^3e^{-r^2/2})=r^2(3-r^2)e^{-r^2/2}$ 即得 $6\sqrt{6/\pi}\,e^{-3/2}$。若再乘非零因子 $d(\mathbf r)=(r^4-10r^2+15)h(\mathbf r)$，则其零阶和二阶空间矩在两个积分次序下均为零（因为 $\chi_3^2$ 分布的二、四、六阶矩分别为 $3,15,105$），但局部投影 $\Pi_F$ 仍由 $0$ 变为 $-d(\mathbf r)\not\equiv0$。Wolfram 核实了两个零矩、归一化、导数和逐点极限，并给出两个积分次序 $0$ 与 $-1$ 以及发散系数 $6\sqrt{6/\pi}\,e^{-3/2}$。可在 Wolfram Language 中用下式复查（最后一项利用带符号积分为零，将正部积分加倍；$d(\mathbf r)$ 的零矩可另行积分核验）：
 
 ```wolfram
 Module[{r,u,z,b,h,g,coef},
