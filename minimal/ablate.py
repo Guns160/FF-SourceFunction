@@ -2,7 +2,7 @@
 
 import argparse
 from cmath import exp as phase_exp
-from math import atan, exp, isclose, log1p, pi, sqrt
+from math import atan, exp, hypot, isclose, log, log1p, pi, sqrt
 
 
 def compare(label, before, after, expected_change):
@@ -68,7 +68,8 @@ def intensity(theta, spectator):
     """附录 C：theta 是原稿式 (2.23) 的时间相位角，spectator 是同一末态的三体修正。"""
     value = abs((1 + phase_exp(1j * theta)) / 2 + spectator)**2
     bound = abs(theta) / 2 + abs(spectator)   # 保留振幅为 1
-    if abs(value - 1) > 2*bound + bound**2 + 1e-12:
+    limit = 2*bound + bound**2
+    if abs(value - 1) > limit + 1e-12 * max(1, value, limit):
         raise AssertionError("超出匹配误差界")
     return value
 
@@ -77,10 +78,16 @@ def spectator_cut(k, b, inverse):
     """附录 H：固定 z=2/3 的横动量积分；k、上限 b、逆散射长度均以 M 为单位。"""
     if k <= 0 or b < 0:
         raise ValueError("要求 k > 0、b ≥ 0")
-    energy = sqrt(1+k*k)
-    plus = 1+k/energy
-    gap = (k/energy)**2/plus + 4*inverse**2  # (1-v) k² + 4/a₁ₐ²
-    return 4*pi/plus * log1p(plus*b*b/gap)
+    v = k / hypot(1, k)
+    plus = 1 + v
+    if b == 0:
+        return 0.0
+    # 由 (1-v²)k²=v² 得到横向宽度。先缩放，再算 log(1+(b/width)²)，
+    # 固定 b 的共振极限下也不直接平方发散的比值。
+    scale = max(v, abs(inverse))
+    width_scaled = hypot(v/scale/plus, 2*(inverse/scale)/sqrt(plus))
+    x = log(b) - log(scale) - log(width_scaled)
+    return 4*pi/plus * (2*max(x, 0) + log1p(exp(-2*abs(x))))
 
 
 def L1():

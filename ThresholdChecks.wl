@@ -1,7 +1,7 @@
-(* Revised manuscript: (1), (6), (7), (10)-(12), (16) and Sec. 2.2.
+(* Revised manuscript: (1), (6), (7), (10)-(12), (16), Secs. 2.2 and 6, example A.
    Old equation labels in comments refer to 20a19a9. No imports.
    Evaluate the entire Module; the final key should be True. *)
-Module[{x,y,t,z,j,k,c,r0,b,e,p,q,r,numeric,h,m,g0,g3,gp,gm,pr,ar,br,s,u,v,du,dv,dd,check},
+Module[{x,y,t,z,j,k,c,r0,b,e,p,q,r,numeric,h,m,g0,g3,gp,gm,pr,ar,br,s,u,v,du,dv,dd,check,zh,eps},
 
  (* (1.14): x,y are the two energies; dx/dt=t/x, dy/dt=t/y. *)
  z=(2t+x-y)/(x+y);
@@ -26,6 +26,12 @@ Module[{x,y,t,z,j,k,c,r0,b,e,p,q,r,numeric,h,m,g0,g3,gp,gm,pr,ar,br,s,u,v,du,dv,
  check={Factor[j-(1-z^2)(x+y)/(2x y)]===0,
    Expand[dd-r^2/4 (ar''[t] br[t]-2ar'[t] br'[t]+ar[t] br''[t])]===0,
    Together[(D[(u+t du)/(v+t dv),t]/.t->0)-(du-(u/v)dv)/v]===0,
+   (* 均匀方向平均：例 A 中 t 是方向余弦。 *)
+   Integrate[(1+4 c k t+8 k^2 t^2)/2,{t,-1,1}]==1+8 k^2/3,
+   (* 加号核反例：先验证变量代换，再检查积分的原函数与下限。 *)
+   Together[((zh/v-zh)/(eps+zh/v-zh))/v/(1-v)-zh/v^2/(eps+zh/v-zh)]===0,
+   Together[D[Log[1+(u-zh)/eps],u]-1/(eps+u-zh)]===0,
+   (Log[1+(u-zh)/eps]/.u->zh)===0,
    (* At x=1 both parts vanish; evaluate the derivative ratio there. *)
    TrueQ[((D[1-4ArcTan[x]/Pi,x]/D[1-x^2,x])/.x->1)==1/Pi], Abs[numeric-b[e]]<10^-12,
    FullSimplify[D[ArcSin[(1-x^2)/(1+x^2)]+2 ArcTan[x],x]==0,0<x<1],
