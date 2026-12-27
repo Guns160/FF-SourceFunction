@@ -6,14 +6,14 @@ Project: Operator-Level Factorization Between the Femtoscopic Hadron-Hadron
 
 This script performs independent symbolic (SymPy) and high-precision numerical
 (mpmath) tests of:
-  1. Kinematics, PRF Jacobian, and large-k* perturbative 1->2 scaling (L^1 check).
-  2. Obstruction 1: SU(N_c) color-singlet dipole algebra, Glauber pinch analysis,
-     and QED vs QCD soft-exchange scaling.
+  1. Kinematics, PRF Jacobian, and the large-k* scaling of J/R_T^2 at fixed angle.
+  2. Obstruction 1: SU(3) color-singlet dipole algebra and a QED eikonal phase.
+     These checks do not establish Glauber cancellation or a universal k* power.
   3. Obstruction 2a: Exact 3+1D NR-QFT / Bethe-Salpeter model with nonzero
      relative emission time Delta t* != 0 (exact error-function formula & numerical
      quadrature across heavy-ion, heavy-hadron, and light-pion jet regimes).
   4. Obstruction 2b: Exact quantum density-matrix coherence / smoothness
-     obstruction at k* = 0 (showing O(1/(Lambda_q R)^2) violation even at k*=0),
+     obstruction at k* = 0 (linear in 1/(Lambda_q R) for the singular kernel),
      plus linear O(k*/Lambda_had) (m=1) vs quadratic (m=2) test for 3D vs angle-avg.
   5. Obstruction 2c: Explicit phase-equivalent short-range unitary transformation
      U_alpha = exp(i alpha |chi><chi|) proving scheme-dependence of S_12(r*) at
@@ -36,10 +36,10 @@ def section(title: str) -> None:
 
 
 # =============================================================================
-# 1. KINEMATICS, JACOBIAN & LARGE-k* SCALING (UV r*->0 L^1 INTEGRABILITY CHECK)
+# 1. KINEMATICS, JACOBIAN & LARGE-k* SCALING AT FIXED NON-COLLINEAR ANGLE
 # =============================================================================
 def check_kinematics_and_uv_scaling():
-    section("1. KINEMATICS, PRF JACOBIAN & LARGE-k* (r*->0) SCALING")
+    section("1. KINEMATICS, PRF JACOBIAN & LARGE-k* SCALING OF J/R_T^2")
 
     M1, M2, kx, ky, kz = sp.symbols("M1 M2 kx ky kz", positive=True, real=True)
     # Allow kz to be any real number for general Jacobian
@@ -97,10 +97,9 @@ def check_kinematics_and_uv_scaling():
     J_polar = sp.simplify(J_claimed.subs({kx_r: k_mag * sp.sin(theta), ky_r: 0, kz_r: k_mag * sp.cos(theta)}))
     ratio_pert = J_polar / (k_mag * sp.sin(theta))**2
     leading = sp.simplify(sp.limit(ratio_pert * k_mag**3, k_mag, sp.oo))
-    print(f"[PASS] Perturbative tail: lim_(k*->oo) k*^3 * (J / R_T^2) = {leading}")
-    print("       => Perturbative 1->2 splitting gives D_tilde_1(k*) ~ alpha_s / |k*|^3")
-    print("       => By 3D Parseval / Fourier transform, parton-level F_i(r*) ~ alpha_s / |r*|^3")
-    print("       => NOT in L^1(R^3) without hadronic form-factor / EFT cutoff Lambda_M!")
+    assert leading == 1
+    print(f"[PASS] Fixed non-collinear angle: lim_(k*->oo) k*^3 * (J / R_T^2) = {leading}")
+    print("       This kinematic tail does not determine a spatial source or its integrability.")
 
 
 # =============================================================================
@@ -162,7 +161,7 @@ def check_wilson_line_color_and_qed():
     assert sp.simplify(two_gluon_singlet - expected_2g) == 0
     print(f"[PASS] Color-singlet 2-gluon dipole factor = {two_gluon_singlet} = 2 C_F (1 - cos(l.d))")
     print(f"       Small l.d expansion: {sp.series(two_gluon_singlet, phi, 0, 5)}")
-    print("       => Exact color transparency suppression O((l.r_had)^2) = O((k* r_had)^2)!")
+    print("       The dipole factor is O((l.d)^2); relating exchange momentum l to k* needs a separate estimate.")
 
     # 4. QED eikonal relative phase between h1(P1), h2(P2) and opposite-jet Wilson line W_n^QED:
     # Phase difference Delta_phi ~ alpha_em * e_q * Q_h * ln((P1.n)/(P2.n))
@@ -282,12 +281,11 @@ def check_nonzero_emission_time():
         ratio = c2 / (c1**2)
         print(f"{name:<48} | {xi:7.4f} | {float(c1):12.6f} | {float(c2):14.6f} | {float(ratio):8.5f}")
 
-    # Crucial test: Even if you try to rescale R -> R_eff = R / c1 to match the f0 term,
-    # the f0^2 term is off by factor c2 / c1^2 != 1!
+    # R_eff = R/c1 匹配线性项；二次项是否同时匹配取决于 c2/c1²。
     print("\n[KEY FINDING] Even at k* = 0 (epsilon_femto = 0 identically!):")
-    print("  - Nonzero Delta t* suppresses BOTH <1/r> (by c1) and <1/r^2> (by c2), with c2/c1^2 != 1.")
+    print("  - In the listed examples c1 and c2 are below 1; in general c2 need not equal c1^2.")
     print("  - For light pions in an e+e- jet (R ~ 0.7-1.0 fm, tau ~ R), xi_ET ~ 1.4-2.0,")
-    print("    causing a 30%-45% O(1) violation of equal-time Koonin-Pratt EVEN AT k* = 0!")
+    print("    the NR model reduces the f0^2 coefficient by 37%-46%, not the whole C(0).")
     print("  - For heavy hadrons (M >> Lambda_had) or large sources (R >> sqrt(tau/M)), xi_ET << 1.")
 
 
@@ -313,14 +311,14 @@ def check_coherence_and_smoothness_exponent():
     # Exact analytical formula for E[1 / (|X| |Y|)] for jointly Gaussian 3D vectors X, Y
     # with X_i, Y_i ~ N(0, sigma^2) and Corr(X_i, Y_i) = rho_corr:
     #   Using Schwinger parameters: 1/|X| = (1/sqrt(pi)) int_0^oo da a^{-1/2} exp(-a X^2):
-    #   E[1/(|X||Y|)] = (1 / (pi sigma^2)) * (1 / rho_corr) * arcsin(rho_corr) !!
+    #   E[1/(|X||Y|)] = (2 / (pi sigma^2)) * arcsin(rho_corr) / rho_corr
     # WAIT: Let's verify that gorgeous closed-form formula numerically AND symbolically!
 
     # Verify via 1D integral:
     # E[exp(-a X^2 - b Y^2)] = [ (1 + 2 a sigma^2)(1 + 2 b sigma^2) - 4 a b sigma^4 rho_corr^2 ]^{-3/2}
     # Let u = 2 a sigma^2, v = 2 b sigma^2:
     # E[1/(|X||Y|)] = (1 / (2 pi sigma^2)) int_0^oo int_0^oo du dv (u v)^{-1/2} [(1+u)(1+v) - rho^2 u v]^{-3/2}
-    # Check against (1 / (pi sigma^2)) * arcsin(rho) / rho * ??? Let's evaluate numerically first!
+    # 下面除以 E[1/|X|]² = 2/(πσ²)，只检验无量纲比值。
     def exact_inv_rr_ratio(rho_c):
         # Compute E[1/(|X||Y|)] / (E[1/|X|])^2 for standard normal X, Y (sigma=1) with correlation rho_c.
         # Note E[1/|X|] = sqrt(2/pi), so (E[1/|X|])^2 = 2/pi.
@@ -375,8 +373,9 @@ def check_coherence_and_smoothness_exponent():
     print(f"       HOLD ON! Expansion in u = 1/(2 sqrt(2) R Lambda_q) = sqrt(eta):")
     print(f"       arcsin(rho_c)/rho_c = {series_u}")
     print("       IT IS LINEAR IN 1/(R Lambda_q) (NOT QUADRATIC!) FOR THE SINGULAR 1/r^2 KERNEL!")
-    print("       (Because 1/r^2 is marginally singular at r->0, the off-diagonal smearing ~ 1/Lambda_q")
-    print("        regulates r=0 and gives a LINEAR -2/(sqrt(2) R Lambda_q) = -sqrt(2)/(R Lambda_q) shift!)")
+    assert series_u.removeO().coeff(u_s, 1) == -2
+    print("       Shift in the ratio: -1/(sqrt(2) R Lambda_q) at leading order,")
+    print("       or -sqrt(2)/(pi R Lambda_q) relative to the KP limit pi/2.")
 
     # Now check the k*-expansion exponent m=1 vs m=2 for an asymmetric 3D jet source!
     # Take W(r, q) = S(r) * (2 pi)^3 * G(q), where G(q) is shifted or tilted along the jet axis z:
@@ -487,15 +486,13 @@ def check_scheme_dependence_and_wigner_negativity():
     # Thus the leading constant term S_R(0) cancels completely:
     #   Delta C = int d^3r [S_R(r) - S_R(0)] (|U_alpha Psi(r)|^2 - |Psi(r)|^2)
     # Since S_R(r) - S_R(0) = -(r^2 / (4 R^2)) S_R(0) + ..., the leading O(r_int/R) term cancels
-    # by unitarity, leaving O((r_int/R)^3) for |f0| >> R (and O((r_int/R)^5) for |f0| << R)!
+    # by unitarity, leaving cubic behavior in the large-|f0| benchmark below.
     _, dC1, pct1 = eval_unitary_shift(10.0, 0.1, 100.0)
     _, dC2, pct2 = eval_unitary_shift(10.0, 0.2, 100.0)
     ratio_scaling = pct2 / pct1
     assert abs(ratio_scaling - 8.0) < 0.1, f"Expected cubic scaling ~8.0, got {ratio_scaling}"
-    print(f"\n[PASS] Exact unitarity-cancellation scaling at large |f0| >> R:")
-    print(f"       Doubling r_int/R from 0.01 to 0.02 multiplies |Delta C/C0| by {ratio_scaling:.4f} (= 2^3 => O((r_int/R)^3)!)")
-    print("       => Explains why heavy-ion sources (r_int/R ~ 0.1) have ~0.03% scheme ambiguity,")
-    print("          whereas compact e+e- jet sources (r_int/R ~ 0.5-0.7) suffer 6%-18% scheme ambiguity!")
+    print(f"\n[PASS] At f0/R = 10, doubling r_int/R from 0.01 to 0.02 multiplies "
+          f"|Delta C/C0| by {ratio_scaling:.4f}, consistent with cubic scaling in this model.")
 
     # Verify Wigner function negativity for a real, L^1(R^3), unit-normalized source S_12(r) = W(r, q=0)/int W:
     # Consider an incoherent s+p mixed state (ubiquitous in jet fragmentation with orbital angular momentum):
@@ -524,14 +521,9 @@ def check_scheme_dependence_and_wigner_negativity():
 
     # Also check a coherent 0s + 1s superposition: can <r^2> of S_12(r) even become NEGATIVE?!
     # Take psi(r) = cos(th) psi_0s(r) + sin(th) psi_1s(r) where psi_1s = sqrt(2/3) pi^(-3/4) (3/2 - r^2) e^{-r^2/2}
-    # At q=0, int d^3r r^2 W(r, 0) / int d^3r W(r, 0) = - [nabla_q^2 |psi_tilde(q)|^2 / |psi_tilde(0)|^2]_{q=0} / 2 ?
-    # Wait: int d^3r r^2 W(r, q=0) = int d^3r r^2 int d^3s psi(r+s/2) psi*(r-s/2)
-    #   = (1/4) int d^3r' d^3r'' (r' + r'')^2 psi(r') psi*(r'')
-    #   = (1/2) [ (int d^3r r^2 psi)(int d^3r psi*) + |int d^3r r psi|^2 ]!
-    # For radial psi = c0 psi_0s + c1 psi_1s: int r psi = 0, so
-    #   <r^2>_S = (1/2) * [ int d^3r r^2 psi(r) ] / [ int d^3r psi(r) ] !!
-    # Let's compute this ratio! Since int r^2 psi_0s = (3/2) int psi_0s, while psi_1s has a NODE,
-    # choosing c1/c0 near the pole int psi = 0 makes <r^2>_S ARBITRARILY NEGATIVE!
+    # 对这里的实径向态，W(r,0) 的空间傅里叶变换为 |psi_tilde(p/2)|²。
+    # 因而 <r²>_S = -∇²_q |psi_tilde(q)|² 在零点的值 / (4 |psi_tilde(0)|²)
+    #             = (∫r² psi d³r) / (2 ∫psi d³r)。纯 0s 的振幅矩比为 3，源矩为 3/2。
     r_s = sp.Symbol("r_s", positive=True)
     psi0 = sp.pi ** (-sp.Rational(3, 4)) * sp.exp(-r_s**2 / 2)
     psi1 = sp.sqrt(sp.Rational(2, 3)) * sp.pi ** (-sp.Rational(3, 4)) * (sp.Rational(3, 2) - r_s**2) * sp.exp(-r_s**2 / 2)
@@ -539,8 +531,7 @@ def check_scheme_dependence_and_wigner_negativity():
     I1 = sp.integrate(4 * sp.pi * r_s**2 * psi1, (r_s, 0, sp.oo))
     R0 = sp.integrate(4 * sp.pi * r_s**4 * psi0, (r_s, 0, sp.oo))
     R1 = sp.integrate(4 * sp.pi * r_s**4 * psi1, (r_s, 0, sp.oo))
-    # Test c0 = 1, c1 = 1:
-    r2_coh = sp.simplify(sp.Rational(1, 2) * (R0 + R1) / (I0 + I1))
+    assert sp.simplify(R0 / I0) == 3
     # Check ratio I1/I0 and R1/R0:
     print(f"       Coherent 0s+1s test: I1/I0 = {sp.simplify(I1/I0)}, R1/R0 = {sp.simplify(R1/R0)}")
     # Pick c0 = 1, c1 = 0.65 (so I0 + c1 I1 > 0 while R0 + c1 R1 < 0!):
@@ -564,7 +555,7 @@ def check_scheme_dependence_and_wigner_negativity():
 
 def check_wave1_regressions():
     """Suite 6: Regression checks for adjoint D_mu sign, K^a probability current sign,
-    fast-spectator triangle O(eps ln(1/eps)) UV enhancement, and Sec. 3.1 physical pi-pi shifts."""
+    fast-spectator triangle O(eps ln(1/eps)) UV enhancement, and single-isospin model shifts."""
     print("\n" + "=" * 78)
     print("6. WAVE-1 REGRESSION SUITE: ADJOINT D_mu, K^a CURRENT, TRIANGLE LOG & PI-PI SHIFTS")
     print("=" * 78)
@@ -657,7 +648,7 @@ def check_wave1_regressions():
     print(f"[PASS] 6c. Fast-spectator triangle verified: 3D Im slope/decade = {inc_p:+.4f} (analytic {pred_slope:+.4f} => O(eps ln(1/eps)));")
     print(f"       angle-even average converges to {ev2.real:+.4f}{ev2.imag:+.4f}i (pure O(eps)).")
 
-    # 6d. Physical pi-pi observable C(0) shifts & small-xi eta_eff slope comparison
+    # 6d. 用 pion 散射长度作输入的等时近似检验，不对应特定电荷道。
     hbarc = 0.1973269804
     mpi = 0.1396  # GeV
     mpi_fm = mpi / hbarc
@@ -667,21 +658,26 @@ def check_wave1_regressions():
         c2 = (4.0 / np.pi**1.5) * integrate.quad(lambda v: np.exp(-v**2) * np.arctan(1.0 / (xi * v)), 0, np.inf)[0]
         return c1, c2
 
-    shifts = {}
+    # ChPT 输入采用 k cot δ = +1/a₀，故 f(0) = +a₀；主稿的 a₀ 则取相反号。
+    # 单同位旋、非相对论模型，未作玻色对称化或库仑修正；无散射基线为 1。
+    # 独立积分基准：(等时值、含时间修正值)，不是实验电荷道的截距。
+    reference = {
+        ("I=0", 1.0): (1.399249, 1.324627), ("I=0", 0.7): (1.599959, 1.439553),
+        ("I=2", 1.0): (0.931755, 0.942358), ("I=2", 0.7): (0.903691, 0.924936),
+    }
+    print("6d. Single-isospin NR model, no Bose symmetrization or Coulomb; baseline = 1")
     for lab, a_mpi in [("I=0", 0.22), ("I=2", -0.044)]:
-        a_fm = a_mpi / mpi_fm
-        f0 = -a_fm
+        f0 = a_mpi / mpi_fm
         for R in (1.0, 0.7):
-            xi = (1.0 / R) * (hbarc / mpi)  # tau = R
-            c1, c2 = c1_c2(xi)
-            C_kp = 1.0 + 2.0 * f0 / (np.sqrt(np.pi) * R) + f0**2 / (2.0 * R**2)
-            C_ex = 1.0 + c1 * 2.0 * f0 / (np.sqrt(np.pi) * R) + c2 * f0**2 / (2.0 * R**2)
-            shifts[(lab, R)] = abs(C_kp - C_ex) / C_kp * 100.0
-    assert 5.4 < shifts[("I=0", 1.0)] < 5.7 and 11.6 < shifts[("I=0", 0.7)] < 11.9
-    assert 1.0 < shifts[("I=2", 1.0)] < 1.2 and 2.1 < shifts[("I=2", 0.7)] < 2.4
-    print(f"[PASS] 6d. Physical pi-pi observable C(0) shifts verified:")
-    print(f"       I=0 (|a0|={0.22/mpi_fm:.3f} fm): {shifts[('I=0', 1.0)]:.2f}% (R=1.0 fm), {shifts[('I=0', 0.7)]:.2f}% (R=0.7 fm);")
-    print(f"       I=2 (|a0|={0.044/mpi_fm:.3f} fm): {shifts[('I=2', 1.0)]:.2f}% (R=1.0 fm), {shifts[('I=2', 0.7)]:.2f}% (R=0.7 fm).")
+            c1, c2 = c1_c2(1.0 / (R * mpi_fm))  # tau = R
+            linear = 2.0 * f0 / (np.sqrt(np.pi) * R)
+            quadratic = f0**2 / (2.0 * R**2)
+            C_kp = 1.0 + linear + quadratic
+            C_ex = 1.0 + c1 * linear + c2 * quadratic
+            np.testing.assert_allclose((C_kp, C_ex), reference[lab, R], atol=1e-6, rtol=0)
+            shift = 100.0 * (C_ex - C_kp) / C_kp
+            print(f"       {lab}, R={R} fm: {C_kp:.4f} -> {C_ex:.4f} "
+                  f"((time-KP)/KP = {shift:+.2f}%)")
 
 
 if __name__ == "__main__":
