@@ -2,7 +2,7 @@
 
 ## Abstract
 
-We separate three questions in a single jet in $e^+e^-\to h_1h_2 X$. What follows from a matched two-body production amplitude? When can a two-point density be replaced by a local Koonin–Pratt (KP) source? What additional operator matching would justify evolving that source with a timelike fragmentation kernel? We prove a norm estimate for the first step, give sufficient integral tests for the second, and derive the scale cancellation for the third **conditional on** a common evolution law. An elastic zero-range model rules out a proposed uniform low-momentum error estimate even for an arbitrarily small fixed coherence ratio. Neither an all-orders QCD matching theorem nor an unconditional error exponent is claimed.
+We separate three questions in a single jet in $e^+e^-\to h_1h_2 X$. What follows from a matched two-body production amplitude? When can a two-point density be replaced by a local Koonin–Pratt (KP) source? What additional operator matching would justify evolving that source with a timelike fragmentation kernel? We prove a norm estimate for the first step, give sufficient integral tests for the second, and derive the scale cancellation for the third **conditional on** a common evolution law. In an elastic zero-range model even an arbitrarily small fixed coherence ratio can leave a nonvanishing absolute error. After hard convolution the ratio depends on the choice of baseline, and a pointwise error estimate alone need not control the observable. Neither an all-orders QCD matching theorem nor an unconditional error exponent is claimed.
 
 This paper replaces the [earlier manuscript](archive-20a19a9/FINAL_PROOF_MANUSCRIPT.md). Old numbers are used only for cross-reference. The statements below, not the earlier appendices or endorsements, define the results of this revision.
 
@@ -10,7 +10,7 @@ This paper replaces the [earlier manuscript](archive-20a19a9/FINAL_PROOF_MANUSCR
 
 Use natural units. We consider distinguishable, stable, spin-zero hadrons of masses $M_a>0$ in a single elastic channel, without Coulomb forces. Write $k=|\mathbf k|$ in the pair rest frame (PRF), $E_a=\sqrt{M_a^2+k^2}$, $M_h=E_1+E_2$, $v^\pm=(v^0\pm v^3)/\sqrt2$. The total pair plus fraction is $z\in(0,1)$; $\zeta=(P_1^+-P_2^+)/P_h^+$, $P_h=P_1+P_2$. Keep $z$ away from endpoints for the hard expansion. The leading-power description at large hard scale $Q$ is an input, not a consequence of the smallness of $k$. Hold the hadronic matching prescription and cutoff $\Lambda_M$ fixed, with $k\ll\Lambda_M\lesssim\Lambda_{\rm had}\ll Q$ and energy below the first inelastic threshold. Write $\epsilon=k/\Lambda_{\rm had}$. Limits at fixed scattering length and limits in a family tuned to $ka_0=c\ne0$ are distinct.
 
-**Kinematics.** Boost along the pair axis from a frame with $\mathbf P_{hT}=0$. The common longitudinal boost factor cancels in the plus fractions. Thus $\mathbf R_T=\mathbf k_T$ and $1+\zeta=2(E_1+k_z)/M_h$. Using $\partial_{k_z} E_a=k_z/E_a$ at fixed $\mathbf k_T$ gives
+**Kinematics.** Take $\mathbf k=\mathbf P_1=-\mathbf P_2$ in the PRF. Define $\mathbf R_T=(\mathbf P_{1T}-\mathbf P_{2T})/2$ in a frame with $\mathbf P_{hT}=0$ and boost along the pair axis. The common longitudinal boost factor cancels in the plus fractions. Thus $\mathbf R_T=\mathbf k_T$ and $1+\zeta=2(E_1+k_z)/M_h$. Using $\partial_{k_z} E_a=k_z/E_a$ at fixed $\mathbf k_T$ gives
 
 $$
 J=\frac{\partial\zeta}{\partial k_z}
@@ -61,19 +61,19 @@ $$
 G_k(t)=U_t\Gamma_k(t),
 $$
 
-where $\Gamma_k$ is the reduced production profile, $\omega_k(t)=E_{\rm first}-M_{\rm first}$, with the earlier species selected by the sign of $t$. This representation is an assumption about the pole projection. Set $g=\int G_0(t)dt$. Assume the integrals and the interchange with $T_k$ exist absolutely in the relevant norms. If the discarded part has norm at most $d_{\rm rest}$, subtraction, Minkowski's inequality and $|e^{ix}-1|\le |x|$ give
+where $t=t_1-t_2$, so the earlier species is 2 for $t>0$ and 1 for $t<0$, and $\omega_k(t)=E_{\rm first}-M_{\rm first}$. The reduced vertex $\Gamma_k$ retains any common-time phase and external weights. This pole projection is an input. Set $g=\int G_0(t)dt$, assuming absolute convergence in the indicated norms and $T_k g=\int dt\,T_k G_0(t)$. Subtract by writing $e^{i\theta}G_k-G_0=e^{i\theta}(G_k-G_0)+(e^{i\theta}-1)G_0$ with $\theta=\omega_k(t)|t|$. If the discarded part has norm at most $d_{\rm rest}$, Minkowski's inequality and $|e^{i\theta}-1|\le |\theta|$ give
 
 $$
 d(k)=d_{\rm rest}(k)+\int dt\,\|T_k[G_k(t)-G_0(t)]\|_X
 +\frac{k^2}{2M_{\min}}\int dt\,|t|\,\|T_k G_0(t)\|_X. \tag{4}
 $$
 
-Indeed $0\le\omega_k(t)=k^2/(E_{\rm first}+M_{\rm first})\le k^2/(2M_{\min})$. Equation (4) is an upper bound usable in (3), not a rate unless the weighted integrals are controlled. One may bound each $\|T_k G\|_X$ by $\int d^3x\,|\Psi_{\mathbf k}(\mathbf x)|\,\|G(\mathbf x)\|_X$. Even with fixed production support this need not stay bounded near unitarity.
+Indeed $0\le\omega_k(t)=k^2/(E_{\rm first}+M_{\rm first})\le k^2/(2M_{\min})$. Equation (4) is an upper bound usable in (3), not a rate unless the weighted integrals are controlled. One may bound each $\|T_k G\|_X$ by $\int d^3x\,|\Psi_{\mathbf k}(\mathbf x)|\,\|G(\mathbf x)\|_X$. Even with fixed production support this need not stay bounded near unitarity. The [wave-packet construction](minimal/matching.md#2) gives a different sufficient route to (3). Its [two-time injection model](minimal/matching.md#3) uses the later emission time, not the relative time $t$ of (4). Neither route proves matching for the QCD cut.
 
 ### 2.2 What is not implied by the pole model
 
 * **Real time.** A spectral gap alone cannot bound a cut by $e^{-m|t|}$ in Minkowski time. For $s>0$, $\int_m^\infty e^{-s(E-m)}e^{-iEt}dE=e^{-imt}/(s+it)$. Retardation, negative-energy poles, inelastic cuts and off-shell residues require estimates or matching counterterms. A factor $\mathbf q^2/M_a^2$ at internal momentum $|\mathbf q|\sim R_s^{-1}$ is controlled by $1/(M_aR_s)^2$, not by $k^2/M_a^2$. Here $R_s$ is a characteristic separation. Keep such effects in (4) unless already matched.
-* **Spectators.** For constants $C>1$ and $0<c_0<1$ with $Ck<c_0\Lambda_{\rm had}$, split the spectator momentum magnitude into $p\le Ck$, $Ck<p<c_0\Lambda_{\rm had}$ and $p\ge c_0\Lambda_{\rm had}$. The middle interval includes $p=\sqrt{k\Lambda_{\rm had}}$ at sufficiently small $k$. For a disjoint partition of final states the squared remainder norms add; for overlapping diagrams use the triangle inequality. For example, if the angular and other integrations in the soft squared norm leave an integrand bounded by $L p^{2-2\beta}dp$ with uniform $L$ and $\beta<3/2$, that **squared norm** is at most $L(Ck)^{3-2\beta}/(3-2\beta)$. This controls neither interference nor the other intervals by itself. Multiple spectators require a joint partition or an inclusive bound. No universal triangle exponent or automatic angular cancellation follows.
+* **Spectators.** For constants $C>1$ and $0<c_0<1$ with $Ck<c_0\Lambda_{\rm had}$, split the spectator momentum magnitude into $p\le Ck$, $Ck<p<c_0\Lambda_{\rm had}$ and $p\ge c_0\Lambda_{\rm had}$. The middle interval includes $p=\sqrt{k\Lambda_{\rm had}}$ at sufficiently small $k$. For a disjoint partition of final states the squared remainder norms add; for overlapping diagrams use the triangle inequality. For example, if the angular and other integrations in the soft squared norm leave an integrand bounded by $L p^{2-2\beta}dp$ with uniform $L$ and $\beta<3/2$, that **squared norm** is at most $L(Ck)^{3-2\beta}/(3-2\beta)$. This controls neither interference nor the other intervals by itself. At fixed $z$ a single on-shell spectator can instead leave only two transverse integrations. In [example H](minimal/examples.md#h), a spectator subsystem at zero-energy resonance then produces a logarithm even though the observed pair is free. This is a model obstruction to uniform counting, not a prediction for a finite experimental bin. Multiple spectators require a joint partition or an inclusive bound. No universal triangle exponent or automatic angular cancellation follows.
 * **Gauge links.** For a color singlet matrix $I/\sqrt{N_c}$, the color monopole commutator vanishes. This is not a contour deformation or a cancellation theorem for soft exchanges in the presence of a measured pair. In particular $W^\dagger P W=P$ does not follow from $W^\dagger W=I$ for a noncommuting measurement $P$. Ward identities, cut sums, and the absence or factorization of pinches have to be established for the proposed insertion. A universal lower bound $2m_\pi$ on all QCD exchange thresholds is not assumed.
 * **Positivity.** With metric $(+---)$ take $(\gamma^0)^\dagger=\gamma^0$, $(\gamma^j)^\dagger=-\gamma^j$ for spatial $j$, so $\gamma^\pm=(\gamma^0\pm\gamma^3)/\sqrt2$ obey $(\gamma^+)^\dagger=\gamma^-$. For $\Lambda_+=\gamma^-\gamma^+/2$, these adjoint conventions and the Clifford algebra give $\Lambda_+^2=\Lambda_+=\Lambda_+^\dagger$ and $\gamma^0\gamma^+=\sqrt2\Lambda_+^\dagger\Lambda_+$. It is the Dirac-adjoint bilinear that is nonnegative, not $\gamma^+$ itself. Neither a nonzero threshold overlap nor positivity after $\overline{\rm MS}$ subtractions follows from this identity.
 
@@ -87,7 +87,7 @@ B=\iint d^3x\,d^3y\,\mathcal F(\mathbf x,\mathbf y)
 =\int d\nu(X)\left|\int d^3x\,g_X(\mathbf x)\right|^2. \tag{5}
 $$
 
-Assume $B>0$, i.e. the zero-momentum overlap does not vanish almost everywhere. Set $\rho=\mathcal F/B$ and use $\langle v,Kv\rangle$ for the convergent integral of $v^*(\mathbf x)K(\mathbf x,\mathbf y)v(\mathbf y)$. Then
+Assume $B>0$, i.e. the zero-momentum overlap is nonzero on a set of positive spectator measure. Set $\rho=\mathcal F/B$ and use $\langle v,Kv\rangle$ for the convergent integral of $v^*(\mathbf x)K(\mathbf x,\mathbf y)v(\mathbf y)$. Then
 
 $$
 \begin{aligned}
@@ -111,7 +111,7 @@ $$
 
 Thus $B'C_0'=BC_0$, not necessarily $C_0'=C_0$. A zero $B'$ invalidates this normalization. Transforming the probe as well is a different convention.
 
-For example in units of length $R=1$, let $\phi=(4\pi)^{-3/2}e^{-x^2/4}$, $\chi=(\pi h^2)^{-3/4}e^{-x^2/(2h^2)}$, $h>0$, $x=|\mathbf x|$. Take $\mathcal F=|\phi\rangle\langle\phi|$ and $U=I-2|\chi\rangle\langle\chi|$. Since $\int\phi=1$ and $\|\chi\|_2=1$, $B=1$ and Gaussian integration gives $B'=[1-2(2h^2/(2+h^2))^{3/2}]^2$, about $0.9960337542$ at $h=0.1$.
+For example in units of length $R=1$, let $\phi=(4\pi)^{-3/2}e^{-x^2/4}$, $\chi=(\pi h^2)^{-3/4}e^{-x^2/(2h^2)}$, $h>0$, $x=|\mathbf x|$. Take $\mathcal F=|\phi\rangle\langle\phi|$ and $U=I-2|\chi\rangle\langle\chi|$. Since $\int\phi=1$ and $\|\chi\|_2=1$, $B=1$ and Gaussian integration gives $B'=[1-2(2h^2/(2+h^2))^{3/2}]^2$, about $0.9960337542$ at $h=0.1$ and zero at $h=\sqrt{2/(2^{5/3}-1)}$. Thus an admissible change can even remove the fixed-probe baseline.
 
 ## 4. Theorem 1B — a sufficient diagonal reduction, not an equivalence
 
@@ -133,13 +133,27 @@ $$
 \end{aligned}
 $$
 
-**Proof and usable criteria.** Subtract (8) from (6)'s leading pairing and apply the triangle inequality. For a wave with uniform bounds $|\Psi|\le L_0$, $\|\nabla\Psi\|\le L_1$ on the segments used, vary the two factors separately to obtain $E_{\rm diag}\le L_0 L_1 M_1^{(s)}$, where $M_j^{(s)}=\iint |w||\mathbf s|^j d^3r\,d^3s$. If $w$ is even in $\mathbf s$ and $\|\nabla^2\Psi\|_{\rm op}\le L_2$ (Hessian), average $P(\mathbf r,\pm\mathbf s)$ **before** taking the absolute value. Twice differentiating $P(\mathbf r,t\mathbf s)$ bounds its second derivative by $(L_0L_2+L_1^2)|\mathbf s|^2/2$. Taylor's formula gives
+**Proof and usable criteria.** Subtract (8) from (6)'s leading pairing and apply the triangle inequality. For a wave with uniform bounds $|\Psi|\le L_0$, $\|\nabla\Psi\|\le L_1$ on the segments used, vary the two factors separately to obtain $E_{\rm diag}\le L_0 L_1 M_1^{(s)}$, where $M_j^{(s)}=\iint |w||\mathbf s|^j d^3r\,d^3s$. To see when the leading correction cancels, define
+
+$$
+\mathbf K=\operatorname{Im}(\Psi^*\nabla\Psi),\qquad
+\mathbf S^{(1)}(\mathbf r)=-i\int d^3s\,\mathbf s\,w(\mathbf r,\mathbf s).
+$$
+
+Suppose also that $M_2^{(s)}<\infty$ and the wave is $C^2$ with $\|\nabla^2\Psi\|_{\rm op}\le L_2$ along the segments joining the two positions. Then $M_1^{(s)}\le\sqrt{M_0^{(s)}M_2^{(s)}}$, so the linear term is integrable. For $f(t)=P(\mathbf r,t\mathbf s)$, $f'(0)=-i\mathbf s\cdot\mathbf K$ and $|f''(t)|\le (L_0L_2+L_1^2)|\mathbf s|^2/2$. Taylor's integral remainder gives
+
+$$
+\left|C_0-C_{\rm KP}-\int d^3r\,\mathbf K\cdot\mathbf S^{(1)}\right|
+\le \tfrac14(L_0L_2+L_1^2) M_2^{(s)}.
+$$
+
+Hermiticity makes $\mathbf S^{(1)}$ real, not necessarily zero. It suffices that the **integrated** linear term vanish, for instance by evenness in $\mathbf s$ or by the probe orientation in [example A](minimal/examples.md#a). Only after this cancellation do we infer
 
 $$
 |C_0-C_{\rm KP}|\le\tfrac14(L_0L_2+L_1^2) M_2^{(s)}. \tag{10}
 $$
 
-These estimates require the stated finite moments and differentiability. Hermiticity alone is not evenness. The last estimate bounds the signed integral, not $E_{\rm diag}$. For a desired vanishing rate $T(\epsilon)$ it suffices that the amplitude bound and one applicable diagonal bound each be $O(T)$. All constants may depend on the wave and must be tracked in a family. The singular $1/r$ wave requires a separate argument.
+These estimates require the stated finite moments and differentiability. Hermiticity alone is not evenness. Equation (10) bounds the signed integral, not $E_{\rm diag}$; taking absolute values first would lose the cancellation. For a desired vanishing rate $T(\epsilon)$ it suffices that the amplitude bound and one applicable diagonal bound each be $O(T)$. All constants may depend on the wave and must be tracked in a family. The singular $1/r$ wave requires a separate argument.
 
 ## 5. Exact checks in a Gaussian zero-range model
 
@@ -149,9 +163,9 @@ $$
 w(\mathbf r,\mathbf s)=G_{R_s}(\mathbf r)G_\ell(\mathbf s).
 $$
 
-Then $S=G_{R_s}$. In $(\mathbf x,\mathbf y)$ the kernel is proportional to $e^{-a(x^2+y^2)}e^{b\mathbf x\cdot\mathbf y}$ with $a=1/(8R_s^2)+1/(2\ell^2)$ and $b=1/\ell^2-1/(4R_s^2)\ge0$. Expanding the last exponential into tensor powers gives a positive sum of outer products (integrable Gaussian domination follows from $2a>b$). Thus this is a positive normalized model. At $\eta=1$ it has rank one. The diagonal limit $\eta\downarrow0$ is distributional.
+Then $S=G_{R_s}$. In $(\mathbf x,\mathbf y)$ the kernel is proportional to $e^{-a(x^2+y^2)}e^{b\mathbf x\cdot\mathbf y}$ with $a=1/(8R_s^2)+1/(2\ell^2)$ and $b=1/\ell^2-1/(4R_s^2)\ge0$. Expanding the last exponential into tensor powers gives a positive sum of outer products. Even summing the absolute values of the monomials gives at most a constant times $\exp[-(a-b/2)(x^2+y^2)]$ since $\sum_j |x_j y_j|\le(x^2+y^2)/2$. Here $a-b/2=1/(4R_s^2)$, so for each fixed $\eta>0$ the expansion satisfies the integrability condition in M even for a probe bounded by $1+|f|/x$. The midpoint condition follows from $\int G_{R_s}(\mathbf r)r^{-2}d^3r=R_s^{-2}$. The normalized kernel has rank one at $\eta=1$; the limit $\eta\downarrow0$ is distributional.
 
-Use the zero-range elastic wave $\Psi_{\mathbf k}(\mathbf x)=e^{i\mathbf k\cdot\mathbf x}+f(k)^*e^{-ikx}/x$, $f(k)=(-1/a_0-ik)^{-1}$, for real nonzero $a_0$. This is an idealized test, not a claim about distances below a finite EFT cutoff. At $k=0$ and fixed $a_0$ write $f_0=-a_0$. Then
+Use the zero-range elastic out-state wave (incoming spherical boundary condition) $\Psi_{\mathbf k}(\mathbf x)=e^{i\mathbf k\cdot\mathbf x}+f(k)^*e^{-ikx}/x$, $f(k)=(-1/a_0-ik)^{-1}$, for real nonzero $a_0$. This is an idealized test, not a claim about distances below a finite EFT cutoff. At $k=0$ and fixed $a_0$ write $f_0=-a_0$. Then
 
 $$
 C_0(0)=1+2(f_0/R_s)A(\eta)+(f_0/R_s)^2 B_G(\eta),\qquad
@@ -196,11 +210,17 @@ Here is a uniform estimate, since (12) at fixed $\eta$ alone does not imply (12a
 * In the mixed expectation $\mathbb E[e^{-iu(x+n\cdot Y)}/x]$, replacing $Y$ by $X$ costs at most $u\sqrt{\mathbb E|Y-X|^2\,\mathbb E[x^{-2}]}\le\sqrt{12}\,u\eta$ by Cauchy–Schwarz, since $\mathbb E[x^{-2}]=l^{-2}$. Now $X$ has the law of $lZ$. Replacing $l$ by one in the denominator and phase costs at most $(1-1/l)\mathbb E[1/|Z|]+2u(l-1)\le(1/2+u)\eta^2$. The two mixed terms together multiply this combined bound by $2u|\lambda|$.
 * Exchange symmetry makes the spherical expectation real. Replacing $\cos[u(x-y)]$ by one costs at most $u^2\mathbb E[|X-Y|^2/(xy)]/2$. Since $1/(xy)\le(x^{-2}+y^{-2})/2$, the expectation is bounded by $\mathbb E[|X-Y|^2/x^2]$. Conditional on $X$, the difference $X-Y$ has mean $2\eta^2 X/l^2$ and covariance $4\eta^2 I/l^2$. Thus this last moment is $4\eta^2(3+\eta^2)/l^4\le12\eta^2$. The remaining spherical difference is exactly $|\lambda|^2[B_G(\eta)-1]$.
 
-Combining the bounds for $0<u,\eta\le1$ proves (12a). Consequently, along this family and for positive $T(u)\to0$, the **diagonal error alone** is $O(T(u))$ if and only if $\eta(u)=O(u^2T(u))$: the ratio of its absolute value to $\eta/u^2$ tends to $4|\lambda|^2/\pi>0$. The equivalence does not include matching errors, different sources or other scattering regimes.
+To control the coefficient up to the rank-one endpoint, use
+
+$$
+B_G(\eta)=\frac{4}{\pi(1+\eta)^2}\int_0^1\frac{dt}{1+t^2[(1-\eta)/(1+\eta)]^2}.
+$$
+
+This follows from $\pi/4-\arctan\eta=\arctan[(1-\eta)/(1+\eta)]$. The representation is smooth on $[0,1]$, so the remainder after $1-4\eta/\pi$ is uniformly $O(\eta^2)$. Also $B_G(\eta)<1$ for $0<\eta<1$ by $4\arctan\eta/\pi>\eta>\eta^2$ (strict concavity); at $\eta=1$ it is $1/\pi$. Thus the scaled limit in (12) is strictly negative for every fixed positive coherence ratio in the model. Combining the bounds for $0<u,\eta\le1$ proves (12a). Consequently, along this family and for positive $T(u)\to0$, the **diagonal error alone** is $O(T(u))$ if and only if $\eta(u)=O(u^2T(u))$: the ratio of its absolute value to $\eta/u^2$ tends to $4|\lambda|^2/\pi>0$. The equivalence does not include matching errors, different sources or other scattering regimes.
 
 ## 6. Theorem 2 — a baseline ratio, not a unique image
 
-Restore parton indices. For this section it suffices to have $\widetilde D_i=\langle\Psi,\mathcal F_i\Psi\rangle+E_i$ with absolutely convergent spatial pairings. In all cases require absolute integrability in both positions, both without a weight and weighted by $|\Psi(\mathbf x)\Psi(\mathbf y)|$, for each kernel and their hard combination. Use $B_i=\langle1,\mathcal F_i1\rangle$ also when M is not available. Under M, the unnormalized expansion of the squared norm gives $|E_i|\le 2\|a_i\|_X d_i+d_i^2$ even when $B_i=0$. Only for $B_i>0$ do we write $E_i=B_i e_{A,i}$ as in (6). A nonzero total denominator need not imply nonzero individual baselines. In a signed subtraction scheme this decomposition and its error require independent matching. Suppose the same wave applies to every term at fixed $\mathbf k$, the convolutions commute with the indicated pairings, and
+Restore parton indices. For this section it suffices to have $\widetilde D_i=\langle\Psi,\mathcal F_i\Psi\rangle+E_i$ with absolutely convergent spatial pairings. In all cases require absolute integrability in both positions, both without a weight and weighted by $|\Psi(\mathbf x)\Psi(\mathbf y)|$, for each kernel and their hard combination. Use $B_i=\langle1,\mathcal F_i1\rangle$ also when M is not available. Under M, the unnormalized expansion of the squared norm gives $|E_i|\le 2\|a_i\|_X d_i+d_i^2$ even when $B_i=0$. Only for $B_i>0$ do we write $E_i=B_i e_{A,i}$ as in (6). A nonzero total denominator need not imply nonzero individual baselines. In a signed subtraction scheme this decomposition and its error require independent matching. At fixed $\mathbf k$ suppose the same wave applies to every channel and convolution argument $u\in[z_h,1]$, the hard convolutions commute with the indicated pairings, and
 
 $$
 \mathcal N=\sum_i H_i\otimes\mathcal F_i,\qquad
@@ -214,7 +234,33 @@ $$
 +\frac{e_H+\sum_i H_i\otimes E_i}{D}. \tag{13}
 $$
 
-This follows by linearity in (2); a uniform error bound also needs control of $1/D$. The zero-momentum Wigner slice of $\mathcal N/D$ integrates to one. With real hard weights and Hermitian kernels it is real but not necessarily nonnegative. The same diagonal subtraction as in (9) applies to this combined kernel if it is additionally absolutely integrable with weight $|\Psi((\mathbf x+\mathbf y)/2)|^2$; it does not require positivity. For hard kernels that are finite signed measures one can bound the convolution errors by integrating absolute errors against total variation (including the convolution measure). Plus-distributions instead require bounds on **differences** of their test functions at the endpoint. A small pointwise bound on $E_i$ alone is not enough.
+This follows by linearity in (2). A uniform bound needs control of the ratio of the remainders to $D$, for instance via a positive lower bound on $|D|$. The zero-momentum Wigner slice $S_{\mathcal N}$ of $\mathcal N/D$ integrates to one. Identifying it with $\sum_i H_i\otimes F_i/D$ (notation of §7) also requires the $\mathbf s$ integral to commute with the hard convolutions. With real hard weights and Hermitian kernels it is real but need not be nonnegative. If the combined kernel is additionally absolutely integrable with weight $|\Psi((\mathbf x+\mathbf y)/2)|^2$, the subtraction in (9) gives, without a positivity assumption,
+
+$$
+\left|\frac YD-\int d^3r\, S_{\mathcal N}(\mathbf r)|\Psi(\mathbf r)|^2\right|
+\le \frac{\left|e_H+\sum_i H_i\otimes E_i\right|}{|D|}+E_{\rm diag}(\mathcal N/D).
+$$
+
+**What survives convolution?** Fix $z=z_h\in(0,1)$ and set $v=z/u$. A finite signed hard measure $d\mu(v)$ gives an error bounded by $\int_{[z,1]}|E(z/v)|\,d|\mu|(v)/v$. A plus-distribution instead probes how the error varies. For the simple kernel $H(v)=[1/(1-v)]_+$, subtracting the endpoint value of $\mathbf1_{[z,1]}(v) E(z/v)/v$ gives
+
+$$
+(H\otimes E)(z)=\int_z^1\frac{E(z/v)/v-E(z)}{1-v}\,dv+E(z)\ln(1-z).
+$$
+
+Hölder control of $uE(u)$ near $z$ suffices for local convergence; the logarithm can enhance the boundary term, depending on $E(z)$. Even at fixed $z$, a small uniform error does not suffice. For $0<\varepsilon<1-z$, take on $[z,1]$
+
+$$
+E_\varepsilon(u)=\frac{u-z}{\sqrt{|\ln\varepsilon|}(\varepsilon+u-z)}.
+$$
+
+Then $E_\varepsilon(z)=0$ and $\|E_\varepsilon\|_\infty\to0$. Changing back to $u$ cancels $u-z$ in the integral, giving
+
+$$
+(H\otimes E_\varepsilon)(z)=\frac{1}{\sqrt{|\ln\varepsilon|}}\int_z^1\frac{du}{\varepsilon+u-z}
+=\frac{\ln[1+(1-z)/\varepsilon]}{\sqrt{|\ln\varepsilon|}}\longrightarrow+\infty.
+$$
+
+This tests an error estimate, not the size of any particular QCD correction.
 
 $D$ need not be an experimentally measured mixed-event denominator or a product of two single-hadron yields. It can depend on (7). Even with known $D$ the normalized source is not necessarily identifiable: for free distinguishable particles $|\Psi|^2=1$, and every integrable perturbation of $S$ with zero integral is invisible to KP. There is no universal inverse or general singular-value law asserted here.
 
@@ -227,7 +273,7 @@ $$
 \dot H_j=-\sum_i H_i\otimes P^{(T)}_{ji}. \tag{14}
 $$
 
-Here $ji$ denotes daughter $j$ from parent $i$. **Interchanges required in R.** Assume differentiability in a space where the convolution product rule holds, including for $H_i\otimes\mathcal F_i$. Let $\Pi$ denote the linear spatial projection to $F$, to $B$, or, when used, to the second moment $M$ of (16). Require, on the kernels in question, both
+Here $ji$ denotes daughter $j$ from parent $i$. **Interchanges required in R.** Assume differentiability and associativity in a space where the convolution product rule holds for both $H_i\otimes\mathcal F_i$ and $H_i\otimes B_i$. Let $\Pi$ denote the linear spatial projection to $F$, to $B$, or, when used, to the second moment $M$ of (16). Require, on the kernels in question, both
 
 $$
 \Pi(\dot{\mathcal F}_i)=\frac{d}{d\ln\mu^2}(\Pi\mathcal F_i),\qquad
@@ -237,9 +283,9 @@ $$
 
 These are distinct hypotheses, in addition to the hard-kernel interchanges of §6. They apply to linear projections, **not** to division by a baseline. For ordinary kernels a sufficient condition for the second equality at fixed $z$ is joint absolute integrability of $P^{(T)}_{ji}(z/u)\mathcal F_j/u$ in $u$ and the projected spatial variables, including the corresponding moment weight. For the first equality one can, for example, dominate the spatially weighted scale difference quotients by an integrable function and require their pointwise convergence almost everywhere to the corresponding derivative. For distributional kernels require the spatial integrations of longitudinal test functions to converge in the topology of §1 in which the kernel acts continuously, with endpoint subtractions included. Existence of the two iterated integrals alone does not guarantee their equality.
 
-A sufficient operator input for the first equation is a common counterterm $\mathcal F_{\rm bare}=Z\otimes\mathcal F$ with no extra mixing and $(-Z^{-1}\otimes\dot Z)_{ij}=P^{(T)}_{ji}$: differentiate at fixed bare quantities. This input has **not** been derived here. The usual physical final-state cut does not by itself establish it for an amputated 2PI insertion. One must analyze additional contact terms, operator mixing and matching coefficients. Normalizing an interpolating field at its pole does not prove a statement about all its off-shell insertions. Nor can one infer a short-distance spatial density by Fourier transforming a momentum probability without amplitude phases. Integration over relative momentum and a fixed-separation projection are different operations.
+A sufficient operator input for the first equation is a spatially independent, convolution-invertible common counterterm $\mathcal F_{\rm bare}=Z\otimes\mathcal F$ with no extra mixing and $(-Z^{-1}\otimes\dot Z)_{ij}=P^{(T)}_{ji}$: differentiate at fixed bare quantities. This input has **not** been derived here. The usual physical final-state cut does not by itself establish it for an amputated 2PI insertion. One must analyze additional contact terms, operator mixing and matching coefficients. Normalizing an interpolating field at its pole does not prove a statement about all its off-shell insertions. Nor can one infer a short-distance spatial density by Fourier transforming a momentum probability without amplitude phases. Integration over relative momentum and a fixed-separation projection are different operations.
 
-**Consequence of R.** The product rule yields $\dot{\mathcal N}=0$ by associativity and relabeling indices, hence $\dot D=0$ and $\partial_{\ln\mu^2}(\mathcal N/D)=0$. These are identities for the retained terms, not claims about unmatched remainders. Applying the two interchanges in order gives $\dot{(\Pi\mathcal F_i)}=\Pi\dot{\mathcal F}_i=\sum_j P^{(T)}_{ji}\otimes(\Pi\mathcal F_j)$. For $B_i(z)\ne0$ the quotient rule gives $\dot S_i=(\dot F_i-S_i\dot B_i)/B_i$ at $z$. Where the daughter ratios $S_j=F_j/B_j$ are also well defined over the convolution support, this becomes
+**Consequence of R.** The product rule yields $\dot{\mathcal N}=0$ by associativity and relabeling indices. The two interchanges for $\Pi=B$ give $\dot B_i=\sum_j P^{(T)}_{ji}\otimes B_j$. Applying the same product rule to $\sum_i H_i\otimes B_i$ gives $\dot D=0$, hence $\partial_{\ln\mu^2}(\mathcal N/D)=0$ wherever $D\ne0$. These are identities for the retained terms, not claims about unmatched remainders. Applying the two interchanges in order gives $\dot{(\Pi\mathcal F_i)}=\Pi\dot{\mathcal F}_i=\sum_j P^{(T)}_{ji}\otimes(\Pi\mathcal F_j)$. For $B_i(z)\ne0$ the quotient rule gives $\dot S_i=(\dot F_i-S_i\dot B_i)/B_i$ at $z$. Where the daughter ratios $S_j=F_j/B_j$ are also well defined over the convolution support, this becomes
 
 $$
 \dot S_i(\mathbf r;z)=\frac1{B_i(z)}\sum_j\int_z^1\frac{du}{u}

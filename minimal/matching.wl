@@ -21,8 +21,12 @@ Module[{a,b,m,n,e,w,h,t,r,u,x,p,q,k,s,aa,bb,v,cm,op,wgt,prop,vertex,id,
   checks = <|
     "external state normalization" -> zero[FullSimplify[
       Sqrt[m n/(a b)] Sqrt[a b/(m n)]-1, m>0&&n>0&&a>0&&b>0]],
+    "gluon weight vs resonant amplitude and yield" -> zero[{
+      Limit[(1-(1+k^2)^(-1/4))/k^2,k->0]-1/4,
+      Limit[((1+k^2)^(-1/2)-1)/k^2,k->0]+1/2}],
     "spectral gap estimate" -> TrueQ[FullSimplify[
-      u/(x (x-u))<=2u/b^2,x>=b>0&&0<u<b/2]],
+      Abs[1/(x-u)-1/x]<=2u/b^2 && Abs[1/(x-u)]<=2/b,
+      Element[x,Reals] && Abs[x]>=b>0 && 0<=u<b/2]],
     "same out, different threshold" -> zero[{
       Integrate[Exp[I e x](D[x(1-x),x]+I e x(1-x)),{x,0,1},Assumptions->e>0],
       Integrate[D[x(1-x),x]+I e x(1-x),{x,0,1}]-I e/6}],

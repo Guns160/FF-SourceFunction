@@ -19,7 +19,7 @@ lean +leanprover/lean4:v4.36.0 ThresholdAudit.lean
 
 八个引理由 Lean 内核检查，`#print axioms` 不含 `sorryAx`。前六个检查离散反例、区域覆盖和二分量配对；另两个检查式 (6)、(9) 在整数上的不等式合并。它们不是复 Hilbert 空间积分、极限或 QCD 的完整形式化。相关解析证明见正文。
 
-将 [ThresholdChecks.wl](ThresholdChecks.wl) 和 [JointLimit.wl](JointLimit.wl) 各自作为一个完整表达式交给 Wolfram Language 内核。使用 Wolfram 连接器对等价的完整表达式求值，未依赖本地 `wolframscript`。第一份给出 11 项布尔检查和若干诊断量：例如旧的 Dirac 等式输出 `False` 是预期结果；包含共轭矩阵的等式输出 `True`。数值积分不是对所有参数的证明。
+将 [ThresholdChecks.wl](ThresholdChecks.wl) 和 [JointLimit.wl](JointLimit.wl) 各自作为一个完整表达式交给 Wolfram Language 内核。早期复核用 Wolfram 连接器对等价的完整表达式求值；当前文件也可在本地内核中分别用 `Get` 求值。第一份返回 `checks`、总结果 `all listed checks pass` 和若干诊断量：例如旧的 Dirac 等式输出 `False` 是预期结果；包含 Dirac 伴随的双线性关系 $\gamma^0\gamma^+=\sqrt2\Lambda_+^\dagger\Lambda_+$ 输出 `True`。数值积分不是对所有参数的证明。
 
 ### 联合极限的独立数值检验
 
@@ -54,7 +54,7 @@ $$
 
 **审查结论：** 前三轮共修正五处问题，后两轮对同一版本均无新增发现，达到停止标准。两轮均另用 Wolfram 核验关键公式；对三份验证源码是静态审阅，不能算作两次重跑。审查结论只针对修订稿明确假设下的推导，并非已证明这些假设在 QCD 中成立，也不是整篇论文的形式化认证。
 
-定稿 SHA-256：`c255cdb77157f9b037029171b17e232edab44270113eeae53d60cd25c2608d33`。
+上述五轮审查的定稿 SHA-256：`c255cdb77157f9b037029171b17e232edab44270113eeae53d60cd25c2608d33`。审查结论不自动延伸到后续整合稿。
 
 ### 第三轮反例为何有效
 

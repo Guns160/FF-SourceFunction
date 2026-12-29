@@ -1,18 +1,18 @@
 # 振幅匹配：怎样证明式 (3)？
 
-[回到 L1](README.md#l1) · [修订稿式 (3)–(4)](https://github.com/Guns160/FF-SourceFunction/blob/08c0cd118028bc3e45f84fad41f2450445ab1d69/FINAL_PROOF_MANUSCRIPT.md#L32-L78) · [原稿式 (2.4)–(2.14)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L303-L375) · [模型和反例](examples.md#f) · [符号核验](matching.wl)
+[回到 L1](README.md#l1) · [修订稿式 (3)–(4)](../FINAL_PROOF_MANUSCRIPT.md#2-what-the-matching-must-supply) · [原稿式 (2.4)–(2.14)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L303-L375) · [模型和反例](examples.md#f) · [符号核验](matching.wl)
 
 **结论。** 在指定的两体动力学中可以证明。对一般碎裂过程，若能识别出态，可把一组充分条件写成对**有限时刻的场矩阵元及其时间尾**的估计，不必先假定末端只有两体散射。这个估计还没有从 QCD 得到。仅凭低相对动量和观测对的弹性，不能保证小余项。
 
 要证明的是下面的式子，**同一个**等时生产振幅用于整个低动量窗口，而且在求出左端前就能给余项定界：
 
 $$
-\mathcal M_{X,\alpha}^{(i)}(P_1^{\ast},P_2^{\ast})
+A_X(\mathbf k^{\ast})
 =\int d^3\mathbf r^{\ast}\,\Psi_{\mathbf k^{\ast}}^{(-)\ast}(\mathbf r^{\ast})\,
 \Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf r^{\ast})+\text{振幅余项}.
 $$
 
-如 [L1](README.md#l1)，此式按正权表示写。修订稿的 $A_X$ 是加权后的碎裂振幅，$g_X$ 对应加权后的生产轮廓，$b_X$ 是全部振幅余项，不只是 $\delta\mathcal M_{X,\alpha}^{(3\text{-body})}$。下文固定 $i,z,\mu,\Lambda_M$，$0<z<1$，取可区分、稳定、无自旋的两粒子，无库仑力。用 $\hbar=c=1$，$k^{\ast}=|\mathbf k^{\ast}|$。只读模型内的证明可直接看[第三节](#3)。
+如 [L1](README.md#l1)，此式按正权表示写。修订稿的 $A_X$ 是加权后的碎裂振幅，$g_X$ 对应加权后的生产轮廓，$b_X$ 是全部振幅余项，不只是 $\delta\mathcal M_{X,\alpha}^{(3\text{-body})}$。下文固定 $i,z,\mu,\Lambda_M$，$0<z<1$，取两种质量为正、可区分、稳定、无自旋的粒子，无库仑力，在首个非弹性阈值以下讨论。用 $\hbar=c=1$，$k^{\ast}=|\mathbf k^{\ast}|$。只读模型内的证明可直接看[第三节](#3)。
 
 ## 1
 
@@ -20,7 +20,7 @@ $$
 
 先不吸收权重。原稿定义 $\mathcal M_{X,\alpha}^{(i)}={}_{\mathrm{out}}\langle P_1,P_2;X|\bar{\mathcal O}^{(i)}_\alpha(0)|0\rangle$。在保平移、保正的正则化中，若两侧插入互为相应的伴随，平移左侧插入并积分 $\xi^-$，得到 $\delta(k^+-P_h^+-P_X^+)$。这一步没有移走任何 Wilson 线。单侧振幅可带端点颜色指标，规范不变性应检查收缩后的对象。
 
-原稿式 (2.4) 的 $\mathcal P^{(i)}_{\beta\alpha}$ 要按式 (1.5) 的完整双线性理解。对夸克，若左侧列为 $v$，则右侧行为 $v^\dagger\gamma^0$，迹为 $v^\dagger\gamma^0\gamma^+v=\sqrt2\|\Lambda_+v\|^2$，其中 $\Lambda_+=\gamma^-\gamma^+/2$。若直接用右侧行 $r^T=v^\dagger\gamma^0$，双线性为 $r^T(\gamma^+\gamma^0)r^{\ast}=\sum_{\alpha,\beta}r_\alpha(\gamma^+\gamma^0)_{\alpha\beta}r_\beta^{\ast}$（写成 $\sum_{\alpha,\beta}r_\beta^{\ast}\mathcal P^{(q)}_{\beta\alpha}r_\alpha$ 时为 $(\gamma^+\gamma^0)^T$，标准实 Dirac/Weyl 表示下即 $\gamma^+\gamma^0$）；反夸克按列、行顺序相应还原。胶子取物理横向偏振。不是把 $\gamma^+$ 当正矩阵。对零范数方向取商。以下假设末态求和确为正测度且正则化后各范数有限；不把它推广到任意 $\overline{\mathrm{MS}}$ 减除结果。
+原稿式 (2.4) 的 $\mathcal P^{(i)}_{\beta\alpha}$ 要按式 (1.5) 的完整双线性理解。取 $(+---)$、$(\gamma^0)^\dagger=\gamma^0$ 和 $(\gamma^j)^\dagger=-\gamma^j$（空间指标），故 $(\gamma^+)^\dagger=\gamma^-$。对夸克，若左侧列为 $v$，则右侧行为 $v^\dagger\gamma^0$，迹为 $v^\dagger\gamma^0\gamma^+v=\sqrt2\|\Lambda_+v\|^2$，其中 $\Lambda_\pm=\gamma^\mp\gamma^\pm/2$。若直接用右侧行 $r^T=v^\dagger\gamma^0$，双线性为 $r^T(\gamma^+\gamma^0)r^{\ast}=\sum_{\alpha,\beta}r_\alpha(\gamma^+\gamma^0)_{\alpha\beta}r_\beta^{\ast}$（写成 $\sum_{\alpha,\beta}r_\beta^{\ast}\mathcal P^{(q)}_{\beta\alpha}r_\alpha$ 时为 $(\gamma^+\gamma^0)^T$，当 $\gamma^0,\gamma^3$ 为实矩阵时即 $\gamma^+\gamma^0$）。这是半正定矩阵 $\gamma^+\gamma^0=\sqrt2\Lambda_-$ 的转置，仍半正定。反夸克若以列为生产振幅，收缩矩阵为 $\gamma^0\gamma^+$。胶子取物理横向偏振。不是把 $\gamma^+$ 当正矩阵。对零范数方向取商。以下假设末态求和确为正测度且正则化后各范数有限；不把它推广到任意 $\overline{\mathrm{MS}}$ 减除结果。
 
 **共同空间可以显式构造。** 在质心系，每个有 $n\ge1$ 个在壳旁观者的扇区，取 $x_j=p_j^{\ast+}/P_X^{\ast+}$，$P_X^{\ast+}=(1-z)M_h/(\sqrt2 z)$ 为切口规定的值。则
 
@@ -33,7 +33,9 @@ $$
 \end{aligned}
 $$
 
-右边除首因子外的测度与 $\mathbf k^{\ast}$ 无关；在开单纯形和横向空间上可数分块为有限测度，再对粒子数、种类和离散指标求和。这里不含零模或额外约束。比较不同动量时固定这些标签，不能用任意随动量变的旁观者酉变换重新对齐振幅。下文直接在质心系规定割量；若从另一系变换过来，须另要求调节与匹配保持纵向 boost 协变，或计入相应转换。不能只变相空间而不变好分量或场强的矩阵元。
+右边除首因子外的测度与 $\mathbf k^{\ast}$ 无关。$0<z<1$ 排除真空扇区；不含零模或额外约束时，单旁观者有 $x_1=1$，只余二维横向积分（见[例 H](examples.md#h)）。多旁观者在开单纯形上取 $x_j\ge1/m$ 并限制横动量到有限球，令 $m$ 和球半径逐次增大即可可数覆盖。计入全同旁观者的对称因子并对可数扇区求和，得到正的 $\sigma$ 有限测度；交换复振幅积分仍须另验主稿 M 的绝对可积条件。
+
+比较不同动量时固定这些标签，不能用任意随动量变的旁观者酉变换重新对齐振幅。下文直接在质心系规定割量；若从另一系变换过来，须另要求调节与匹配保持纵向 boost 协变，或计入相应转换。不能只变相空间而不变好分量或场强的矩阵元。
 
 把 $\widetilde C_i(z,\mathbf0)/(P_X^{\ast+})_0$ 放进 $\sum_X$ 的测度。按[原稿式 (1.15)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L167-L180)，剩余的**平方**权重是
 
@@ -43,7 +45,13 @@ $$
 \begin{cases}1,& i=q,\bar q,\\(M_1+M_2)/M_h,&i=g.\end{cases}
 $$
 
-下文用 $w(u)$ 表示这个纯运动学比值的正平方根，$u=M_h-M_1-M_2$ 是能量增量，$w(0)=1$。这里只用 $u$ 作实变量，不是 L2 的卷积变量。由 $E_1^{\ast}=(M_h^2+M_1^2-M_2^2)/(2M_h)$ 以及交换粒子指标后的式子可知，$w$ 在阈值光滑，$w(u)-1=O(u)$。若有其他权重或随动量移动的截断，须另计入振幅。这样得到 $\widetilde D_1^{h_1h_2/i}=\|\mathcal M_{X,\alpha}^{(i)}\|^2$，但还没有得到源。
+下文用 $w(u)$ 表示这个纯运动学比值的正平方根，$u=M_h-M_1-M_2$ 是能量增量，$w(0)=1$。这里只用 $u$ 作实变量，不是 L2 的卷积变量。由 $E_1^{\ast}-M_1=u(2M_2+u)/(2M_h)$ 和交换指标后的式子，正质量下有
+
+$$
+w(u)=1-\frac{M_1^2+M_2^2+\mathbf1_{i=g}M_1M_2}{2M_1M_2(M_1+M_2)}u+O(u^2).
+$$
+
+全文用 $\mathcal M$ 表示未加权的矩阵元，$A_X=w(u)\mathcal M_{X,\alpha}^{(i)}$ 表示加权振幅（省略分量指标）。于是 $\widetilde D_1^{h_1h_2/i}=\|A\|_X^2$。第二节在构造 $f$ 时已乘 $w$，在出态端不再乘一次。其他权重或移动截断须另计；换元本身还没有给出源。
 
 ## 2
 
@@ -74,9 +82,9 @@ $$
 
 **判据。** 令 $Y=L^2_X(L^1(d^3\mathbf r^{\ast}))$，即先取空间绝对积分，再取第一节的正权范数。设：
 
-- **出态识别。** 对每个独立的 $u$，$e^{\mathrm iH_0 t} f(t;u)$ 在波包下的弱极限是上述两腿的出态矩阵元。先让 $\mathbf q,u$ 独立，再施加切口 $\mathbf q=\mathbf k^{\ast}$、$u=M_h-M_1-M_2$。要求切口按连续代表取值，或证明相应的波包极限。仅有几乎处处的等式不能限制到这张曲面上。
+- **出态识别。** 对每个独立的 $u$，$e^{\mathrm iH_0 t} f(t;u)$ 在波包下的弱极限给出上述两腿的**加权**出态矩阵元。先让 $\mathbf q,u$ 独立，再施加切口 $\mathbf q=\mathbf k^{\ast}$、$u=M_h-M_1-M_2$。要求切口按连续代表取值，或证明相应的波包极限。仅有几乎处处的等式不能限制到这张曲面上。
 - **动力学。** 原稿式 (2.13) 的 $\Omega_{(-)}=\lim_{T\to\infty} e^{\mathrm i H_{\mathrm{eff}}T}e^{-\mathrm i H_0T}$ 在波包上强存在，有单位入射振幅的广义本征波 $\Psi_{\mathbf k^{\ast}}^{(-)}$。$f$ 在 $L^2_X(L^2_{\mathbf r^{\ast}})$ 中满足上述受驱方程的积分形式。$f(0;u)$ 属于该空间与 $Y$ 的交，$j$ 在两种范数下均对 $t\ge0$ 绝对可积。各量联合可测。
-- **取值与变化。** 对非零动量，波对动量连续（几乎所有空间点），空间上确界在动量的每个紧子区间内一致有界；$f(0;u),j(\cdot;u)$ 在 $Y,L^1_t Y$ 中随 $u$ 连续。为给出量化界，设下式左端不超过 $Lu$，其中 $L$ 由场矩阵元估计；若只知连续，可保留左端本身。
+- **取值与变化。** 对非零动量，波对动量连续（几乎所有空间点），空间上确界在避开零点的每个紧动量集上一致有界；$f(0;u),j(\cdot;u)$ 在 $Y,L^1_t Y$ 中随 $u$ 连续。为给出量化界，设下式左端不超过 $Lu$，其中 $L$ 由场矩阵元估计；若只知连续，可保留左端本身。
 
 $$
 \|f(0;u)-f(0;0)\|_Y+\int_0^\infty\!dt\,\|j(t;u)-j(t;0)\|_Y\le Lu.
@@ -88,14 +96,27 @@ $$
 e^{\mathrm i H_{\mathrm{eff}}T}f(T;u)=f(0;u)+\int_0^Tdt\,e^{\mathrm i H_{\mathrm{eff}}t}j(t;u).
 $$
 
-右端在平方可积空间强收敛。把左端与 $e^{\mathrm i H_{\mathrm{eff}}T}e^{-\mathrm iH_0T}$ 作用后的测试波包配对，公共酉算符消去；极限一侧由出态识别给出，另一侧由 $\Omega_{(-)}$ 给出。再用 $\langle\Psi_{\mathbf k^{\ast}}^{(-)}|e^{\mathrm iH_{\mathrm{eff}}t}=e^{\mathrm iut}\langle\Psi_{\mathbf k^{\ast}}^{(-)}|$，得
+**从波包到切口。** 固定 $u$，先不令它等于自由能。两体比较动力学对 $X$ 平凡作用。取旁观者测试向量 $\xi\in L^2_X$，动量波包 $\phi$ 光滑且支撑在避开零点的紧集 $K$ 上。记 $\Omega_T=e^{\mathrm iH_{\mathrm{eff}}T}e^{-\mathrm iH_0T}$。将上式与 $\xi\otimes\Omega_T\phi$ 配对，左端的公共酉演化消去，给出加权出态的弱极限；右端因 $j$ 在平方可积空间中时间绝对可积而强收敛。由 $\Omega_T\to\Omega_{(-)}$ 及交织关系 $e^{-\mathrm i H_{\mathrm{eff}}t}\Omega_{(-)}=\Omega_{(-)}e^{-\mathrm i H_0t}$，按 $d^3\mathbf q/(2\pi)^3$ 展开广义本征波，出态的波包配对等于下列函数的波包配对：
 
 $$
-\mathcal M_{X,\alpha}^{(i)}(P_1^{\ast},P_2^{\ast})
+R_X(\mathbf q;u)=\left\langle\Psi_{\mathbf q}^{(-)}\left|f_X(0;u)+\int_0^\infty dt\,e^{\mathrm i H_0(\mathbf q)t}j_X(t;u)\right.\right\rangle .
+$$
+
+设 $M_K=\sup_{\mathbf q\in K}\|\Psi_{\mathbf q}^{(-)}\|_\infty$。对空间、时间、动量和旁观者标签的绝对积分，由柯西–施瓦茨不等式可用
+
+$$
+\frac{M_K}{(2\pi)^3}\|\phi\|_{L^1(d^3\mathbf q)}\|\xi\|_2
+\left(\|f(0;u)\|_Y+\int_0^\infty\|j(t;u)\|_Y\,dt\right)
+$$
+
+控制，故允许上述换序。对每个固定 $u$，先在空间和时间上用控制收敛，再用 $M_K\int d^3r^{\ast}(|f_X(0;u)|+\int dt\,|j_X(t;u)|)\in L^2_X$ 控制旁观者范数，得到 $R(\cdot;u)$ 在非零动量处的 $L^2_X$ 连续性。波包等式确定这个连续代表；**只有此时**才按出态识别假设令 $\mathbf q=\mathbf k^{\ast}$、$H_0(\mathbf k^{\ast})=u$，得
+
+$$
+A_X(\mathbf k^{\ast})
 =\left\langle\Psi_{\mathbf k^{\ast}}^{(-)}\left|\,f(0;u)+\int_0^\infty dt\,e^{\mathrm iut}j(t;u)\right.\right\rangle .
 $$
 
-这里及下文尖括号只积相对坐标。先在波包上推导，再用 $Y$ 控制和局部波界得到连续代表；没有把平面波当作 $L^2$ 向量。计算阈值向量
+尖括号只积相对坐标。上式先对 $k^{\ast}>0$ 成立；延伸到零点需另验连续性和局部一致控制。即使没有这一步，也可独立计算阈值向量
 
 $$
 f(0;0)+\int_0^\infty dt\,j(t;0).
@@ -122,14 +143,14 @@ $$
 
 **非弹性谱不必在实时间指数衰减。** 上面绝对可积的判据还可放宽。允许 $j$ 除可积部分外另含 $\int e^{-\mathrm i\lambda t}\,d\sigma_u(\lambda)$，其中谱测度在 $Y$ 和平方可积空间中总变差有限，支撑在 $|\lambda|\ge\Delta>0$，取 $0\le u<\Delta/2$。另要求 $f(T;u)$ 在平方可积空间一致有界且原来的弱出态识别成立。$\Delta$ 是**这个驱动项**的频率间隔，不能用真空质量隙或两体非弹性阈值直接代替。
 
-证明时先以固定的 $\Omega_{(-)}$ 代替随 $T$ 的波算符：对任一测试波包，差值由波算符的强收敛和 $f(T;u)$ 的一致界控制。再将有限时间恒等式乘 $\varepsilon e^{-\varepsilon T}$ 对 $T\ge0$ 平均，$\varepsilon\downarrow0$ 时保留原弱极限。交换积分后每个频率的乘子是 $1/[\varepsilon+\mathrm i(\lambda-u)]$；先在能量小于 $\Delta/2$ 的波包上取极限，再取连续代表。因此只需在阈值向量中加入 $-\mathrm i\int d\sigma_0(\lambda)/\lambda$，并在上界的方括号中另加
+证明时先以固定的 $\Omega_{(-)}$ 代替随 $T$ 的波算符：对任一测试波包，差值由波算符的强收敛和 $f(T;u)$ 的一致界控制。再将有限时间恒等式乘 $\varepsilon e^{-\varepsilon T}$ 对 $T\ge0$ 平均，$\varepsilon\downarrow0$ 时保留原弱极限。先固定谱测度的参数 $u$，选支撑在 $0<u'=H_0(\mathbf q)<\Delta/2$ 内的紧支集波包。对 $\varepsilon>0$，有限总变差与指数阻尼允许交换积分，每个频率的乘子是 $1/[\varepsilon+\mathrm i(\lambda-u')]$。由 $|\lambda-u'|\ge\Delta/2$ 和局部波界可在波包内取极限。取连续代表后才令 $u'=u$。因此只需在阈值向量中加入 $-\mathrm i\int d\sigma_0(\lambda)/\lambda$，并在上界的方括号中另加
 
 $$
 \frac{2}{\Delta}\|\sigma_u-\sigma_0\|_{\mathrm{TV},Y}
 +\frac{2u}{\Delta^2}\|\sigma_0\|_{\mathrm{TV},Y}.
 $$
 
-这里 $\mathrm{TV}$ 表示总变差。第二项来自 $|1/(\lambda-u)-1/\lambda|\le2u/\Delta^2$。若谱测度在上述总变差下对 $u$ 为 Lipschitz 连续，这一部分也有二阶动量界。谱移到阈值、测度奇异或旁观者导致的无隙部分不能这样处理。
+这里 $\mathrm{TV}$ 表示总变差。第二项来自 $|1/(\lambda-u)-1/\lambda|\le2u/\Delta^2$。总变差连续足以使这项上界趋零，并非真实谱余项趋零的必要条件。若总变差随 $u$ 为 Lipschitz 连续，方括号中此项为 $O(u)$，绝对振幅仍须乘波界。谱移到阈值或旁观者导致的无隙部分须另估。
 
 **一个可直接估计旁观者的例子。** 在独立的通道模型中，假设只在初始时刻注入，形成后只多一个强可测、有界自伴相互作用。它可混合共同空间内的 $X$，但作用后的相对坐标支撑在体积 $|B|$ 的区域中。设算符范数不超过可积函数 $v(t)$，则 $j$ 是该作用乘 $-\mathrm i f$。酉演化和空间柯西–施瓦茨给 $\|j(t;u)\|_Y\le |B|^{1/2} v(t)\|f(0;u)\|_{L^2_X(L^2)}$。若 $\Gamma^{\mathrm{ET}}=f(0;0)$，不吸收该作用，直接用 $\int v(t)dt$ 乘上前述因子和波界即可估计它的全部贡献，另计初值变化。此估计包含任意多次交错散射，却**不随小动量自动消失**。真实三体势未必满足这个支撑条件。
 
@@ -139,9 +160,19 @@ $$
 
 **独立的模型起点。** 在同一方案固定一个双时生产顶点 $\Gamma_{X,\alpha}^{(0)}$，不含随后要演化的末端纯两体梯子。假设两粒子产生前无该对，先产生的一粒在另一粒产生前自由传播，两者齐备后只受 $H_{\mathrm{eff}}$ 作用。允许两次产生相关，无需把顶点写成两个单粒子源之积。这是**瞬时、保粒子数模型**，不是由观测对低于非弹性阈值推得的结论。以下只复用第二节的受驱方程和散射理论，不把注入态认作由 QCD 场提取的态。
 
-在 $\langle\mathbf r^{\ast}|\mathbf q\rangle=e^{\mathrm i\mathbf q\cdot\mathbf r^{\ast}}$ 的归一化下指定注入。采用 $d^3\mathbf q/(2\pi)^3$ 的相对动量积分，并将总三动量投影到零；其他与动量无关的归一化放入顶点。两条外腿从平面波转到协变态给 $2\sqrt{E_1^{\ast}E_2^{\ast}}$。将阈值常数 $2\sqrt{M_1M_2}$ 一次性纳入生产顶点，第一节的 $w(u)$ 还须乘 $\sqrt{E_1^{\ast}E_2^{\ast}/(M_1M_2)}$。两者乘积在夸克和反夸克通道为 1，在胶子通道为 $\sqrt{(M_1+M_2)/M_h}$。这是在壳后的标量，不能把依赖内部 $\mathbf q$ 的因子穿过 $V_{12}$。在这个模型中，式 (2.26) 的顶点按此方案理解。
+在 $\langle\mathbf r^{\ast}|\mathbf q\rangle=e^{\mathrm i\mathbf q\cdot\mathbf r^{\ast}}$ 的归一化下指定注入。采用 $d^3\mathbf q/(2\pi)^3$ 的相对动量积分，并将总三动量投影到零；其他与动量无关的归一化放入顶点。两条外腿从平面波转到协变态给 $2\sqrt{E_1^{\ast}E_2^{\ast}}$。将阈值常数 $2\sqrt{M_1M_2}$ 一次性纳入生产顶点，第一节的 $w(u)$ 还须乘 $\sqrt{E_1^{\ast}E_2^{\ast}/(M_1M_2)}$。把两者乘积记作 $\kappa_i(u)$：夸克和反夸克通道为 1，胶子通道为 $\sqrt{(M_1+M_2)/M_h}$。这是在壳后的标量，不能把依赖内部 $\mathbf q$ 的因子穿过 $V_{12}$。在这个模型中，式 (2.26) 的顶点按此方案理解。
 
-**先看一次发射。** 取 $t_1^{\ast},t_2^{\ast}\ge0$，$t=\max(t_1^{\ast},t_2^{\ast})$，$\Delta t^{\ast}=t_1^{\ast}-t_2^{\ast}$。第一粒从早到晚的单体演化在动量表象乘 $e^{-\mathrm i\omega_{\mathrm{first}}(\mathbf q)|\Delta t^{\ast}|}$。晚时刻到探测时刻 $T$ 的演化为 $e^{-\mathrm i(H_{\mathrm{eff}}+M_1+M_2)(T-t)}$。投影到自由出态并取 $T\to\infty$，从波算符定义得 $e^{\mathrm iM_h t}\langle\Psi_{\mathbf k^{\ast}}^{(-)}|$。因而两段演化合起来给
+**先看一次发射。** 取 $t_1^{\ast},t_2^{\ast}\ge0$，$t=\max(t_1^{\ast},t_2^{\ast})$，$\Delta t^{\ast}=t_1^{\ast}-t_2^{\ast}$。早发射的粒子（$\Delta t^{\ast}>0$ 时为粒子 2，$\Delta t^{\ast}<0$ 时为粒子 1）在两次发射之间自由传播，在动量表象乘 $e^{-\mathrm i\omega_{\mathrm{first}}(\mathbf q)|\Delta t^{\ast}|}$。晚时刻到探测时刻 $T$ 的演化为 $e^{-\mathrm i(H_{\mathrm{eff}}+M_1+M_2)(T-t)}$。投影到自由出态后，用第二节的波包极限与交织关系（记 $m=M_1+M_2$），
+
+$$
+\begin{aligned}
+\langle\mathbf k^{\ast}|e^{\mathrm i(H_0+m)T}e^{-\mathrm i(H_{\mathrm{eff}}+m)(T-t)}
+&=e^{\mathrm i m t}\langle\mathbf k^{\ast}|\Omega_T^\dagger e^{\mathrm i H_{\mathrm{eff}}t}\\
+&\longrightarrow e^{\mathrm i(m+u)t}\langle\Psi_{\mathbf k^{\ast}}^{(-)}|.
+\end{aligned}
+$$
+
+因而两段演化合起来给
 
 $$
 \begin{aligned}
@@ -153,31 +184,50 @@ $$
 
 两种发射顺序都成立。最后一项即式 (2.25) 的 $\mathcal U_{\mathrm{free}}$。把它从共轭波移到顶点上用的是核的**转置**（乘子关于 $\mathbf q$ 偶），不是取厄米共轭。用原稿坐标再看一遍：$M_h T^{\ast}=E_1^{\ast}t_1^{\ast}+E_2^{\ast}t_2^{\ast}$，加上式 (2.23) 的 $(E_{\mathrm{first}}^{\ast}-M_{\mathrm{first}})|\Delta t^{\ast}|$，恰好等于 $M_1t_1^{\ast}+M_2t_2^{\ast}+ut$。**不必分别估计重心漂移和相对时间相位。**
 
-**再叠加发射。** 将每次注入按晚时刻 $t$ 分组。剥去 $e^{\mathrm iut}$ 后，把剩下的阈值载频、早粒子传播和生产顶点以及上述外权、旁观者拉回一起作为模型的注入项 $j(t;u)$。$f(0;u)$ 只计初始注入。要求满足第二节相应可积性和输入变化条件。对 $u=0$ 积分，用阈值重心坐标 $T_0^{\ast}=(M_1t_1^{\ast}+M_2t_2^{\ast})/(M_1+M_2)$，与 $\Delta t^{\ast}$ 换元的雅可比绝对值为 1。质心空间积分同样平移到阈值坐标，恰得[原稿式 (2.22)、(2.26)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L455-L494)：
+**再叠加发射。** 以下省略时间上的星号。先处理有普通密度的顶点。令 $\Gamma_{\rm reg}(t_1,t_2;u)$ 包含阈值归一化、固定旁观者标签的拉回和总三动量零投影（假设质心空间积分绝对收敛）。后者在改用阈值重心时只平移空间积分变量。剥去 $e^{\mathrm iut}$ 后记
+
+$$
+J(t_1,t_2;u)=\kappa_i(u)e^{\mathrm i(M_1t_1+M_2t_2)}
+\mathcal U_{\mathrm{free}}(t_1-t_2)\Gamma_{\rm reg}(t_1,t_2;u).
+$$
+
+假设 $J$ 在两个发射时间上对 $Y$ 和 $L^2_X(L^2)$ 都绝对可积。按较晚时刻分组，常规部分来自 $t_1>t_2$ 和 $t_2>t_1$。同时发射的奇异部分**不属于二维时间密度**：另以 $J_{=}(t;u)\,dt$ 表示 $t_1=t_2=t>0$ 上含载频和外权的可积注入，原点脉冲记作 $J_{00}(u)$。两者均无早粒子传播。对这三类输入有
+
+$$
+f(0;u)=J_{00}(u),\qquad
+j(t;u)=\int_0^t ds\,[J(t,s;u)+J(s,t;u)]+J_{=}(t;u),\quad t>0.
+$$
+
+要求 $J_{=}$ 在上述两种范数中时间绝对可积、$J_{00}$ 属于两空间的交，并对总初值和驱动项另验第二节所用的变化条件。在 $u=0$，常规部分由 Fubini 换序，取 $T_0^{\ast}=(M_1t_1+M_2t_2)/m$ 和 $\Delta t^{\ast}=t_1-t_2$，雅可比绝对值为 1。$\mathcal U_{\rm free}$ 只依赖时间差，可在 $L^2$ 中移出重心时间积分。按[原稿式 (2.22)、(2.26)](https://github.com/Guns160/FF-SourceFunction/blob/20a19a99cbb1b39e3b35bba8062383a2e668391a/FINAL_PROOF_MANUSCRIPT.md#L455-L494)记所得常规顶点为 $\widehat\Gamma_{\rm reg}$，则
 
 $$
 \begin{aligned}
 f(0;0)+\int_0^\infty dt\,j(t;0)
-&=\int d(\Delta t^{\ast})\,\mathcal U_{\mathrm{free}}(\Delta t^{\ast})
-\widehat\Gamma_{X,\alpha}^{(0)}(\Delta t^{\ast},\mathbf r^{\ast};P_{h,0}^{\ast})\\
-&=\Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf r^{\ast}).
+&=\int d(\Delta t^{\ast})\,\mathcal U_{\mathrm{free}}(\Delta t^{\ast})\widehat\Gamma_{\rm reg}(\Delta t^{\ast})\\
+&\quad +\int_0^\infty J_{=}(t;0)\,dt+J_{00}(0)
+=\Gamma_{X,\alpha}^{\mathrm{ET}}(\mathbf r^{\ast}).
 \end{aligned}
 $$
 
-在初始时刻注入的部分计入初值而不重复积分。一般时间支撑也可直接对两次发射积分，把界中的 $t$ 换成 $|\max(t_1^{\ast},t_2^{\ast})|$。须对传播**后**的源验绝对收敛，不能把 $L^2$ 酉性当作空间 $L^1$ 界。
+所以对角线和原点各计一次。第一项的空间 $L^1$ 控制来自传播**后**的假设，不能用 $L^2$ 酉性代替。即使两粒同时产生，若共同发射时刻不固定，仍要控制 $e^{\mathrm iut}$；见[反例 G](examples.md#g)。
 
-**可手算的充分例。** 若除上述外权外生产输入固定、全部注入都在 $0\le t\le\tau_s$，由 $|e^{\mathrm iut}-1|\le u t$，夸克和反夸克通道有
+**外权的阶数不是振幅的阶数。** 设除外权外，生产输入及旁观者拉回不随 $u$ 变化，且注入限于 $0\le t\le\tau_s$。这时 $f(0;u)=\kappa_i(u)f(0;0)$、$j(t;u)=\kappa_i(u)j(t;0)$。记 $a_X=\langle\Psi_{\mathbf k^{\ast}}^{(-)}|\Gamma_{X,\alpha}^{\mathrm{ET}}\rangle$，则
 
 $$
-\|\text{振幅余项}\|\le \|\Psi_{\mathbf k^{\ast}}^{(-)}\|_\infty
-\frac{k^{\ast2}}{2\mu_{12}}\int_0^{\tau_s}dt\,t\,\|j(t;0)\|_Y .
+\begin{aligned}
+A_X-a_X&=(\kappa_i-1)a_X+\kappa_i\int_0^{\tau_s}(e^{\mathrm iut}-1)\langle\Psi_{\mathbf k^{\ast}}^{(-)}|j_X(t;0)\rangle\,dt,\\
+\|A-a\|_X&\le (1-\kappa_i)\|a\|_X+\kappa_i\|\Psi_{\mathbf k^{\ast}}^{(-)}\|_\infty
+\frac{k^{\ast2}}{2\mu_{12}}\int_0^{\tau_s}t\,\|j(t;0)\|_Y\,dt .
+\end{aligned}
 $$
 
-胶子通道另加 $\|\Psi_{\mathbf k^{\ast}}^{(-)}\|_\infty(1-\sqrt{(M_1+M_2)/M_h})\,\|\Gamma_{X,\alpha}^{\mathrm{ET}}\|_Y$ 即可，因为外权不超过 1，可先乘在相位误差上。右边各项量纲均为振幅。这样从演化推出修订稿式 (3)，没有假设式 (4) 的极点投影。夸克和反夸克通道只在 $t=0$ 注入时，振幅余项严格为零，$V_{12}$ 不必弱。即使两粒同时发射，若共同发射时刻不固定，仍要控制 $e^{\mathrm iut}$；见[反例 G](examples.md#g)。
+这给出式 (3) 的模型判据，不需要假设式 (4) 的极点投影。对胶子，$1-\kappa_g=u/(M_h+\sqrt{mM_h})\le k^{\ast2}/(4\mu_{12}m)$。只有在相应配对和时间积分受一致控制时，才能由此推出二阶**绝对**振幅界；一致波界加有限的源范数与时间矩是一组充分条件。
 
-**怎样不借助未知振幅给波定界？** 只为这一例，在整个模型中采用原稿最低阶非相对论色散 $E^{\ast}=k^{\ast2}/(2\mu_{12})$，固定加权注入。设实局域势支撑在半径 $R$ 的球内，$\mu_{12}R^2\|V_{12}\|_\infty<1$。自由 resolvent 的核模为 $\mu_{12}/(2\pi|\mathbf r-\mathbf y|)$，而球上 $1/|\mathbf r-\mathbf y|$ 的积分在球心最大，等于 $2\pi R^2$（球内为 $2\pi(R^2-|\mathbf r|^2/3)$，球外为 $4\pi R^3/(3|\mathbf r|)$）。故散射方程是收缩映射，波界至多为 $1/(1-\mu_{12}R^2\|V_{12}\|_\infty)$。
+仅在原点注入时，夸克和反夸克的余项严格为零，胶子则有 $A=\kappa_g a$。等质量下令 $x=k^{\ast}/M$，则 $\kappa_g=(1+x^2)^{-1/4}$。若阈值共振使 $x\|a\|_X\to C>0$，则 $\|A-a\|_X\sim Cx/4$，而 $\|A\|_X^2-\|a\|_X^2\to-C^2/2$。这说明相对二阶的外权变化可以留下有限的产额差，并不预设真实碎裂道存在这样的共振。
 
-取同时发射、但共同发射时刻有指数分布的**振幅**注入 $j(t;0)=e^{-t/\tau_s}\Gamma_{X,\alpha}^{\mathrm{ET}}/\tau_s$，$t\ge0$，无初值，$\tau_s>0$，空间轮廓属于前述两种空间。直接积分给保留振幅乘 $1/(1-\mathrm i E^{\ast}\tau_s)$，从而
+**怎样不借助未知振幅给波定界？** 只为这一例，在整个模型中采用原稿最低阶非相对论色散 $E^{\ast}=k^{\ast2}/(2\mu_{12})$，固定加权注入。设实局域势支撑在半径 $R$ 的球内，$\mu_{12}R^2\|V_{12}\|_\infty<1$。与[例 F](examples.md#f)一致，取 $G_0^{(-)}=(E^{\ast}-H_0-\mathrm i0)^{-1}$，坐标核为 $-\mu_{12}e^{-\mathrm ik^{\ast}|\mathbf r-\mathbf y|}/(2\pi|\mathbf r-\mathbf y|)$。其模为 $\mu_{12}/(2\pi|\mathbf r-\mathbf y|)$，而球上 $1/|\mathbf r-\mathbf y|$ 的积分在球心最大，等于 $2\pi R^2$（球内为 $2\pi(R^2-|\mathbf r|^2/3)$，球外为 $4\pi R^3/(3|\mathbf r|)$）。故散射方程是收缩映射，波界至多为 $1/(1-\mu_{12}R^2\|V_{12}\|_\infty)$。
+
+在夸克或反夸克通道，取同时发射、但共同发射时刻有指数分布的**振幅**注入 $j(t;0)=e^{-t/\tau_s}\Gamma_{X,\alpha}^{\mathrm{ET}}/\tau_s$，$t\ge0$，无初值，$\tau_s>0$，空间轮廓属于前述两种空间。直接积分给保留振幅乘 $1/(1-\mathrm i E^{\ast}\tau_s)$，从而
 
 $$
 \|\text{振幅余项}\|\le

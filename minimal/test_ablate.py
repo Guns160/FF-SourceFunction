@@ -40,6 +40,14 @@ class Ablations(unittest.TestCase):
             odd = (model.plane(1, k_star) - model.plane(1, -k_star)) / (2*k_star)
             self.assertAlmostEqual(odd, 4*math.exp(-2*k_star*k_star), places=11)
 
+    def test_L0_direction_average(self):
+        # 固定 |k| 后只剩方向余弦的二次多项式，两点高斯求积精确。
+        k = .2
+        for beta in (0, 1):
+            avg = sum(model.plane(beta, sign*k/math.sqrt(3), k*math.sqrt(2/3))
+                      for sign in (-1, 1)) / 2
+            self.assertAlmostEqual(avg, math.exp(-2*k*k)*(1+8*k*k/3), places=13)
+
     def test_L0_threshold(self):
         # 用反正弦形式独立检查反正切形式，含两个端点和弱散射。
         for eta in (0, .01, .5, .9999, 1):
@@ -60,6 +68,11 @@ class Ablations(unittest.TestCase):
             self.assertAlmostEqual(value, expected)
         self.assertAlmostEqual((delayed[1]-delayed[0]) - (no_time[1]-no_time[0]), -1/4)
 
+    def test_L1_saturated_bound(self):
+        # 同相干涉时恰好饱和上界，舍入不应变成物理违界。
+        for b in (0.25, 1000.1):
+            self.assertTrue(math.isclose(model.intensity(0, b), (1+b)**2, rel_tol=1e-12))
+
     def test_L1_fixed_z_cut(self):
         # H：从在壳四动量求 q²，直接积 p dp，不用对数公式。所有动量以 M 为单位。
         for k, b, inverse in [(.01, .01, 0), (.01, .01, -1), (.03, .25, 0), (.1, .25, -.2)]:
@@ -74,6 +87,10 @@ class Ablations(unittest.TestCase):
         k = 1.e-8
         self.assertAlmostEqual(model.spectator_cut(k, k, 0), 4*math.pi*math.log(2), delta=1.e-7)
         self.assertAlmostEqual(model.spectator_cut(k, k, -1)/k**2, math.pi, places=12)
+        self.assertEqual(model.spectator_cut(k, 0, 0), 0)
+        # 与 b=k 的饱和不同，固定 b 的共振积分在 k 每缩小十倍时增长 8π ln 10。
+        self.assertAlmostEqual(model.spectator_cut(1e-155, .25, 0) - model.spectator_cut(1e-154, .25, 0),
+                               8*math.pi*math.log(10), places=10)
 
     def test_L2_zero_baseline(self):
         self.assertEqual(model.ratio(spectator=0, hard=0), 5)
